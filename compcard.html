@@ -436,6 +436,13 @@
       font-weight: 600;
     }
 
+    /* Minimal public view vs ?edit=1 studio composer mode */
+    body:not(.edit-mode) .edit-only,
+    body:not(.edit-mode) .slot-chip { display: none !important; }
+    body:not(.edit-mode) .editable-slot { cursor: default !important; }
+    body:not(.edit-mode) .editable-slot.is-active::after { display: none !important; border: 0 !important; box-shadow: none !important; }
+    body.edit-mode .public-only { display: none !important; }
+
     @media (max-width: 620px) {
       .sedcard {
         transform-origin: top center;
@@ -462,16 +469,21 @@
     <div class="tb-inner">
       <div class="tb-top">
         <div>
-          <h1 class="font-serif">Comp Card / Sedcard — Jade Frediani</h1>
-          <span>Clique sur une case de la carte (Recto ou Verso 1–4) puis choisis sa photo dans le carrousel visuel ci-dessous</span>
+          <h1 class="font-serif">Comp Card — Jade Frediani</h1>
+          <span class="public-only">Sedcard officielle · Format A5 recto-verso · 170 cm / 5'7" · Taille 34 FR</span>
+          <span class="edit-only">Atelier privé · Clique sur une case (Recto ou Verso 1–4) puis choisis sa photo dans le carrousel</span>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <a href="./index.html" class="btn-outline">← Retour Portfolio</a>
-          <button id="btnPrint" type="button" class="btn-dark">🖨️ Enregistrer en PDF / Imprimer</button>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <div class="pill-group public-only">
+            <button type="button" class="pill-btn active" data-lang="en">EN</button>
+            <button type="button" class="pill-btn" data-lang="fr">FR</button>
+          </div>
+          <a href="./index.html" class="btn-outline">← Portfolio</a>
+          <button id="btnPrint" type="button" class="btn-dark">Télécharger / Imprimer (PDF)</button>
         </div>
       </div>
 
-      <div class="tb-row">
+      <div class="tb-row edit-only">
         <strong style="color:var(--muted); text-transform:uppercase; letter-spacing:0.08em;">Presets :</strong>
         <div class="pill-group">
           <button type="button" class="pill-btn active" data-preset="commercial">Commercial</button>
@@ -486,8 +498,8 @@
         </div>
       </div>
 
-      <!-- Visual Interactive Photo Carousel Picker -->
-      <div class="picker-panel">
+      <!-- Visual Interactive Photo Carousel Picker (private ?edit=1 mode only) -->
+      <div class="picker-panel edit-only">
         <div class="picker-header">
           <div id="slotTabs" class="slot-tabs" role="tablist" aria-label="Emplacements Comp Card"></div>
           <div class="picker-tools">
@@ -609,6 +621,13 @@
       { id: 'jewelry', label: 'Bijoux/Mains' },
       { id: 'polas', label: 'Polas' }
     ];
+
+    const IS_EDIT_MODE = new URLSearchParams(window.location.search).get('edit') === '1';
+    if (IS_EDIT_MODE) {
+      document.body.classList.add('edit-mode');
+    } else {
+      document.querySelectorAll('[data-slot]').forEach((el) => el.removeAttribute('title'));
+    }
 
     let lang = 'en';
     let activeSlot = 0;
@@ -742,9 +761,9 @@
       box.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true });
     }
 
-    // Bind direct clicks on the 5 Comp Card photo slots
+    // Bind direct clicks on the 5 Comp Card photo slots (active only in private ?edit=1 mode)
     document.querySelectorAll('[data-slot]').forEach((el) => {
-      el.addEventListener('click', () => selectSlot(Number(el.dataset.slot)));
+      el.addEventListener('click', () => { if (IS_EDIT_MODE) selectSlot(Number(el.dataset.slot)); });
     });
 
     document.querySelectorAll('[data-crop]').forEach((btn) => {
@@ -769,7 +788,7 @@
     }));
     document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
       lang = b.dataset.lang;
-      document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('active', x === b));
+      document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('active', x.dataset.lang === lang));
       renderStatsAndMeta();
     }));
     document.getElementById('btnPrint').addEventListener('click', () => window.print());
