@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comp Card PDF — Jade Frediani (Model Sedcard A5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="./config.js"></script>
+  <style>
+    :root {
+      --ink: #111111;
+      --muted: #6C655D;
+      --stone: #F5F2EE;
+      --border: #E5DFD7;
+      --accent: #8B7355;
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #EAE6E0;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* Composer Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+    }
+    .tb-inner { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .tb-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .tb-top h1 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: 0.04em; }
+    .tb-top span { font-size: 11px; color: var(--muted); display: block; }
+    .tb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; }
+    .pill-group { display: inline-flex; background: var(--stone); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
+    .pill-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill-btn.active { background: var(--ink); color: #FFFFFF; }
+    .btn-dark {
+      border: 0;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-outline {
+      border: 1px solid #D3CBBF;
+      background: #FFFFFF;
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #EFEAE3;
+    }
+    @media (min-width: 820px) { .slot-grid { grid-template-columns: repeat(6, 1fr); } }
+    .slot-field label { display: block; font-size: 10px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .slot-field select, .slot-field input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #DDD6CC;
+      border-radius: 8px;
+      font-size: 11px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    /* Preview stage */
+    .stage {
+      max-width: 1080px;
+      margin: 26px auto 60px;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+    }
+    .card-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .side-tag { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+    /* EXACT A5 SEDCARD / COMP CARD 148mm x 210mm */
+    .sedcard {
+      width: 148mm;
+      height: 210mm;
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(17, 17, 17, 0.16);
+    }
+
+    /* FRONT (RECTO) */
+    .front-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .front-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26mm 10mm 9mm;
+      background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.58) 70%, rgba(17,17,17,0.78) 100%);
+      color: #FFFFFF;
+      text-align: center;
+    }
+    .front-name {
+      font-size: 30pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 400;
+      line-height: 1;
+      margin: 0;
+    }
+    .front-meta {
+      margin-top: 2.5mm;
+      font-size: 7.5pt;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* BACK (VERSO) */
+    .back-card {
+      padding: 8mm 8mm 7mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .back-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 3.5mm;
+      height: 152mm;
+    }
+    .back-cell {
+      overflow: hidden;
+      background: var(--stone);
+    }
+    .back-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .back-info {
+      border-top: 0.35mm solid #111111;
+      padding-top: 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+    .back-left { flex: 1; min-width: 0; }
+    .back-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+    .back-name {
+      font-size: 16pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .back-agency {
+      font-size: 6.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .back-stats {
+      margin-top: 2.8mm;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4mm 4.2mm;
+      font-size: 7pt;
+      color: #2B2723;
+      line-height: 1.4;
+    }
+    .back-stats span strong {
+      font-size: 6pt;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-right: 1mm;
+    }
+    .back-contact {
+      margin-top: 2.5mm;
+      font-size: 7pt;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .back-qr {
+      width: 21mm;
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .back-qr svg { width: 19mm; height: 19mm; display: block; margin: 0 auto; }
+    .back-qr span {
+      display: block;
+      margin-top: 1mm;
+      font-size: 5pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    @media print {
+      @page { size: A5 portrait; margin: 0; }
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      .stage { margin: 0; padding: 0; max-width: none; display: block; }
+      .card-col { display: block; page-break-after: always; break-after: page; }
+      .card-col:last-child { page-break-after: auto; break-after: auto; }
+      .sedcard { box-shadow: none !important; width: 148mm; height: 210mm; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar no-print">
+    <div class="tb-inner">
+      <div class="tb-top">
+        <div>
+          <h1 class="font-serif">Comp Card / Sedcard — Jade Frediani</h1>
+          <span>Format international A5 (148 × 210 mm) · Personnalisable selon le casting avant export PDF</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a href="./index.html" class="btn-outline">← Retour Portfolio</a>
+          <button id="btnPrint" type="button" class="btn-dark">🖨️ Enregistrer en PDF / Imprimer</button>
+        </div>
+      </div>
+
+      <div class="tb-row">
+        <strong style="color:var(--muted); text-transform:uppercase; letter-spacing:0.08em;">Casting preset :</strong>
+        <div class="pill-group">
+          <button type="button" class="pill-btn active" data-preset="commercial">Commercial / Généraliste</button>
+          <button type="button" class="pill-btn" data-preset="beauty">Beauté &amp; Bijoux</button>
+          <button type="button" class="pill-btn" data-preset="eshop">E-Shop &amp; Fitting</button>
+          <button type="button" class="pill-btn" data-preset="bridal">Bridal &amp; Couture</button>
+        </div>
+        <div class="pill-group" style="margin-left:auto;">
+          <button type="button" class="pill-btn active" data-lang="en">EN (International)</button>
+          <button type="button" class="pill-btn" data-lang="fr">FR</button>
+        </div>
+      </div>
+
+      <div class="slot-grid">
+        <div class="slot-field"><label for="selFront">Recto (Photo principale)</label><select id="selFront"></select></div>
+        <div class="slot-field"><label for="selB1">Verso 1 (Haut gauche)</label><select id="selB1"></select></div>
+        <div class="slot-field"><label for="selB2">Verso 2 (Haut droite)</label><select id="selB2"></select></div>
+        <div class="slot-field"><label for="selB3">Verso 3 (Bas gauche)</label><select id="selB3"></select></div>
+        <div class="slot-field"><label for="selB4">Verso 4 (Bas droite)</label><select id="selB4"></select></div>
+        <div class="slot-field"><label for="inAgency">Agence / Mention (opt.)</label><input id="inAgency" type="text" placeholder="Direct Booking / Nom agence" /></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- RECTO / FRONT -->
+    <div class="card-col">
+      <span class="side-tag no-print">Recto · Front (A5 — 148 × 210 mm)</span>
+      <article class="sedcard">
+        <img id="imgFront" class="front-photo" src="./img/wedding-03.jpg" alt="Jade Frediani Comp Card Front" />
+        <div class="front-overlay">
+          <h2 class="front-name font-serif">Jade Frediani</h2>
+          <div id="frontMeta" class="front-meta">Paris · Provence · Europe</div>
+        </div>
+      </article>
+    </div>
+
+    <!-- VERSO / BACK -->
+    <div class="card-col">
+      <span class="side-tag no-print">Verso · Back (A5 — 148 × 210 mm)</span>
+      <article class="sedcard back-card">
+        <div class="back-grid">
+          <div class="back-cell"><img id="imgB1" src="./img/portraits-05.jpg" alt="Jade Frediani 1" /></div>
+          <div class="back-cell"><img id="imgB2" src="./img/eshop-04.jpg" alt="Jade Frediani 2" /></div>
+          <div class="back-cell"><img id="imgB3" src="./img/eshop-01.jpg" alt="Jade Frediani 3" /></div>
+          <div class="back-cell"><img id="imgB4" src="./img/polas-03.jpg" alt="Jade Frediani 4" /></div>
+        </div>
+
+        <div class="back-info">
+          <div class="back-left">
+            <div class="back-name-row">
+              <div class="back-name font-serif">Jade Frediani</div>
+              <div id="backAgency" class="back-agency">Direct Booking</div>
+            </div>
+            <div id="backStats" class="back-stats"></div>
+            <div class="back-contact">contact.jadefrediani@gmail.com · @jade.frediani</div>
+          </div>
+          <div class="back-qr">
+            <div id="qrBox"></div>
+            <span>Book &amp; Polas</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    const CFG = window.JADE_PORTFOLIO_CONFIG || {};
+    const ALL_PHOTOS = [
+      { id: 'wedding-03', src: './img/wedding-03.jpg', name: 'Bridal · Portrait Bouquet (4K)' },
+      { id: 'portraits-05', src: './img/portraits-05.jpg', name: 'Beauté · Regard & Perles' },
+      { id: 'portraits-01', src: './img/portraits-01.jpg', name: 'Éditorial · Riviera Mer (4K)' },
+      { id: 'portraits-02', src: './img/portraits-02.jpg', name: 'Éditorial · Chapeau Paille' },
+      { id: 'portraits-03', src: './img/portraits-03.jpg', name: 'Mode · Resort Assise' },
+      { id: 'portraits-04', src: './img/portraits-04.jpg', name: 'Mode · Palmier & Bijoux' },
+      { id: 'eshop-01', src: './img/eshop-01.jpg', name: 'Commercial · Robe Jaune Sourire (4K)' },
+      { id: 'eshop-02', src: './img/eshop-02.jpg', name: 'Accessoires · Lunettes & Sac' },
+      { id: 'eshop-03', src: './img/eshop-03.jpg', name: 'E-Shop · Maille Grise Porte' },
+      { id: 'eshop-04', src: './img/eshop-04.jpg', name: 'E-Shop · Maille Grise Face' },
+      { id: 'eshop-05', src: './img/eshop-05.jpg', name: 'Commercial · Canapé Maille' },
+      { id: 'wedding-01', src: './img/wedding-01.jpg', name: 'Bridal · Robe Blanche Rochers (4K)' },
+      { id: 'wedding-02', src: './img/wedding-02.jpg', name: 'Couture · Profil Perlé Doré (4K)' },
+      { id: 'wedding-04', src: './img/wedding-04.jpg', name: 'Bridal · Silhouette Dos (4K)' },
+      { id: 'jewelry-04', src: './img/jewelry-04.jpg', name: 'Bijoux & Mains · Mer' },
+      { id: 'jewelry-03', src: './img/jewelry-03.jpg', name: 'Mains & Bagues · Camée' },
+      { id: 'jewelry-05', src: './img/jewelry-05.jpg', name: 'Mains & Bagues · Ciel' },
+      { id: 'jewelry-02', src: './img/jewelry-02.jpg', name: 'Détail Oreille · Créoles' },
+      { id: 'polas-03', src: './img/polas-03.jpg', name: 'Pola · 3/4 Visage Naturel (4K)' },
+      { id: 'polas-02', src: './img/polas-02.jpg', name: 'Pola · Face Plan Américain (4K)' },
+      { id: 'polas-01', src: './img/polas-01.jpg', name: 'Pola · Profil Naturel (4K)' }
+    ];
+
+    const PRESETS = {
+      commercial: ['wedding-03', 'portraits-05', 'eshop-04', 'eshop-01', 'polas-03'],
+      beauty: ['portraits-05', 'jewelry-04', 'jewelry-03', 'wedding-02', 'polas-03'],
+      eshop: ['eshop-04', 'eshop-02', 'eshop-01', 'portraits-03', 'polas-02'],
+      bridal: ['wedding-03', 'wedding-01', 'wedding-02', 'portraits-01', 'polas-01']
+    };
+
+    let lang = 'en';
+    const selects = ['selFront', 'selB1', 'selB2', 'selB3', 'selB4'];
+    const imgs = ['imgFront', 'imgB1', 'imgB2', 'imgB3', 'imgB4'];
+
+    function populateSelects() {
+      const opts = ALL_PHOTOS.map((p) => `<option value="${p.id}">${p.name}</option>`).join('');
+      selects.forEach((id) => { document.getElementById(id).innerHTML = opts; });
+    }
+
+    function applyPreset(key) {
+      const list = PRESETS[key] || PRESETS.commercial;
+      list.forEach((pid, idx) => { document.getElementById(selects[idx]).value = pid; });
+      syncPhotos();
+    }
+
+    function syncPhotos() {
+      selects.forEach((sid, idx) => {
+        const p = ALL_PHOTOS.find((x) => x.id === document.getElementById(sid).value) || ALL_PHOTOS[0];
+        document.getElementById(imgs[idx]).src = p.src;
+      });
+    }
+
+    function renderStatsAndMeta() {
+      const ag = (document.getElementById('inAgency').value || '').trim();
+      document.getElementById('backAgency').textContent = ag || (lang === 'en' ? 'Direct Booking' : 'Booking Direct');
+      document.getElementById('frontMeta').textContent = lang === 'en' ? 'Paris · Provence · Mobile Europe' : 'Paris · Provence · Mobile Europe';
+      const items = lang === 'en'
+        ? [
+            ['Height', '170 cm / 5\'7"'],
+            ['Bust', '80 / 31"'],
+            ['Waist', '64 / 25"'],
+            ['Hips', '83 / 33"'],
+            ['Dress', '34 FR / XS'],
+            ['Shoes', '39 EU / 8 US'],
+            ['Eyes', 'Green'],
+            ['Hair', 'Light Brown']
+          ]
+        : [
+            ['Taille', '170 cm'],
+            ['Poitrine', '80 cm'],
+            ['Taille', '64 cm'],
+            ['Hanches', '83 cm'],
+            ['Confection', '34 FR'],
+            ['Pointure', '39 EU'],
+            ['Yeux', 'Verts'],
+            ['Cheveux', 'Châtain clair']
+          ];
+      document.getElementById('backStats').innerHTML = items.map(([k, v]) => `<span><strong>${k}</strong>${v}</span>`).join('');
+    }
+
+    function renderQr() {
+      const box = document.getElementById('qrBox');
+      if (typeof window.qrcode !== 'function') return;
+      const targetUrl = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+        ? new URL('./index.html', window.location.href).href
+        : (CFG.liveDomainUrl || 'https://jadefrediani.fr');
+      const qr = window.qrcode(0, 'M');
+      qr.addData(targetUrl);
+      qr.make();
+      box.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true });
+    }
+
+    populateSelects();
+    applyPreset('commercial');
+    renderStatsAndMeta();
+    renderQr();
+
+    selects.forEach((id) => document.getElementById(id).addEventListener('change', syncPhotos));
+    document.getElementById('inAgency').addEventListener('input', renderStatsAndMeta);
+    document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-preset]').forEach((x) => x.classList.toggle('active', x === b));
+      applyPreset(b.dataset.preset);
+    }));
+    document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+      lang = b.dataset.lang;
+      document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('active', x === b));
+      renderStatsAndMeta();
+    }));
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
