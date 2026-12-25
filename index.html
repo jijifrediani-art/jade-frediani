@@ -7,8 +7,14 @@
   <meta name="description" content="Jade Frediani — Mannequin Commercial, Beauté, E-Shop, Bridal &amp; Bijoux (170 cm · Taille 34). Basée en Provence / Côte d'Azur, mobile Paris &amp; Europe. Book, Polas &amp; Comp Card PDF." />
   <meta property="og:title" content="Jade Frediani — Model Portfolio &amp; Comp Card" />
   <meta property="og:description" content="Commercial, Beauty, E-Commerce &amp; Jewelry Model · 170 cm / 5'7&quot; · Size 34 FR · Provence / Paris / Europe." />
-  <meta property="og:image" content="./img/wedding-03.jpg" />
+  <meta property="og:image" content="https://jijifrediani-art.github.io/jade-frediani/img/wedding-03.jpg" />
+  <meta property="og:url" content="https://jijifrediani-art.github.io/jade-frediani/" />
   <meta property="og:type" content="profile" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jade Frediani — Model Portfolio &amp; Comp Card" />
+  <meta name="twitter:description" content="Commercial, Beauty, E-Commerce &amp; Jewelry Model · 170 cm / 5'7&quot; · Provence / Paris / Europe." />
+  <meta name="twitter:image" content="https://jijifrediani-art.github.io/jade-frediani/img/wedding-03.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='28' letter-spacing='2' fill='%23F7F5F2'%3EJF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -683,7 +689,10 @@
             <h2 class="section-title font-serif" data-i18n="polasTitle">Digitals &amp; Polaroids</h2>
             <p class="section-note" data-i18n="polasNote">Photos naturelles destinées aux directeurs de casting et agences. Mensurations stables : 170 cm · 80-64-83 · confection 34 FR · pointure 39 EU.</p>
           </div>
-          <a href="./compcard.html" class="btn-dark" data-i18n="ctaCompShort2">Comp Card PDF ↗</a>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="btnCopyStats" type="button" class="btn-outline" data-i18n="ctaCopyStats">Copier mensurations</button>
+            <a href="./compcard.html" class="btn-dark" data-i18n="ctaCompShort2">Comp Card PDF ↗</a>
+          </div>
         </div>
 
         <div id="polasGrid" class="polas-grid"></div>
@@ -734,7 +743,7 @@
           <a id="contactEmailLink" href="mailto:contact.jadefrediani@gmail.com?subject=Booking%20%2F%20Casting%20%E2%80%94%20Jade%20Frediani" class="booking-email font-serif">contact.jadefrediani@gmail.com</a>
         </div>
         <div class="booking-btns">
-          <a id="btnSendMail" href="mailto:contact.jadefrediani@gmail.com?subject=Booking%20%2F%20Casting%20%E2%80%94%20Jade%20Frediani" class="btn-dark" data-i18n="ctaSendEmail">Envoyer un brief casting</a>
+          <a id="btnSendMail" href="mailto:contact.jadefrediani@gmail.com?subject=Booking%20%2F%20Casting%20%E2%80%94%20Jade%20Frediani&body=Bonjour%20Jade%2C%0A%0AMarque%20%2F%20Production%20%3A%20%0ADate(s)%20%26%20Lieu%20%3A%20%0AType%20de%20projet%20(Pub%2C%20E-Shop%2C%20Beaut%C3%A9...)%20%3A%20%0ABudget%20%2F%20Droits%20%3A%20%0A%0ABien%20cordialement%2C" class="btn-dark" data-i18n="ctaSendEmail">Envoyer un brief casting</a>
           <button id="btnCopyEmail" type="button" class="btn-outline" data-i18n="ctaCopyEmail">Copier l’email</button>
           <a href="./compcard.html" class="btn-outline" data-i18n="ctaCompFooter">Ouvrir la Comp Card PDF</a>
         </div>
@@ -816,6 +825,7 @@
         polasTitle: 'Digitals & Polaroids',
         polasNote: 'Photos naturelles destinées aux directeurs de casting et agences. Mensurations stables : 170 cm · 80-64-83 · confection 34 FR · pointure 39 EU.',
         ctaCompShort2: 'Comp Card PDF ↗',
+        ctaCopyStats: 'Copier mensurations',
         videoEyebrow: 'Présentation Casting · 30 sec',
         videoTitle: 'Self-Tape & Mouvement',
         videoNote: 'Présentation face caméra en lumière naturelle (FR / EN) et extraits vidéo disponibles sur demande pour castings publicitaires TV & digital.',
@@ -841,11 +851,11 @@
           ['Pointure', ST.shoesEu || '39 EU', ST.shoesUs || '8 US'],
           ['Yeux', ST.eyesFr || 'Verts', ''],
           ['Cheveux', ST.hairFr || 'Châtain clair', ''],
-          ['Tatouage', ST.tattoosFr || '1 discret (poignet int.)', 'Facilement masquable'],
+          ['Tatouage', ST.tattoosFr || '1 discret (poignet ext.)', 'Facilement masquable'],
           ['Mobilité', 'Permis B · Véhiculée', 'PACA · Paris · Europe']
         ],
         specs: [
-          ['Commercial & Pub', 'Print, TVC, digital, tourisme & hôtellerie Côte d’Azur'],
+          ['Commercial & Pub', 'Print, TVC, digital · tranche de jeu 22–30 ans · Côte d’Azur'],
           ['Beauté & Skincare', 'Peau lumineuse, yeux verts, maquillage & coiffure'],
           ['E-Shop & Fitting', 'Silhouette stable 170 cm / 34 FR · showroom & cabine'],
           ['Bijoux & Mains', 'Mains soignées (experte manucure), bagues & cosmétiques']
@@ -872,6 +882,7 @@
         polasTitle: 'Digitals & Polaroids',
         polasNote: 'Unretouched natural-light digitals for casting directors and agencies. Consistent measurements: 170 cm / 5\'7" · 80-64-83 · EU 34 / XS · Shoes 39 EU.',
         ctaCompShort2: 'Comp Card PDF ↗',
+        ctaCopyStats: 'Copy Stats',
         videoEyebrow: 'Casting Introduction · 30 sec',
         videoTitle: 'Self-Tape & Motion',
         videoNote: 'Natural-light introduction video (FR / EN) and tailored self-tapes delivered promptly for TV commercials, beauty & digital campaigns.',
@@ -897,11 +908,11 @@
           ['Shoes', ST.shoesEu || '39 EU', ST.shoesUs || '8 US'],
           ['Eyes', ST.eyesEn || 'Green', ''],
           ['Hair', ST.hairEn || 'Light Brown', ''],
-          ['Tattoo', ST.tattoosEn || '1 small (inner wrist)', 'Easily concealed'],
+          ['Tattoo', ST.tattoosEn || '1 small (outer wrist)', 'Easily concealed'],
           ['Mobility', 'Driver’s license', 'Riviera · Paris · EU']
         ],
         specs: [
-          ['Commercial & TVC', 'Print, digital, Riviera hospitality & lifestyle campaigns'],
+          ['Commercial & TVC', 'Print, digital, playing age 22–30 · Riviera & lifestyle'],
           ['Beauty & Skincare', 'Clear complexion, green eyes, makeup & hair'],
           ['E-Shop & Fitting', 'Consistent 170 cm / 34 FR frame · lookbooks & showrooms'],
           ['Jewelry & Hands', 'Immaculate manicured hands, rings & luxury skincare']
@@ -1040,6 +1051,17 @@
         navigator.clipboard.writeText(email).then(() => showToast(lang === 'fr' ? 'Email copié ✓' : 'Email copied ✓'));
       } else {
         showToast(email);
+      }
+    });
+
+    document.getElementById('btnCopyStats').addEventListener('click', () => {
+      const txt = lang === 'fr'
+        ? 'Jade Frediani (27 ans) — 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 EU · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret poignet extérieur (facilement masquable) · Permis B · Provence / Paris / Europe · contact.jadefrediani@gmail.com'
+        : 'Jade Frediani (27) — 170 cm (5\'7") · 80-64-83 (31"-25"-33") · Dress 34 FR / XS · Shoes 39 EU / 8 US · Green eyes · Light brown hair · 1 small outer-wrist tattoo (easily concealed) · Driver’s license · Provence / Paris / Europe · contact.jadefrediani@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(lang === 'fr' ? 'Fiche mensurations copiée ✓' : 'Model stats copied ✓'));
+      } else {
+        showToast(txt);
       }
     });
 

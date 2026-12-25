@@ -29,8 +29,8 @@ window.JADE_PORTFOLIO_CONFIG = {
     eyesEn: 'Green',
     hairFr: 'Châtain clair',
     hairEn: 'Light Brown',
-    tattoosFr: '1 discret (poignet int.)',
-    tattoosEn: '1 small (inner wrist)',
+    tattoosFr: '1 discret (poignet ext.)',
+    tattoosEn: '1 small (outer wrist)',
     locationFr: 'Provence · Paris · Europe',
     locationEn: 'Provence · Paris · Europe'
   }
