@@ -66,19 +66,25 @@
     .topbar-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
     }
     .brand-wordmark {
-      font-size: 20px;
-      letter-spacing: 0.14em;
+      font-size: 16px;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       font-weight: 500;
       white-space: nowrap;
     }
+    @media (min-width: 640px) {
+      .topbar-inner { padding: 14px 20px; gap: 16px; }
+      .brand-wordmark { font-size: 20px; letter-spacing: 0.14em; }
+    }
+    .hide-xs { display: none !important; }
+    @media (min-width: 520px) { .hide-xs { display: inline-flex !important; } }
     .nav-links {
       display: none;
       align-items: center;
@@ -596,8 +602,8 @@
           <button type="button" class="lang-btn active" data-lang="fr">FR</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
-        <a href="./compcard.html" class="btn-outline" style="padding:8px 13px;" data-i18n="btnCompShort">Comp Card</a>
-        <a href="#contact" class="btn-dark" style="padding:8px 14px;" data-i18n="btnBookShort">Book</a>
+        <a href="./compcard.html" class="btn-outline hide-xs" style="padding:8px 13px;" data-i18n="btnCompShort">Comp Card</a>
+        <a href="#contact" class="btn-dark" style="padding:8px 13px;" data-i18n="btnBookShort">Book</a>
       </div>
     </div>
   </header>
