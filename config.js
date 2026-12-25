@@ -1,5 +1,6 @@
 // Configuration du Portfolio Mannequin — Jade Frediani
-// Modifiez simplement les champs ci-dessous pour mettre à jour le site & la Comp Card PDF.
+// Clé Supabase publique "Publishable" uniquement : toute écriture et donnée privée
+// est protégée côté serveur par les règles RLS strictes (2 comptes autorisés : Jade & Jimmy).
 window.JADE_PORTFOLIO_CONFIG = {
   fullName: 'Jade Frediani',
   email: 'contact.jadefrediani@gmail.com',
@@ -7,10 +8,14 @@ window.JADE_PORTFOLIO_CONFIG = {
   instagramUrl: 'https://www.instagram.com/jade.frediani/',
   tiktokUrl: 'https://www.tiktok.com/@jade_frd',
   pinterestUrl: 'https://www.pinterest.com/jadefrediani',
-  // Optionnel : coller un lien YouTube/Vimeo embed ou fichier .mp4 pour activer la vidéo Self-Tape
+  // Connexion Supabase partagée (mêmes identifiants privés Jade & Jimmy)
+  supabaseUrl: 'https://evmbgwzszvjppuacgnrk.supabase.co',
+  supabasePublishableKey: 'sb_publishable_GNSJkDLfWH5blkRL_oGX-g_RXcETk4r',
+  studioId: 'studio-dore-la-garde',
+  profileId: 'jade-frediani',
+  // Valeurs par défaut (surchargées en direct par les publications de studio.html)
   selfTapeEmbedUrl: '',
-  // Optionnel : renseigner le nom de l'agence principale une fois signée
-  agencyLabel: 'Direct Booking & Representation',
+  agencyLabel: '',
   liveDomainUrl: 'https://jadefrediani.fr',
   stats: {
     heightCm: '170 cm',

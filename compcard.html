@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comp Card PDF — Jade Frediani (Model Sedcard A5)</title>
+  <title>Comp Card — Jade Frediani (Model Sedcard A5)</title>
+  <meta name="description" content="Official Model Comp Card / Sedcard — Jade Frediani (170 cm / 5'7&quot; · Size 34 FR · Provence / Paris / Europe)." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='28' letter-spacing='2' fill='%23F7F5F2'%3EJF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script src="./config.js"></script>
   <style>
@@ -17,7 +18,6 @@
       --stone: #F5F2EE;
       --border: #E5DFD7;
       --accent: #8B7355;
-      --gold: #C59B57;
     }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     body {
@@ -29,23 +29,29 @@
     }
     .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
-    /* Visual Studio Composer Toolbar */
-    .toolbar {
+    /* Minimal Agency Header — 100% Public Clean (zero editor chrome) */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px 14px;
-      box-shadow: 0 6px 24px rgba(17, 17, 17, 0.05);
+      padding: 12px 16px;
     }
-    .tb-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-    .tb-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .tb-top h1 { margin: 0; font-size: 21px; font-weight: 500; letter-spacing: 0.04em; line-height: 1.1; }
-    .tb-top span { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
-    .tb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; }
-    .pill-group { display: inline-flex; flex-wrap: wrap; background: var(--stone); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
+    .tb-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tb-title h1 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: 0.05em; line-height: 1.1; }
+    .tb-title span { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+    .tb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill-group { display: inline-flex; background: var(--stone); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
     .pill-btn {
       border: 0;
       background: transparent;
@@ -56,7 +62,6 @@
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
-      transition: all 0.15s ease;
     }
     .pill-btn.active { background: var(--ink); color: #FFFFFF; }
     .btn-dark {
@@ -86,172 +91,11 @@
       font-family: inherit;
     }
     .btn-outline:hover { background: var(--stone); }
-    .agency-input {
-      padding: 6px 12px;
-      border: 1px solid #D8CFC4;
-      border-radius: 999px;
-      font-size: 11px;
-      font-family: inherit;
-      color: var(--ink);
-      background: #FFFFFF;
-      min-width: 190px;
-    }
-
-    /* Visual Slot Selector + Photo Carousel Picker */
-    .picker-panel {
-      background: var(--stone);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .picker-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .slot-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .slot-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px 4px 4px;
-      border-radius: 999px;
-      border: 1.5px solid #DDD6CC;
-      background: #FFFFFF;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.16s ease;
-    }
-    .slot-tab img {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-    .slot-tab.active {
-      border-color: var(--ink);
-      background: var(--ink);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(17, 17, 17, 0.18);
-    }
-
-    .picker-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; }
-    .crop-group { display: inline-flex; align-items: center; gap: 3px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 999px; padding: 2px; }
-    .crop-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 4px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .crop-btn.active { background: var(--accent); color: #FFFFFF; }
-
-    /* Horizontal Visual Carousel */
-    .carousel-shell {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .car-arrow {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      border: 1px solid #D8CFC4;
-      background: #FFFFFF;
-      color: var(--ink);
-      font-size: 16px;
-      line-height: 1;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .car-arrow:hover { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
-    .carousel-track {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      padding: 3px 2px 5px;
-      flex: 1;
-      scrollbar-width: thin;
-      scrollbar-color: #CFC6BA transparent;
-    }
-    .thumb-card {
-      position: relative;
-      width: 68px;
-      height: 90px;
-      flex: 0 0 auto;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      background: #E5DFD7;
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .thumb-card:hover { transform: translateY(-2px); border-color: #9E8B73; }
-    .thumb-card.selected {
-      border-color: var(--ink);
-      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--gold);
-      transform: translateY(-2px);
-    }
-    .thumb-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-    .thumb-hd {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      background: rgba(17, 17, 17, 0.78);
-      color: #F3DEC0;
-      font-size: 8px;
-      font-weight: 700;
-      padding: 1.5px 4px;
-      border-radius: 4px;
-      letter-spacing: 0.05em;
-    }
-    .thumb-cat {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 10px 4px 3px;
-      background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.78) 100%);
-      color: #FFFFFF;
-      font-size: 8px;
-      font-weight: 600;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
 
     /* Preview stage */
     .stage {
-      max-width: 1120px;
-      margin: 24px auto 60px;
+      max-width: 1100px;
+      margin: 28px auto 60px;
       padding: 0 16px;
       display: flex;
       flex-wrap: wrap;
@@ -270,49 +114,11 @@
       overflow: hidden;
       box-shadow: 0 18px 46px rgba(17, 17, 17, 0.16);
     }
-
-    /* Interactive slot highlighting (screen only) */
-    .editable-slot {
-      position: relative;
-      cursor: pointer;
-    }
-    .slot-chip {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      z-index: 6;
-      background: rgba(17, 17, 17, 0.72);
-      color: #FFFFFF;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: 999px;
-      backdrop-filter: blur(4px);
-      opacity: 0;
-      transition: opacity 0.18s ease, background 0.18s ease;
-      pointer-events: none;
-    }
-    .editable-slot:hover .slot-chip,
-    .editable-slot.is-active .slot-chip { opacity: 1; }
-    .editable-slot.is-active::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border: 3px solid var(--gold);
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
-      pointer-events: none;
-      z-index: 5;
-    }
-    .editable-slot.is-active .slot-chip { background: var(--gold); color: #111111; }
-
-    /* FRONT (RECTO) */
     .front-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center 22%;
       display: block;
     }
     .front-overlay {
@@ -324,7 +130,6 @@
       background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.58) 70%, rgba(17,17,17,0.78) 100%);
       color: #FFFFFF;
       text-align: center;
-      pointer-events: none;
     }
     .front-name {
       font-size: 30pt;
@@ -357,15 +162,12 @@
       gap: 3.5mm;
       height: 152mm;
     }
-    .back-cell {
-      overflow: hidden;
-      background: var(--stone);
-    }
+    .back-cell { overflow: hidden; background: var(--stone); }
     .back-cell img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center 22%;
       display: block;
     }
     .back-info {
@@ -377,12 +179,7 @@
       gap: 4mm;
     }
     .back-left { flex: 1; min-width: 0; }
-    .back-name-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 4mm;
-    }
+    .back-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; }
     .back-name {
       font-size: 16pt;
       letter-spacing: 0.14em;
@@ -420,11 +217,7 @@
       color: var(--ink);
       font-weight: 500;
     }
-    .back-qr {
-      width: 21mm;
-      flex-shrink: 0;
-      text-align: center;
-    }
+    .back-qr { width: 21mm; flex-shrink: 0; text-align: center; }
     .back-qr svg { width: 19mm; height: 19mm; display: block; margin: 0 auto; }
     .back-qr span {
       display: block;
@@ -436,26 +229,14 @@
       font-weight: 600;
     }
 
-    /* Minimal public view vs ?edit=1 studio composer mode */
-    body:not(.edit-mode) .edit-only,
-    body:not(.edit-mode) .slot-chip { display: none !important; }
-    body:not(.edit-mode) .editable-slot { cursor: default !important; }
-    body:not(.edit-mode) .editable-slot.is-active::after { display: none !important; border: 0 !important; box-shadow: none !important; }
-    body.edit-mode .public-only { display: none !important; }
-
     @media (max-width: 620px) {
-      .sedcard {
-        transform-origin: top center;
-        transform: scale(0.62);
-        margin-bottom: -78mm;
-      }
+      .sedcard { transform-origin: top center; transform: scale(0.62); margin-bottom: -78mm; }
     }
 
     @media print {
       @page { size: A5 portrait; margin: 0; }
       body { background: #FFFFFF !important; }
-      .no-print, .slot-chip { display: none !important; }
-      .editable-slot.is-active::after { display: none !important; border: 0 !important; box-shadow: none !important; }
+      .no-print { display: none !important; }
       .stage { margin: 0; padding: 0; max-width: none; display: block; }
       .card-col { display: block; page-break-after: always; break-after: page; }
       .card-col:last-child { page-break-after: auto; break-after: auto; }
@@ -465,99 +246,43 @@
 </head>
 <body>
 
-  <header class="toolbar no-print">
+  <header class="topbar no-print">
     <div class="tb-inner">
-      <div class="tb-top">
-        <div>
-          <h1 class="font-serif">Comp Card — Jade Frediani</h1>
-          <span class="public-only">Sedcard officielle · Format A5 recto-verso · 170 cm / 5'7" · Taille 34 FR</span>
-          <span class="edit-only">Atelier privé · Clique sur une case (Recto ou Verso 1–4) puis choisis sa photo dans le carrousel</span>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-          <div class="pill-group public-only">
-            <button type="button" class="pill-btn active" data-lang="en">EN</button>
-            <button type="button" class="pill-btn" data-lang="fr">FR</button>
-          </div>
-          <a href="./index.html" class="btn-outline">← Portfolio</a>
-          <button id="btnPrint" type="button" class="btn-dark">Télécharger / Imprimer (PDF)</button>
-        </div>
+      <div class="tb-title">
+        <h1 class="font-serif">Comp Card — Jade Frediani</h1>
+        <span>Official Model Sedcard · A5 (148 × 210 mm) · 170 cm / 5'7" · Size 34 FR</span>
       </div>
-
-      <div class="tb-row edit-only">
-        <strong style="color:var(--muted); text-transform:uppercase; letter-spacing:0.08em;">Presets :</strong>
-        <div class="pill-group">
-          <button type="button" class="pill-btn active" data-preset="commercial">Commercial</button>
-          <button type="button" class="pill-btn" data-preset="beauty">Beauté &amp; Bijoux</button>
-          <button type="button" class="pill-btn" data-preset="eshop">E-Shop</button>
-          <button type="button" class="pill-btn" data-preset="bridal">Bridal</button>
-        </div>
-        <input id="inAgency" type="text" class="agency-input" placeholder="Agence / Mention (opt.)" />
-        <div class="pill-group" style="margin-left:auto;">
+      <div class="tb-actions">
+        <div class="pill-group" role="group" aria-label="Language">
           <button type="button" class="pill-btn active" data-lang="en">EN</button>
           <button type="button" class="pill-btn" data-lang="fr">FR</button>
         </div>
-      </div>
-
-      <!-- Visual Interactive Photo Carousel Picker (private ?edit=1 mode only) -->
-      <div class="picker-panel edit-only">
-        <div class="picker-header">
-          <div id="slotTabs" class="slot-tabs" role="tablist" aria-label="Emplacements Comp Card"></div>
-          <div class="picker-tools">
-            <div id="catFilters" class="pill-group" aria-label="Filtrer carrousel"></div>
-            <div class="crop-group" title="Ajuster le cadrage vertical de la photo sélectionnée">
-              <span style="padding:0 5px; font-size:10px; color:var(--muted); font-weight:600;">Cadrage :</span>
-              <button type="button" class="crop-btn" data-crop="center 8%">Haut</button>
-              <button type="button" class="crop-btn active" data-crop="center 22%">Normal</button>
-              <button type="button" class="crop-btn" data-crop="center 50%">Centre</button>
-              <button type="button" class="crop-btn" data-crop="center 80%">Bas</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="carousel-shell">
-          <button id="btnCarPrev" type="button" class="car-arrow" aria-label="Défiler à gauche">‹</button>
-          <div id="carouselTrack" class="carousel-track"></div>
-          <button id="btnCarNext" type="button" class="car-arrow" aria-label="Défiler à droite">›</button>
-        </div>
+        <a href="./index.html" class="btn-outline">← Portfolio</a>
+        <button id="btnPrint" type="button" class="btn-dark">Télécharger / Imprimer (PDF)</button>
       </div>
     </div>
   </header>
 
   <main class="stage">
-    <!-- RECTO / FRONT -->
     <div class="card-col">
-      <span class="side-tag no-print">Recto · Front (A5 — 148 × 210 mm)</span>
-      <article id="slot-0" class="sedcard editable-slot is-active" data-slot="0" title="Cliquer pour changer la photo Recto">
-        <span class="slot-chip no-print">Recto · En cours</span>
+      <span class="side-tag no-print">Recto · Front (A5)</span>
+      <article class="sedcard">
         <img id="imgFront" class="front-photo" src="./img/wedding-03.jpg" alt="Jade Frediani Comp Card Front" />
         <div class="front-overlay">
           <h2 class="front-name font-serif">Jade Frediani</h2>
-          <div id="frontMeta" class="front-meta">Paris · Provence · Mobile Europe</div>
+          <div class="front-meta">Paris · Provence · Mobile Europe</div>
         </div>
       </article>
     </div>
 
-    <!-- VERSO / BACK -->
     <div class="card-col">
-      <span class="side-tag no-print">Verso · Back (A5 — 148 × 210 mm)</span>
+      <span class="side-tag no-print">Verso · Back (A5)</span>
       <article class="sedcard back-card">
         <div class="back-grid">
-          <div id="slot-1" class="back-cell editable-slot" data-slot="1" title="Cliquer pour changer Verso 1">
-            <span class="slot-chip no-print">Verso 1</span>
-            <img id="imgB1" src="./img/portraits-05.jpg" alt="Jade Frediani 1" />
-          </div>
-          <div id="slot-2" class="back-cell editable-slot" data-slot="2" title="Cliquer pour changer Verso 2">
-            <span class="slot-chip no-print">Verso 2</span>
-            <img id="imgB2" src="./img/eshop-04.jpg" alt="Jade Frediani 2" />
-          </div>
-          <div id="slot-3" class="back-cell editable-slot" data-slot="3" title="Cliquer pour changer Verso 3">
-            <span class="slot-chip no-print">Verso 3</span>
-            <img id="imgB3" src="./img/eshop-01.jpg" alt="Jade Frediani 3" />
-          </div>
-          <div id="slot-4" class="back-cell editable-slot" data-slot="4" title="Cliquer pour changer Verso 4">
-            <span class="slot-chip no-print">Verso 4</span>
-            <img id="imgB4" src="./img/polas-03.jpg" alt="Jade Frediani 4" />
-          </div>
+          <div class="back-cell"><img id="imgB1" src="./img/portraits-05.jpg" alt="Jade Frediani Beauty" /></div>
+          <div class="back-cell"><img id="imgB2" src="./img/eshop-04.jpg" alt="Jade Frediani E-Shop" /></div>
+          <div class="back-cell"><img id="imgB3" src="./img/eshop-01.jpg" alt="Jade Frediani Commercial" /></div>
+          <div class="back-cell"><img id="imgB4" src="./img/polas-03.jpg" alt="Jade Frediani Natural Digital" /></div>
         </div>
 
         <div class="back-info">
@@ -580,151 +305,32 @@
 
   <script>
     const CFG = window.JADE_PORTFOLIO_CONFIG || {};
-    const ALL_PHOTOS = [
-      { id: 'wedding-03', src: './img/wedding-03.jpg', cat: 'bridal', tag: 'Bridal', hd: true },
-      { id: 'portraits-05', src: './img/portraits-05.jpg', cat: 'beauty', tag: 'Beauté', hd: false },
-      { id: 'portraits-01', src: './img/portraits-01.jpg', cat: 'beauty', tag: 'Riviera', hd: true },
-      { id: 'portraits-02', src: './img/portraits-02.jpg', cat: 'beauty', tag: 'Été', hd: false },
-      { id: 'portraits-03', src: './img/portraits-03.jpg', cat: 'beauty', tag: 'Resort', hd: false },
-      { id: 'portraits-04', src: './img/portraits-04.jpg', cat: 'beauty', tag: 'Palmier', hd: false },
-      { id: 'eshop-01', src: './img/eshop-01.jpg', cat: 'eshop', tag: 'Sourire', hd: true },
-      { id: 'eshop-02', src: './img/eshop-02.jpg', cat: 'eshop', tag: 'Lunettes', hd: false },
-      { id: 'eshop-03', src: './img/eshop-03.jpg', cat: 'eshop', tag: 'Maille', hd: false },
-      { id: 'eshop-04', src: './img/eshop-04.jpg', cat: 'eshop', tag: 'E-Shop', hd: false },
-      { id: 'eshop-05', src: './img/eshop-05.jpg', cat: 'eshop', tag: 'Lookbook', hd: false },
-      { id: 'wedding-01', src: './img/wedding-01.jpg', cat: 'bridal', tag: 'Robe', hd: true },
-      { id: 'wedding-02', src: './img/wedding-02.jpg', cat: 'bridal', tag: 'Couture', hd: true },
-      { id: 'wedding-04', src: './img/wedding-04.jpg', cat: 'bridal', tag: 'Dos', hd: true },
-      { id: 'jewelry-04', src: './img/jewelry-04.jpg', cat: 'jewelry', tag: 'Mains Mer', hd: false },
-      { id: 'jewelry-03', src: './img/jewelry-03.jpg', cat: 'jewelry', tag: 'Bagues', hd: true },
-      { id: 'jewelry-05', src: './img/jewelry-05.jpg', cat: 'jewelry', tag: 'Mains Ciel', hd: false },
-      { id: 'jewelry-02', src: './img/jewelry-02.jpg', cat: 'jewelry', tag: 'Créoles', hd: true },
-      { id: 'polas-03', src: './img/polas-03.jpg', cat: 'polas', tag: 'Pola 3/4', hd: true },
-      { id: 'polas-02', src: './img/polas-02.jpg', cat: 'polas', tag: 'Pola Face', hd: true },
-      { id: 'polas-01', src: './img/polas-01.jpg', cat: 'polas', tag: 'Pola Profil', hd: true }
-    ];
-
-    const PRESETS = {
-      commercial: ['wedding-03', 'portraits-05', 'eshop-04', 'eshop-01', 'polas-03'],
-      beauty: ['portraits-05', 'jewelry-04', 'jewelry-03', 'wedding-02', 'polas-03'],
-      eshop: ['eshop-04', 'eshop-02', 'eshop-01', 'portraits-03', 'polas-02'],
-      bridal: ['wedding-03', 'wedding-01', 'wedding-02', 'portraits-01', 'polas-01']
-    };
-
-    const SLOT_LABELS = ['Recto', 'Verso 1', 'Verso 2', 'Verso 3', 'Verso 4'];
+    const VALID_PHOTOS = new Set([
+      'wedding-03','portraits-05','portraits-01','portraits-02','portraits-03','portraits-04',
+      'eshop-01','eshop-02','eshop-03','eshop-04','eshop-05',
+      'wedding-01','wedding-02','wedding-04',
+      'jewelry-04','jewelry-03','jewelry-05','jewelry-02',
+      'polas-03','polas-02','polas-01'
+    ]);
     const IMG_IDS = ['imgFront', 'imgB1', 'imgB2', 'imgB3', 'imgB4'];
-    const CATS = [
-      { id: 'all', label: 'Tout' },
-      { id: 'beauty', label: 'Beauté' },
-      { id: 'eshop', label: 'E-Shop' },
-      { id: 'bridal', label: 'Bridal' },
-      { id: 'jewelry', label: 'Bijoux/Mains' },
-      { id: 'polas', label: 'Polas' }
-    ];
-
-    const IS_EDIT_MODE = new URLSearchParams(window.location.search).get('edit') === '1';
-    if (IS_EDIT_MODE) {
-      document.body.classList.add('edit-mode');
-    } else {
-      document.querySelectorAll('[data-slot]').forEach((el) => el.removeAttribute('title'));
-    }
 
     let lang = 'en';
-    let activeSlot = 0;
-    let activeCat = 'all';
-    let slotPhotos = [...PRESETS.commercial];
+    let agencyLabel = CFG.agencyLabel || '';
+    let slotPhotos = ['wedding-03', 'portraits-05', 'eshop-04', 'eshop-01', 'polas-03'];
     let slotCrops = ['center 22%', 'center 22%', 'center 22%', 'center 22%', 'center 22%'];
 
-    function getPhoto(pid) {
-      return ALL_PHOTOS.find((x) => x.id === pid) || ALL_PHOTOS[0];
-    }
-
-    function renderCardPhotos() {
-      slotPhotos.forEach((pid, idx) => {
-        const p = getPhoto(pid);
-        const imgEl = document.getElementById(IMG_IDS[idx]);
-        imgEl.src = p.src;
-        imgEl.style.objectPosition = slotCrops[idx];
-        const slotEl = document.getElementById('slot-' + idx);
-        slotEl.classList.toggle('is-active', idx === activeSlot);
-        const chip = slotEl.querySelector('.slot-chip');
-        if (chip) chip.textContent = idx === activeSlot ? `${SLOT_LABELS[idx]} · En cours` : SLOT_LABELS[idx];
+    function renderPhotos() {
+      IMG_IDS.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        const pid = VALID_PHOTOS.has(slotPhotos[idx]) ? slotPhotos[idx] : 'wedding-03';
+        el.src = `./img/${pid}.jpg`;
+        el.style.objectPosition = slotCrops[idx] || 'center 22%';
       });
     }
 
-    function renderSlotTabs() {
-      document.getElementById('slotTabs').innerHTML = SLOT_LABELS.map((lbl, idx) => {
-        const p = getPhoto(slotPhotos[idx]);
-        return `<button type="button" class="slot-tab ${idx === activeSlot ? 'active' : ''}" data-pick-slot="${idx}"><img src="${p.src}" alt="${lbl}" /><span>${lbl}</span></button>`;
-      }).join('');
-      document.querySelectorAll('[data-pick-slot]').forEach((b) => {
-        b.addEventListener('click', () => selectSlot(Number(b.dataset.pickSlot)));
-      });
-    }
-
-    function renderCatFilters() {
-      document.getElementById('catFilters').innerHTML = CATS.map((c) => `
-        <button type="button" class="pill-btn ${activeCat === c.id ? 'active' : ''}" data-car-cat="${c.id}">${c.label}</button>
-      `).join('');
-      document.querySelectorAll('[data-car-cat]').forEach((b) => {
-        b.addEventListener('click', () => { activeCat = b.dataset.carCat; renderCatFilters(); renderCarousel(); });
-      });
-    }
-
-    function renderCarousel() {
-      const currentPid = slotPhotos[activeSlot];
-      const list = activeCat === 'all' ? ALL_PHOTOS : ALL_PHOTOS.filter((p) => p.cat === activeCat);
-      const track = document.getElementById('carouselTrack');
-      track.innerHTML = list.map((p) => `
-        <button type="button" class="thumb-card ${p.id === currentPid ? 'selected' : ''}" data-thumb-id="${p.id}" title="${p.tag}${p.hd ? ' (4K impression)' : ''}">
-          <img src="${p.src}" alt="${p.tag}" loading="lazy" />
-          ${p.hd ? '<span class="thumb-hd">4K</span>' : ''}
-          <span class="thumb-cat">${p.tag}</span>
-        </button>
-      `).join('');
-
-      document.querySelectorAll('[data-thumb-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          slotPhotos[activeSlot] = btn.dataset.thumbId;
-          document.querySelectorAll('[data-preset]').forEach((x) => x.classList.remove('active'));
-          renderCardPhotos();
-          renderSlotTabs();
-          renderCarousel();
-        });
-      });
-
-      const activeThumb = track.querySelector('.thumb-card.selected');
-      if (activeThumb) activeThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-    }
-
-    function syncCropButtons() {
-      const cur = slotCrops[activeSlot];
-      document.querySelectorAll('[data-crop]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.crop === cur);
-      });
-    }
-
-    function selectSlot(idx) {
-      activeSlot = idx;
-      renderCardPhotos();
-      renderSlotTabs();
-      renderCarousel();
-      syncCropButtons();
-    }
-
-    function applyPreset(key) {
-      slotPhotos = [...(PRESETS[key] || PRESETS.commercial)];
-      slotCrops = ['center 22%', 'center 22%', 'center 22%', 'center 22%', 'center 22%'];
-      renderCardPhotos();
-      renderSlotTabs();
-      renderCarousel();
-      syncCropButtons();
-    }
-
-    function renderStatsAndMeta() {
-      const ag = (document.getElementById('inAgency').value || '').trim();
-      document.getElementById('backAgency').textContent = ag || (lang === 'en' ? 'Direct Booking' : 'Booking Direct');
-      document.getElementById('frontMeta').textContent = 'Paris · Provence · Mobile Europe';
+    function renderStats() {
+      document.getElementById('backAgency').textContent = agencyLabel || (lang === 'en' ? 'Direct Booking' : 'Booking Direct');
+      document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('active', x.dataset.lang === lang));
       const items = lang === 'en'
         ? [
             ['Height', '170 cm / 5\'7"'],
@@ -761,42 +367,39 @@
       box.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true });
     }
 
-    // Bind direct clicks on the 5 Comp Card photo slots (active only in private ?edit=1 mode)
-    document.querySelectorAll('[data-slot]').forEach((el) => {
-      el.addEventListener('click', () => { if (IS_EDIT_MODE) selectSlot(Number(el.dataset.slot)); });
-    });
+    async function loadLivePublishedCard() {
+      if (!CFG.supabaseUrl || !CFG.supabasePublishableKey) return;
+      try {
+        const url = `${CFG.supabaseUrl}/rest/v1/model_public_card?profile_id=eq.${encodeURIComponent(CFG.profileId || 'jade-frediani')}&select=slot_photos,slot_crops,agency_label,default_lang`;
+        const res = await fetch(url, {
+          headers: {
+            apikey: CFG.supabasePublishableKey,
+            Authorization: `Bearer ${CFG.supabasePublishableKey}`
+          }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        const row = Array.isArray(rows) ? rows[0] : null;
+        if (!row) return;
+        if (Array.isArray(row.slot_photos) && row.slot_photos.length === 5) slotPhotos = row.slot_photos;
+        if (Array.isArray(row.slot_crops) && row.slot_crops.length === 5) slotCrops = row.slot_crops;
+        if (typeof row.agency_label === 'string') agencyLabel = row.agency_label;
+        if (row.default_lang === 'fr' || row.default_lang === 'en') lang = row.default_lang;
+        renderPhotos();
+        renderStats();
+      } catch (e) {}
+    }
 
-    document.querySelectorAll('[data-crop]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        slotCrops[activeSlot] = btn.dataset.crop;
-        renderCardPhotos();
-        syncCropButtons();
-      });
-    });
-
-    document.getElementById('btnCarPrev').addEventListener('click', () => {
-      document.getElementById('carouselTrack').scrollBy({ left: -260, behavior: 'smooth' });
-    });
-    document.getElementById('btnCarNext').addEventListener('click', () => {
-      document.getElementById('carouselTrack').scrollBy({ left: 260, behavior: 'smooth' });
-    });
-
-    document.getElementById('inAgency').addEventListener('input', renderStatsAndMeta);
-    document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('[data-preset]').forEach((x) => x.classList.toggle('active', x === b));
-      applyPreset(b.dataset.preset);
-    }));
     document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
       lang = b.dataset.lang;
-      document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('active', x.dataset.lang === lang));
-      renderStatsAndMeta();
+      renderStats();
     }));
     document.getElementById('btnPrint').addEventListener('click', () => window.print());
 
-    renderCatFilters();
-    applyPreset('commercial');
-    renderStatsAndMeta();
+    renderPhotos();
+    renderStats();
     renderQr();
+    loadLivePublishedCard();
   </script>
 </body>
 </html>

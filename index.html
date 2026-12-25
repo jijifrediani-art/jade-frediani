@@ -1017,7 +1017,11 @@
 
       const vSlot = document.getElementById('videoSlot');
       if (CFG.selfTapeEmbedUrl) {
-        vSlot.innerHTML = `<iframe src="${CFG.selfTapeEmbedUrl}" title="Self-Tape Jade Frediani" allowfullscreen></iframe>`;
+        if (/\.mp4(\?|$)/i.test(CFG.selfTapeEmbedUrl)) {
+          vSlot.innerHTML = `<video src="${CFG.selfTapeEmbedUrl}" controls playsinline style="width:100%;height:100%;object-fit:contain;background:#000;"></video>`;
+        } else {
+          vSlot.innerHTML = `<iframe src="${CFG.selfTapeEmbedUrl}" title="Self-Tape Jade Frediani" allowfullscreen></iframe>`;
+        }
       } else {
         vSlot.innerHTML = `<div style="max-width:340px; space-y:8px;"><div style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#D8C09B; margin-bottom:8px;">FR / EN · 30 SEC</div><div style="font-size:13px; color:#DDD6CE; line-height:1.6;">${d.videoPlaceholder}</div></div>`;
       }
@@ -1065,8 +1069,36 @@
       }
     });
 
+    async function syncPublicProfileFromSupabase() {
+      if (!CFG.supabaseUrl || !CFG.supabasePublishableKey) return;
+      try {
+        const url = `${CFG.supabaseUrl}/rest/v1/model_public_card?profile_id=eq.${encodeURIComponent(CFG.profileId || 'jade-frediani')}&select=self_tape_url,agency_label,languages_fr,languages_en`;
+        const res = await fetch(url, {
+          headers: {
+            apikey: CFG.supabasePublishableKey,
+            Authorization: `Bearer ${CFG.supabasePublishableKey}`
+          }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        const row = Array.isArray(rows) ? rows[0] : null;
+        if (!row) return;
+        let changed = false;
+        if (typeof row.self_tape_url === 'string' && row.self_tape_url.trim()) {
+          CFG.selfTapeEmbedUrl = row.self_tape_url.trim();
+          changed = true;
+        }
+        if (typeof row.agency_label === 'string' && row.agency_label.trim()) {
+          CFG.agencyLabel = row.agency_label.trim();
+          changed = true;
+        }
+        if (changed) renderAll();
+      } catch (e) {}
+    }
+
     document.getElementById('yrNow').textContent = String(new Date().getFullYear());
     renderAll();
+    syncPublicProfileFromSupabase();
   </script>
 </body>
 </html>
