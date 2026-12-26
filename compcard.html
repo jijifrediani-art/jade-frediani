@@ -20,16 +20,17 @@
       --accent: #8B7355;
     }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    body {
+    html, body {
       margin: 0;
       padding: 0;
       background: #EAE6E0;
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
     }
     .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
-    /* Minimal Agency Header — 100% Public Clean (zero editor chrome) */
+    /* Minimal Agency Header — 100% Public Clean */
     .topbar {
       position: sticky;
       top: 0;
@@ -40,7 +41,7 @@
       padding: 12px 16px;
     }
     .tb-inner {
-      max-width: 1100px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -48,7 +49,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .tb-title h1 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: 0.05em; line-height: 1.1; }
+    .tb-title h1 { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: 0.05em; line-height: 1.1; }
     .tb-title span { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
     .tb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .pill-group { display: inline-flex; background: var(--stone); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
@@ -68,11 +69,11 @@
       border: 0;
       background: var(--ink);
       color: #FFFFFF;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
       font-family: inherit;
@@ -92,27 +93,38 @@
     }
     .btn-outline:hover { background: var(--stone); }
 
-    /* Preview stage */
+    /* Responsive Fluid Stage — Zero clipping on ANY phone or desktop! */
     .stage {
-      max-width: 1100px;
-      margin: 28px auto 60px;
+      max-width: 1060px;
+      margin: 24px auto 60px;
       padding: 0 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 28px;
+      justify-items: center;
     }
-    .card-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    @media (min-width: 900px) {
+      .stage { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    .card-col {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
     .side-tag { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 
-    /* EXACT A5 SEDCARD / COMP CARD 148mm x 210mm */
+    /* Fluid A5 aspect ratio (148 / 210) using container query units (cqw) on screen */
     .sedcard {
-      width: 148mm;
-      height: 210mm;
+      width: 100%;
+      aspect-ratio: 148 / 210;
+      container-type: inline-size;
       background: #FFFFFF;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 18px 46px rgba(17, 17, 17, 0.16);
+      box-shadow: 0 18px 46px rgba(17, 17, 17, 0.15);
     }
     .front-photo {
       width: 100%;
@@ -126,13 +138,13 @@
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 26mm 10mm 9mm;
-      background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.58) 70%, rgba(17,17,17,0.78) 100%);
+      padding: 18cqw 7cqw 6cqw;
+      background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.58) 70%, rgba(17,17,17,0.8) 100%);
       color: #FFFFFF;
       text-align: center;
     }
     .front-name {
-      font-size: 30pt;
+      font-size: 7.4cqw;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       font-weight: 400;
@@ -140,27 +152,29 @@
       margin: 0;
     }
     .front-meta {
-      margin-top: 2.5mm;
-      font-size: 7.5pt;
-      letter-spacing: 0.24em;
+      margin-top: 1.8cqw;
+      font-size: 2cqw;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.88);
     }
 
     /* BACK (VERSO) */
     .back-card {
-      padding: 8mm 8mm 7mm;
+      padding: 5.2cqw 5.2cqw 4.5cqw;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       height: 100%;
+      gap: 3cqw;
     }
     .back-grid {
+      flex: 1;
+      min-height: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
-      gap: 3.5mm;
-      height: 152mm;
+      gap: 2.4cqw;
     }
     .back-cell { overflow: hidden; background: var(--stone); }
     .back-cell img {
@@ -171,66 +185,64 @@
       display: block;
     }
     .back-info {
-      border-top: 0.35mm solid #111111;
-      padding-top: 4mm;
+      flex-shrink: 0;
+      border-top: 0.25cqw solid #111111;
+      padding-top: 2.6cqw;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4mm;
+      gap: 3cqw;
     }
     .back-left { flex: 1; min-width: 0; }
-    .back-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; }
+    .back-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 2.5cqw; }
     .back-name {
-      font-size: 16pt;
+      font-size: 4cqw;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       font-weight: 500;
       line-height: 1;
     }
     .back-agency {
-      font-size: 6.5pt;
-      letter-spacing: 0.14em;
+      font-size: 1.75cqw;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent);
       font-weight: 600;
+      white-space: nowrap;
     }
     .back-stats {
-      margin-top: 2.8mm;
+      margin-top: 2cqw;
       display: flex;
       flex-wrap: wrap;
-      gap: 1.4mm 4.2mm;
-      font-size: 7pt;
+      gap: 1cqw 2.8cqw;
+      font-size: 1.9cqw;
       color: #2B2723;
-      line-height: 1.4;
+      line-height: 1.35;
     }
     .back-stats span strong {
-      font-size: 6pt;
+      font-size: 1.65cqw;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--muted);
-      margin-right: 1mm;
+      margin-right: 0.8cqw;
     }
     .back-contact {
-      margin-top: 2.5mm;
-      font-size: 7pt;
-      letter-spacing: 0.04em;
+      margin-top: 1.8cqw;
+      font-size: 1.85cqw;
+      letter-spacing: 0.03em;
       color: var(--ink);
       font-weight: 500;
     }
-    .back-qr { width: 21mm; flex-shrink: 0; text-align: center; }
-    .back-qr svg { width: 19mm; height: 19mm; display: block; margin: 0 auto; }
+    .back-qr { width: 14cqw; flex-shrink: 0; text-align: center; }
+    .back-qr svg { width: 13cqw; height: 13cqw; display: block; margin: 0 auto; }
     .back-qr span {
       display: block;
-      margin-top: 1mm;
-      font-size: 5pt;
-      letter-spacing: 0.12em;
+      margin-top: 0.8cqw;
+      font-size: 1.35cqw;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
       font-weight: 600;
-    }
-
-    @media (max-width: 620px) {
-      .sedcard { transform-origin: top center; transform: scale(0.62); margin-bottom: -78mm; }
     }
 
     @media print {
@@ -238,9 +250,9 @@
       body { background: #FFFFFF !important; }
       .no-print { display: none !important; }
       .stage { margin: 0; padding: 0; max-width: none; display: block; }
-      .card-col { display: block; page-break-after: always; break-after: page; }
+      .card-col { max-width: none; width: auto; display: block; page-break-after: always; break-after: page; }
       .card-col:last-child { page-break-after: auto; break-after: auto; }
-      .sedcard { transform: none !important; margin: 0 auto !important; box-shadow: none !important; width: 148mm; height: 210mm; }
+      .sedcard { width: 148mm !important; height: 210mm !important; box-shadow: none !important; margin: 0 auto; }
     }
   </style>
 </head>
@@ -250,7 +262,7 @@
     <div class="tb-inner">
       <div class="tb-title">
         <h1 class="font-serif">Comp Card — Jade Frediani</h1>
-        <span>Official Model Sedcard · A5 (148 × 210 mm) · 170 cm / 5'7" · Size 34 FR</span>
+        <span>Official Model Sedcard · A5 · 170 cm / 5'7" · Size 34 FR</span>
       </div>
       <div class="tb-actions">
         <div class="pill-group" role="group" aria-label="Language">
@@ -258,7 +270,7 @@
           <button type="button" class="pill-btn" data-lang="fr">FR</button>
         </div>
         <a href="./index.html" class="btn-outline">← Portfolio</a>
-        <button id="btnPrint" type="button" class="btn-dark">Télécharger / Imprimer (PDF)</button>
+        <button id="btnPrint" type="button" class="btn-dark">Télécharger / PDF</button>
       </div>
     </div>
   </header>
@@ -332,26 +344,8 @@
       document.getElementById('backAgency').textContent = agencyLabel || (lang === 'en' ? 'Direct Booking' : 'Booking Direct');
       document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('active', x.dataset.lang === lang));
       const items = lang === 'en'
-        ? [
-            ['Height', '170 cm / 5\'7"'],
-            ['Bust', '80 / 31"'],
-            ['Waist', '64 / 25"'],
-            ['Hips', '83 / 33"'],
-            ['Dress', '34 FR / XS'],
-            ['Shoes', '39 EU / 8 US'],
-            ['Eyes', 'Green'],
-            ['Hair', 'Light Brown']
-          ]
-        : [
-            ['Taille', '170 cm'],
-            ['Poitrine', '80 cm'],
-            ['Taille', '64 cm'],
-            ['Hanches', '83 cm'],
-            ['Confection', '34 FR'],
-            ['Pointure', '39 EU'],
-            ['Yeux', 'Verts'],
-            ['Cheveux', 'Châtain clair']
-          ];
+        ? [['Height','170 cm / 5\'7"'],['Bust','80 / 31"'],['Waist','64 / 25"'],['Hips','83 / 33"'],['Dress','34 FR / XS'],['Shoes','39 EU / 8 US'],['Eyes','Green'],['Hair','Light Brown']]
+        : [['Taille','170 cm'],['Poitrine','80 cm'],['Taille','64 cm'],['Hanches','83 cm'],['Confection','34 FR'],['Pointure','39 EU'],['Yeux','Verts'],['Cheveux','Châtain clair']];
       document.getElementById('backStats').innerHTML = items.map(([k, v]) => `<span><strong>${k}</strong>${v}</span>`).join('');
     }
 

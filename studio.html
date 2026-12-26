@@ -77,7 +77,7 @@
     .lock-card p { margin: 8px 0 20px; font-size: 12px; color: var(--muted); line-height: 1.6; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
     .field label { font-size: 11px; font-weight: 600; color: var(--muted); }
-    .input {
+    .input, textarea.input {
       width: 100%;
       padding: 10px 13px;
       border: 1px solid #DCD4C9;
@@ -92,7 +92,7 @@
       border: 0;
       background: var(--ink);
       color: #FFFFFF;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -120,11 +120,12 @@
       justify-content: center;
       gap: 6px;
     }
+    .btn-gold:disabled, .btn-dark:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-outline {
       border: 1px solid #D5CCC0;
       background: #FFFFFF;
       color: var(--ink);
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -150,16 +151,16 @@
       border-bottom: 1px solid var(--border);
     }
     .app-header-inner {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 11px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-badge {
       width: 34px;
       height: 34px;
@@ -173,12 +174,12 @@
       letter-spacing: 0.08em;
       flex-shrink: 0;
     }
-    .brand-row h2 { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.05; }
-    .brand-row span { font-size: 11px; color: var(--muted); display: block; }
-    .hdr-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .brand-row h2 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.05; }
+    .brand-row span { font-size: 11px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
+    .hdr-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .sync-pill {
       font-size: 11px;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: var(--ok-bg);
       color: var(--ok);
@@ -190,50 +191,124 @@
     .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 
     /* Main Tabs */
-    .main-wrap { max-width: 1140px; margin: 18px auto 70px; padding: 0 16px; }
+    .main-wrap { max-width: 1120px; margin: 16px auto 72px; padding: 0 14px; }
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 5px;
       background: #ECE6DD;
       border: 1px solid var(--border);
-      padding: 5px;
-      border-radius: 16px;
-      margin-bottom: 20px;
+      padding: 4px;
+      border-radius: 15px;
+      margin-bottom: 16px;
     }
     .nav-tab {
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 10px 8px;
-      border-radius: 12px;
-      font-size: 12px;
+      padding: 9px 4px;
+      border-radius: 11px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
       text-align: center;
       transition: all 0.16s ease;
     }
+    @media (min-width: 640px) { .nav-tab { font-size: 12px; padding: 10px 8px; } }
     .nav-tab.active { background: var(--ink); color: #FFFFFF; box-shadow: 0 4px 14px rgba(17, 17, 17, 0.14); }
-    @media (max-width: 600px) { .nav-tab { font-size: 11px; padding: 9px 4px; } }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
+    @media (min-width: 640px) { .card { padding: 22px; } }
     .card-head {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .card-head h3 { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.1; }
-    .card-head p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    .card-head h3 { margin: 0; font-size: 23px; font-weight: 500; line-height: 1.1; }
+    .card-head p { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    /* 2-Mode Switcher for Comp Card Studio (Choose Photos <-> Live Card Preview) */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--stone);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .mode-btn.active { background: var(--ink); color: #FFFFFF; box-shadow: 0 4px 12px rgba(17,17,17,0.12); }
+
+    /* NEAT SINGLE-ROW 5-SLOT STRIP (Always 1 clean horizontal line!) */
+    .slot-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .slot-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 4px 7px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--stone);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+      min-width: 0;
+    }
+    .slot-pill img {
+      width: 100%;
+      max-width: 44px;
+      aspect-ratio: 3 / 4;
+      border-radius: 7px;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .slot-pill span {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .slot-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 0 6px 16px rgba(17,17,17,0.16);
+    }
+    .slot-pill.active span { color: #F4DFB8; }
+    .slot-pill.active img { outline: 2px solid var(--gold); }
 
     /* Pill groups */
     .pill-group { display: inline-flex; flex-wrap: wrap; background: var(--stone); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
@@ -241,7 +316,7 @@
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
@@ -250,92 +325,309 @@
     }
     .pill-btn.active { background: var(--ink); color: #FFFFFF; }
 
-    /* Visual Comp Card Composer */
-    .picker-panel {
+    /* LARGE VISUAL PHOTO SELECTION GRID (tap to open full-screen selector) */
+    .photo-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) { .photo-pick-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
+    @media (min-width: 960px) { .photo-pick-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+    .pick-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
       background: var(--stone);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+    }
+    .pick-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .pick-card:hover img { transform: scale(1.03); }
+    .pick-card.is-current {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px #FFFFFF, 0 8px 22px rgba(197, 155, 87, 0.38);
+    }
+    .pick-badges {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .badge-hd { background: rgba(17,17,17,0.8); color: #F4DFB8; font-size: 9px; font-weight: 700; padding: 3px 6px; border-radius: 6px; }
+    .badge-used { background: var(--gold); color: #111111; font-size: 9px; font-weight: 700; padding: 3px 7px; border-radius: 999px; }
+    .pick-foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 10px 8px;
+      background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.82) 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* FULL-SCREEN PHOTO SELECTOR MODAL (Swipe / Arrows + Choose + Switch to Preview!) */
+    .fs-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: #0F0E0D;
+      color: #FFFFFF;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
     }
-    .picker-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .slot-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .slot-tab {
-      display: inline-flex;
+    .fs-top {
+      padding: 12px 14px;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px 4px 4px;
-      border-radius: 999px;
-      border: 1.5px solid #DDD6CC;
-      background: #FFFFFF;
-      color: var(--muted);
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      flex-shrink: 0;
+    }
+    .fs-slot-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+    }
+    .fs-slot-btn {
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: rgba(255,255,255,0.72);
+      padding: 6px 4px;
+      border-radius: 8px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
     }
-    .slot-tab img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
-    .slot-tab.active { border-color: var(--ink); background: var(--ink); color: #FFFFFF; }
-    .crop-group { display: inline-flex; align-items: center; gap: 3px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 999px; padding: 2px; }
-    .crop-btn { border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 999px; font-size: 10px; font-weight: 600; cursor: pointer; font-family: inherit; }
-    .crop-btn.active { background: var(--accent); color: #FFFFFF; }
-    .carousel-shell { display: flex; align-items: center; gap: 6px; }
-    .car-arrow { width: 30px; height: 30px; border-radius: 999px; border: 1px solid #D8CFC4; background: #FFFFFF; color: var(--ink); font-size: 16px; cursor: pointer; flex-shrink: 0; }
-    .carousel-track { display: flex; gap: 8px; overflow-x: auto; scroll-behavior: smooth; padding: 3px 2px 5px; flex: 1; }
-    .thumb-card { position: relative; width: 66px; height: 88px; flex: 0 0 auto; border-radius: 8px; overflow: hidden; border: 2px solid transparent; background: #E5DFD7; cursor: pointer; padding: 0; }
-    .thumb-card.selected { border-color: var(--ink); box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--gold); }
-    .thumb-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
-    .thumb-hd { position: absolute; top: 4px; right: 4px; background: rgba(17,17,17,0.78); color: #F3DEC0; font-size: 8px; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
-    .thumb-cat { position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 4px 3px; background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.78) 100%); color: #FFFFFF; font-size: 8px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* Comp Card Live Preview (A5 exact) */
-    .stage { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; padding: 8px 0; }
-    .card-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .side-tag { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-    .sedcard { width: 148mm; height: 210mm; background: #FFFFFF; position: relative; overflow: hidden; box-shadow: 0 14px 36px rgba(17,17,17,0.14); border: 1px solid #E5DFD7; }
-    .editable-slot { position: relative; cursor: pointer; }
-    .slot-chip { position: absolute; top: 8px; left: 8px; z-index: 6; background: rgba(17,17,17,0.72); color: #FFFFFF; font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; opacity: 0; pointer-events: none; }
-    .editable-slot:hover .slot-chip, .editable-slot.is-active .slot-chip { opacity: 1; }
-    .editable-slot.is-active .slot-chip { background: var(--gold); color: #111111; }
-    .editable-slot.is-active::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--gold); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.85); pointer-events: none; z-index: 5; }
-    .front-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .front-overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 26mm 10mm 9mm; background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.58) 70%, rgba(17,17,17,0.78) 100%); color: #FFFFFF; text-align: center; pointer-events: none; }
-    .front-name { font-size: 30pt; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 400; line-height: 1; margin: 0; }
-    .front-meta { margin-top: 2.5mm; font-size: 7.5pt; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.88); }
-    .back-card { padding: 8mm 8mm 7mm; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
-    .back-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3.5mm; height: 152mm; }
-    .back-cell { overflow: hidden; background: var(--stone); }
-    .back-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .back-info { border-top: 0.35mm solid #111111; padding-top: 4mm; display: flex; align-items: center; justify-content: space-between; gap: 4mm; }
-    .back-left { flex: 1; min-width: 0; }
-    .back-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; }
-    .back-name { font-size: 16pt; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; line-height: 1; }
-    .back-agency { font-size: 6.5pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-    .back-stats { margin-top: 2.8mm; display: flex; flex-wrap: wrap; gap: 1.4mm 4.2mm; font-size: 7pt; color: #2B2723; line-height: 1.4; }
-    .back-stats span strong { font-size: 6pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-right: 1mm; }
-    .back-contact { margin-top: 2.5mm; font-size: 7pt; color: var(--ink); font-weight: 500; }
-    .back-qr { width: 21mm; flex-shrink: 0; text-align: center; }
-    .back-qr svg { width: 19mm; height: 19mm; display: block; margin: 0 auto; }
-    .back-qr span { display: block; margin-top: 1mm; font-size: 5pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-
-    @media (max-width: 660px) {
-      .sedcard { transform-origin: top center; transform: scale(0.58); margin-bottom: -86mm; }
+    .fs-slot-btn.active { background: var(--gold); border-color: var(--gold); color: #111111; }
+    .fs-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 48px;
+    }
+    .fs-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .fs-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(17,17,17,0.72);
+      color: #FFFFFF;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fs-prev { left: 8px; }
+    .fs-next { right: 8px; }
+    .fs-bottom {
+      padding: 12px 14px 16px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      background: #171513;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .fs-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #D7CFC5;
+    }
+    .fs-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
     }
 
-    /* Grids & Cards for CRM / Castings / Checklist */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .kpi-box { background: var(--stone); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    /* FLUID UNCLIPPED A5 PREVIEW (Zero scale hacks -> NEVER cut off on mobile!) */
+    .stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      justify-items: center;
+      padding: 4px 0 8px;
+    }
+    @media (min-width: 860px) { .stage { grid-template-columns: 1fr 1fr; gap: 28px; } }
+    .card-col {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .side-tag { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .sedcard {
+      width: 100%;
+      aspect-ratio: 148 / 210;
+      container-type: inline-size;
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(17,17,17,0.14);
+      border: 1px solid #E5DFD7;
+    }
+    .editable-slot { position: relative; cursor: pointer; }
+    .slot-chip {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 6;
+      background: rgba(17,17,17,0.74);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .front-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .front-overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 18cqw 7cqw 6cqw; background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.58) 70%, rgba(17,17,17,0.8) 100%); color: #FFFFFF; text-align: center; pointer-events: none; }
+    .front-name { font-size: 7.4cqw; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 400; line-height: 1; margin: 0; }
+    .front-meta { margin-top: 1.8cqw; font-size: 2cqw; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.88); }
+    .back-card { padding: 5.2cqw 5.2cqw 4.5cqw; display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 3cqw; }
+    .back-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2.4cqw; }
+    .back-cell { overflow: hidden; background: var(--stone); }
+    .back-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .back-info { flex-shrink: 0; border-top: 0.25cqw solid #111111; padding-top: 2.6cqw; display: flex; align-items: center; justify-content: space-between; gap: 3cqw; }
+    .back-left { flex: 1; min-width: 0; }
+    .back-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 2.5cqw; }
+    .back-name { font-size: 4cqw; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; line-height: 1; }
+    .back-agency { font-size: 1.75cqw; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; white-space: nowrap; }
+    .back-stats { margin-top: 2cqw; display: flex; flex-wrap: wrap; gap: 1cqw 2.8cqw; font-size: 1.9cqw; color: #2B2723; line-height: 1.35; }
+    .back-stats span strong { font-size: 1.65cqw; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-right: 0.8cqw; }
+    .back-contact { margin-top: 1.8cqw; font-size: 1.85cqw; color: var(--ink); font-weight: 500; }
+    .back-qr { width: 14cqw; flex-shrink: 0; text-align: center; }
+    .back-qr svg { width: 13cqw; height: 13cqw; display: block; margin: 0 auto; }
+    .back-qr span { display: block; margin-top: 0.8cqw; font-size: 1.35cqw; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+    /* Bottom Action Footer (PDF & Publish — logically at the END!) */
+    .publish-footer {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--stone);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dirty-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #E5C489;
+    }
+
+    /* Modals (Email Editor + Confirm Send) */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(17, 17, 17, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 640px) { .modal-bg { align-items: center; padding: 16px; } }
+    .modal-box {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      background: #FFFFFF;
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+    @media (min-width: 640px) { .modal-box { border-radius: 22px; } }
+    .modal-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--stone);
+    }
+    .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+    .modal-foot {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--stone);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* CRM / Castings / Checklist */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kpi-box { background: var(--stone); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
     .kpi-box.dark { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
     .kpi-box span { display: block; font-size: 11px; color: var(--muted); }
     .kpi-box.dark span { color: #D7C7B2; }
-    .kpi-box strong { display: block; font-size: 24px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-box strong { display: block; font-size: 22px; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .prog-bar { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; margin-top: 8px; }
     .prog-fill { height: 100%; background: var(--gold); border-radius: 999px; transition: width 0.3s ease; }
-
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; background: var(--stone); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 16px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: var(--stone); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
     .list-stack { display: flex; flex-direction: column; gap: 10px; }
     .item-row { background: var(--stone); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .item-row.alert { background: var(--warn-bg); border-color: #E7C48B; }
@@ -351,19 +643,22 @@
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 90;
+      bottom: 18px;
+      right: 16px;
+      left: 16px;
+      max-width: 420px;
+      margin-left: auto;
+      z-index: 95;
       background: var(--ink);
       color: #FFFFFF;
       font-size: 12px;
       padding: 11px 16px;
-      border-radius: 999px;
+      border-radius: 14px;
       opacity: 0;
       pointer-events: none;
       transform: translateY(8px);
       transition: all 0.22s ease;
-      box-shadow: 0 10px 26px rgba(17,17,17,0.22);
+      box-shadow: 0 10px 26px rgba(17,17,17,0.24);
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
@@ -374,32 +669,25 @@
       #printCompArea, #printCompArea * { visibility: visible !important; }
       #printCompArea { position: fixed !important; inset: 0 !important; display: block !important; padding: 0 !important; margin: 0 !important; }
       .no-print, .slot-chip { display: none !important; visibility: hidden !important; }
-      .editable-slot.is-active::after { display: none !important; border: 0 !important; box-shadow: none !important; }
-      .card-col { display: block !important; page-break-after: always; break-after: page; }
+      .card-col { max-width: none !important; width: auto !important; display: block !important; page-break-after: always; break-after: page; }
       .card-col:last-child { page-break-after: auto; break-after: auto; }
-      .sedcard { transform: none !important; margin: 0 auto !important; box-shadow: none !important; border: 0 !important; width: 148mm !important; height: 210mm !important; }
+      .sedcard { width: 148mm !important; height: 210mm !important; margin: 0 auto !important; box-shadow: none !important; border: 0 !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 100% LOCKED AUTH GATE (Shown until authenticated as Jade or Jimmy) -->
+  <!-- 100% LOCKED AUTH GATE -->
   <section id="lockScreen" class="lock-screen">
     <div class="lock-card">
       <div class="lock-monogram font-serif">JF</div>
       <h1 class="font-serif">Espace Privé Mannequin</h1>
-      <p>Atelier Comp Card, suivi agences, castings et publication en direct sur le portfolio. <strong>Accès strictement verrouillé</strong> (Jade &amp; Jimmy uniquement · Supabase RLS).</p>
+      <p>Atelier Comp Card, candidatures agences, castings et publication en direct sur le portfolio. <strong>Accès strictement verrouillé</strong> (Jade &amp; Jimmy · Supabase RLS).</p>
       <div id="authErr" class="err-box hidden"></div>
       <div id="authOk" class="ok-box hidden"></div>
       <form id="loginForm">
-        <div class="field">
-          <label for="inEmail">Email privé</label>
-          <input id="inEmail" type="email" required autocomplete="email" placeholder="jade.frediani@gmail.com" class="input" />
-        </div>
-        <div class="field">
-          <label for="inPass">Mot de passe</label>
-          <input id="inPass" type="password" required autocomplete="current-password" placeholder="••••••••" class="input" />
-        </div>
+        <div class="field"><label for="inEmail">Email privé</label><input id="inEmail" type="email" required autocomplete="email" placeholder="jade.frediani@gmail.com" class="input" /></div>
+        <div class="field"><label for="inPass">Mot de passe</label><input id="inPass" type="password" required autocomplete="current-password" placeholder="••••••••" class="input" /></div>
         <button id="btnLogin" type="submit" class="btn-dark" style="width:100%; padding:12px;">Ouvrir mon espace privé</button>
       </form>
       <div style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; font-size:11px;">
@@ -409,103 +697,87 @@
     </div>
   </section>
 
-  <!-- PRIVATE AUTHENTICATED WORKSPACE (Never rendered until Supabase session + RLS verified) -->
+  <!-- PRIVATE AUTHENTICATED WORKSPACE -->
   <div id="privateApp" class="hidden">
     <header class="app-header no-print">
       <div class="app-header-inner">
         <div class="brand-row">
           <div class="brand-badge font-serif">JF</div>
-          <div>
+          <div style="min-width:0;">
             <h2 class="font-serif">QG Carrière Mannequin</h2>
             <span id="userBadgeText">Connecté · Synchro temps réel</span>
           </div>
         </div>
         <div class="hdr-right">
           <span id="syncPill" class="sync-pill"><span class="sync-dot"></span>Synchronisé</span>
-          <a href="./index.html" target="_blank" rel="noopener" class="btn-outline">Voir site ↗</a>
-          <a href="./compcard.html" target="_blank" rel="noopener" class="btn-outline">Comp Card publique ↗</a>
-          <button id="btnSignOut" type="button" class="btn-outline">Déconnexion</button>
+          <a href="./index.html" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 11px; font-size:11px;">Site ↗</a>
+          <button id="btnSignOut" type="button" class="btn-outline" style="padding:6px 11px; font-size:11px;">Sortir</button>
         </div>
       </div>
     </header>
 
     <main class="main-wrap">
       <nav class="nav-tabs no-print" role="tablist">
-        <button type="button" class="nav-tab active" data-tab="compcard">Comp Card &amp; Site</button>
+        <button type="button" class="nav-tab active" data-tab="compcard">Comp Card</button>
         <button type="button" class="nav-tab" data-tab="agencies" id="tabBtnAgencies">Agences</button>
-        <button type="button" class="nav-tab" data-tab="castings" id="tabBtnCastings">Castings &amp; Revenus</button>
-        <button type="button" class="nav-tab" data-tab="checklist">Checklist &amp; Guide</button>
+        <button type="button" class="nav-tab" data-tab="castings" id="tabBtnCastings">Castings</button>
+        <button type="button" class="nav-tab" data-tab="checklist">Checklist</button>
       </nav>
 
-      <!-- TAB 1 : ATELIER COMP CARD & PUBLICATION LIVE -->
+      <!-- TAB 1 : ATELIER COMP CARD & SITE (2-Mode Clean UX) -->
       <section id="pane-compcard" class="tab-pane">
         <div class="card no-print">
-          <div class="card-head">
+          <div class="card-head" style="margin-bottom:12px;">
             <div>
-              <h3 class="font-serif">Atelier Comp Card &amp; Publication en direct</h3>
-              <p>Personnalise une Comp Card sur-mesure en 10 secondes (PDF) ou publie-la comme Comp Card officielle sur ton site.</p>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button id="btnPrintCustom" type="button" class="btn-outline">🖨️ PDF sur-mesure (ce casting)</button>
-              <button id="btnPublishLive" type="button" class="btn-gold">✨ Publier sur mon site public</button>
+              <h3 class="font-serif">Comp Card &amp; Site Public</h3>
+              <p>Choisis tes 5 photos en grand format, vérifie l’aperçu en 1 tap, puis exporte ou publie à la fin.</p>
             </div>
           </div>
 
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:12px;">
-            <strong style="font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em;">Presets :</strong>
-            <div class="pill-group">
-              <button type="button" class="pill-btn active" data-preset="commercial">Commercial</button>
-              <button type="button" class="pill-btn" data-preset="beauty">Beauté &amp; Bijoux</button>
-              <button type="button" class="pill-btn" data-preset="eshop">E-Shop</button>
-              <button type="button" class="pill-btn" data-preset="bridal">Bridal</button>
-            </div>
-            <input id="inAgencyLabel" type="text" class="input" style="max-width:220px; padding:7px 12px; font-size:12px;" placeholder="Nom agence / Direct Booking" />
-            <div class="pill-group" style="margin-left:auto;">
-              <button type="button" class="pill-btn active" data-lang="en">EN</button>
-              <button type="button" class="pill-btn" data-lang="fr">FR</button>
-            </div>
+          <!-- 1-Tap Switch: Select Photos vs Preview Comp Card (ZERO vertical scrolling!) -->
+          <div class="mode-switch" role="tablist">
+            <button id="btnModeSelect" type="button" class="mode-btn active">📸 Choisir les photos</button>
+            <button id="btnModePreview" type="button" class="mode-btn">🪪 Aperçu Comp Card</button>
           </div>
 
-          <!-- Visual Carousel -->
-          <div class="picker-panel">
-            <div class="picker-top">
-              <div id="slotTabs" class="slot-tabs"></div>
-              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-                <div id="catFilters" class="pill-group"></div>
-                <div class="crop-group">
-                  <span style="padding:0 5px; font-size:10px; color:var(--muted); font-weight:600;">Cadrage :</span>
-                  <button type="button" class="crop-btn" data-crop="center 8%">Haut</button>
-                  <button type="button" class="crop-btn active" data-crop="center 22%">Normal</button>
-                  <button type="button" class="crop-btn" data-crop="center 50%">Centre</button>
-                  <button type="button" class="crop-btn" data-crop="center 80%">Bas</button>
-                </div>
+          <!-- SUB-VIEW A : LARGE VISUAL PHOTO SELECTION -->
+          <div id="ccViewSelect">
+            <div style="font-size:11px; color:var(--muted); margin-bottom:7px; font-weight:600;">1. Touche l’emplacement à modifier (1 seule ligne) :</div>
+            <div id="slotStrip" class="slot-strip"></div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+              <div id="catFilters" class="pill-group"></div>
+              <div class="pill-group">
+                <button type="button" class="pill-btn" data-preset="commercial">Commercial</button>
+                <button type="button" class="pill-btn" data-preset="beauty">Beauté</button>
+                <button type="button" class="pill-btn" data-preset="eshop">E-Shop</button>
+                <button type="button" class="pill-btn" data-preset="bridal">Bridal</button>
               </div>
             </div>
-            <div class="carousel-shell">
-              <button id="btnCarPrev" type="button" class="car-arrow" aria-label="Gauche">‹</button>
-              <div id="carouselTrack" class="carousel-track"></div>
-              <button id="btnCarNext" type="button" class="car-arrow" aria-label="Droite">›</button>
-            </div>
+
+            <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">2. Touche une photo pour l’ouvrir en <strong>plein écran</strong> et la sélectionner pour <strong id="activeSlotNameInline" style="color:var(--ink);">Recto</strong> :</div>
+            <div id="photoPickGrid" class="photo-pick-grid"></div>
           </div>
 
-          <!-- Live Public Site Extra Settings (Self-Tape Video) -->
-          <div class="form-grid" style="margin-bottom:0;">
-            <div class="field" style="margin:0; grid-column:span 2;">
-              <label for="inSelfTapeUrl">Lien vidéo Self-Tape 30 s (YouTube, Vimeo ou .mp4 — affiché sur ton portfolio public)</label>
-              <input id="inSelfTapeUrl" type="url" class="input" placeholder="https://www.youtube.com/watch?v=... ou lien Vimeo / .mp4" />
+          <!-- SUB-VIEW B : LIVE UNCLIPPED PREVIEW -->
+          <div id="ccViewPreview" class="hidden">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+              <span style="font-size:12px; color:var(--muted);">Touche une photo sur la carte pour la remplacer directement.</span>
+              <div class="pill-group">
+                <button type="button" class="pill-btn active" data-lang="en">EN</button>
+                <button type="button" class="pill-btn" data-lang="fr">FR</button>
+              </div>
             </div>
-            <div class="field" style="margin:0; justify-content:flex-end;">
-              <button id="btnSaveSelfTape" type="button" class="btn-dark" style="width:100%;">Publier la vidéo &amp; réglages</button>
-            </div>
+            <!-- Container mirrored into #printCompArea below -->
           </div>
         </div>
 
-        <!-- Printable A5 Preview Area -->
-        <div id="printCompArea" class="stage">
+        <!-- Fluid Unclipped Printable A5 Preview (visible in Preview mode AND always during print) -->
+        <div id="printCompArea" class="stage hidden">
           <div class="card-col">
-            <span class="side-tag no-print">Recto · Front (A5 — 148 × 210 mm)</span>
-            <article id="slot-0" class="sedcard editable-slot is-active" data-slot="0">
-              <span class="slot-chip no-print">Recto · En cours</span>
+            <span class="side-tag no-print">Recto · Front (A5)</span>
+            <article id="slot-0" class="sedcard editable-slot" data-slot="0">
+              <span class="slot-chip no-print">Recto · Modifier</span>
               <img id="imgFront" class="front-photo" src="./img/wedding-03.jpg" alt="Comp Card Front" />
               <div class="front-overlay">
                 <h2 class="front-name font-serif">Jade Frediani</h2>
@@ -514,13 +786,13 @@
             </article>
           </div>
           <div class="card-col">
-            <span class="side-tag no-print">Verso · Back (A5 — 148 × 210 mm)</span>
+            <span class="side-tag no-print">Verso · Back (A5)</span>
             <article class="sedcard back-card">
               <div class="back-grid">
-                <div id="slot-1" class="back-cell editable-slot" data-slot="1"><span class="slot-chip no-print">Verso 1</span><img id="imgB1" src="./img/portraits-05.jpg" alt="Verso 1" /></div>
-                <div id="slot-2" class="back-cell editable-slot" data-slot="2"><span class="slot-chip no-print">Verso 2</span><img id="imgB2" src="./img/eshop-04.jpg" alt="Verso 2" /></div>
-                <div id="slot-3" class="back-cell editable-slot" data-slot="3"><span class="slot-chip no-print">Verso 3</span><img id="imgB3" src="./img/eshop-01.jpg" alt="Verso 3" /></div>
-                <div id="slot-4" class="back-cell editable-slot" data-slot="4"><span class="slot-chip no-print">Verso 4</span><img id="imgB4" src="./img/polas-03.jpg" alt="Verso 4" /></div>
+                <div id="slot-1" class="back-cell editable-slot" data-slot="1"><span class="slot-chip no-print">V1</span><img id="imgB1" src="./img/portraits-05.jpg" alt="Verso 1" /></div>
+                <div id="slot-2" class="back-cell editable-slot" data-slot="2"><span class="slot-chip no-print">V2</span><img id="imgB2" src="./img/eshop-04.jpg" alt="Verso 2" /></div>
+                <div id="slot-3" class="back-cell editable-slot" data-slot="3"><span class="slot-chip no-print">V3</span><img id="imgB3" src="./img/eshop-01.jpg" alt="Verso 3" /></div>
+                <div id="slot-4" class="back-cell editable-slot" data-slot="4"><span class="slot-chip no-print">V4</span><img id="imgB4" src="./img/polas-03.jpg" alt="Verso 4" /></div>
               </div>
               <div class="back-info">
                 <div class="back-left">
@@ -539,23 +811,46 @@
             </article>
           </div>
         </div>
+
+        <!-- SETTINGS & FINAL PUBLISH / PDF BAR (Logically at the END!) -->
+        <div class="card no-print">
+          <details style="margin-bottom:14px;">
+            <summary style="cursor:pointer; font-size:13px; font-weight:600; color:var(--ink);">⚙ Options du site public (Nom d’agence, Langue &amp; Vidéo Self-Tape)</summary>
+            <div class="form-grid" style="margin-top:12px; margin-bottom:0;">
+              <div class="field" style="margin:0;"><label for="inAgencyLabel">Mention agence sur Comp Card</label><input id="inAgencyLabel" type="text" class="input" placeholder="Direct Booking (par défaut)" /></div>
+              <div class="field" style="margin:0;"><label for="inSelfTapeUrl">Lien vidéo Self-Tape 30 s (YouTube / Vimeo / .mp4)</label><input id="inSelfTapeUrl" type="url" class="input" placeholder="https://www.youtube.com/watch?v=..." /></div>
+            </div>
+          </details>
+
+          <div class="publish-footer" style="margin-top:0;">
+            <div>
+              <strong style="font-size:13px; display:block;">Finaliser ta Comp Card</strong>
+              <span id="publishStatusHint" style="font-size:11px; color:var(--muted);">Sélection synchronisée avec ton site public ✓</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="btnPrintCustom" type="button" class="btn-outline">🖨️ PDF sur-mesure</button>
+              <button id="btnPublishLive" type="button" class="btn-gold">✨ Publier sur mon site public</button>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- TAB 2 : CRM CANDIDATURES AGENCES -->
+      <!-- TAB 2 : CRM CANDIDATURES AGENCES + ÉDITEUR GMAIL -->
       <section id="pane-agencies" class="tab-pane hidden no-print">
         <div class="kpi-grid" id="agencyKpis"></div>
         <div class="card">
           <div class="card-head">
             <div>
-              <h3 class="font-serif">Suivi des Candidatures Agences</h3>
-              <p>Tes 16 agences licenciées &amp; plateformes pré-remplies avec email prêt à copier et rappel automatique à J+10.</p>
+              <h3 class="font-serif">Candidatures Agences</h3>
+              <p>Tous les brouillons (FR, EN, Mains, Relance J+10) sont prêts : clique sur <strong>✉️ Préparer &amp; envoyer</strong> pour corriger ton mail directement ici et l’ouvrir prêt dans Gmail.</p>
             </div>
-            <button id="btnToggleAddAgency" type="button" class="btn-dark">+ Ajouter une agence</button>
+            <button id="btnToggleAddAgency" type="button" class="btn-dark">+ Ajouter agence</button>
           </div>
 
           <form id="addAgencyForm" class="form-grid hidden">
             <div class="field" style="margin:0;"><label>Nom agence / contact</label><input id="inAgName" required class="input" placeholder="ex. Karin Models" /></div>
-            <div class="field" style="margin:0;"><label>Ville</label><input id="inAgCity" class="input" placeholder="Paris / Nice / Milan" /></div>
+            <div class="field" style="margin:0;"><label>Email casting (opt.)</label><input id="inAgEmail" type="email" class="input" placeholder="casting@agence.fr" /></div>
+            <div class="field" style="margin:0;"><label>Ville</label><input id="inAgCity" class="input" placeholder="Paris / Nice" /></div>
             <div class="field" style="margin:0;"><label>Catégorie</label>
               <select id="inAgWave" class="input">
                 <option value="paca">Vague 1 · PACA</option>
@@ -565,9 +860,9 @@
               </select>
             </div>
             <div class="field" style="margin:0;"><label>Site web (opt.)</label><input id="inAgUrl" type="url" class="input" placeholder="https://..." /></div>
-            <div class="field" style="margin:0; grid-column:span 2;"><label>Spécialité / Notes</label><input id="inAgSpec" class="input" placeholder="Commercial, Beauté, E-Shop..." /></div>
+            <div class="field" style="margin:0;"><label>Spécialité</label><input id="inAgSpec" class="input" placeholder="Commercial, Beauté..." /></div>
             <div style="display:flex; align-items:flex-end; gap:8px;">
-              <button type="submit" class="btn-dark" style="flex:1;">Enregistrer</button>
+              <button type="submit" class="btn-dark" style="flex:1;">Ajouter</button>
               <button id="btnCancelAg" type="button" class="btn-outline">Annuler</button>
             </div>
           </form>
@@ -580,94 +875,173 @@
       <!-- TAB 3 : CASTINGS, CACHETS & OBJECTIF LIBERTÉ -->
       <section id="pane-castings" class="tab-pane hidden no-print">
         <div class="kpi-grid" id="castingKpis"></div>
-
         <div class="card">
           <div class="card-head">
             <div>
               <h3 class="font-serif">Castings, Cachets &amp; Revenus</h3>
-              <p>Sépare automatiquement tes cachets Mannequin (salarié / agence) de tes à-côtés UGC (micro-entreprise).</p>
+              <p>Sépare tes cachets Mannequin (salarié / agences) de tes à-côtés UGC (micro-entreprise).</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button id="btnExportJobsCsv" type="button" class="btn-outline">Exporter CSV</button>
-              <button id="btnToggleAddJob" type="button" class="btn-dark">+ Nouveau casting / job</button>
+              <button id="btnExportJobsCsv" type="button" class="btn-outline">CSV</button>
+              <button id="btnToggleAddJob" type="button" class="btn-dark">+ Nouveau casting</button>
             </div>
           </div>
-
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:var(--stone); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-bottom:16px; font-size:12px;">
-            <label for="inGoalMonthly" style="font-weight:600; color:var(--muted);">Objectif mensuel Liberté (mannequin + UGC) :</label>
-            <input id="inGoalMonthly" type="number" min="500" max="15000" step="100" class="input" style="width:110px; padding:6px 10px;" />
-            <span style="color:var(--muted);">€/mois (pour lever le pied sur les ongles)</span>
+            <label for="inGoalMonthly" style="font-weight:600; color:var(--muted);">Objectif mensuel Liberté :</label>
+            <input id="inGoalMonthly" type="number" min="500" max="15000" step="100" class="input" style="width:105px; padding:6px 10px;" />
+            <span style="color:var(--muted);">€/mois</span>
           </div>
-
           <form id="addJobForm" class="form-grid hidden">
-            <div class="field" style="margin:0;"><label>Marque / Agence / Prod</label><input id="inJobClient" required class="input" placeholder="ex. Hourra · Campagne Hôtel" /></div>
+            <div class="field" style="margin:0;"><label>Marque / Agence</label><input id="inJobClient" required class="input" placeholder="ex. Hourra · Campagne" /></div>
             <div class="field" style="margin:0;"><label>Date</label><input id="inJobDate" type="date" required class="input" /></div>
-            <div class="field" style="margin:0;"><label>Type de contrat</label>
+            <div class="field" style="margin:0;"><label>Type</label>
               <select id="inJobType" class="input">
                 <option value="model_agency">Mannequin · Agence (salarié)</option>
                 <option value="model_direct">Mannequin · CDD direct</option>
-                <option value="ugc">UGC · Facture Micro (à côté)</option>
+                <option value="ugc">UGC · Facture Micro</option>
               </select>
             </div>
             <div class="field" style="margin:0;"><label>Statut</label>
               <select id="inJobStatus" class="input">
-                <option value="casting">Casting / Envoyé</option>
+                <option value="casting">Casting</option>
                 <option value="option">Option posée</option>
                 <option value="confirmed">Confirmé</option>
                 <option value="paid">Payé ✓</option>
               </select>
             </div>
-            <div class="field" style="margin:0;"><label>Cachet / Prestation (€)</label><input id="inJobFee" type="number" min="0" step="10" value="0" class="input" /></div>
+            <div class="field" style="margin:0;"><label>Cachet (€)</label><input id="inJobFee" type="number" min="0" step="10" value="0" class="input" /></div>
             <div class="field" style="margin:0;"><label>Droits d’image (€)</label><input id="inJobRights" type="number" min="0" step="10" value="0" class="input" /></div>
-            <div class="field" style="margin:0;"><label>Frais remboursés (€)</label><input id="inJobExpenses" type="number" min="0" step="5" value="0" class="input" /></div>
-            <div class="field" style="margin:0;"><label>Notes</label><input id="inJobNotes" class="input" placeholder="Paris, train pris en charge..." /></div>
+            <div class="field" style="margin:0;"><label>Frais remb. (€)</label><input id="inJobExpenses" type="number" min="0" step="5" value="0" class="input" /></div>
+            <div class="field" style="margin:0;"><label>Notes</label><input id="inJobNotes" class="input" placeholder="Train pris en charge..." /></div>
             <div style="display:flex; align-items:flex-end; gap:8px;">
               <button type="submit" class="btn-dark" style="flex:1;">Ajouter</button>
               <button id="btnCancelJob" type="button" class="btn-outline">Annuler</button>
             </div>
           </form>
-
           <div id="jobsList" class="list-stack"></div>
         </div>
       </section>
 
-      <!-- TAB 4 : CHECKLIST LANCEMENT & SCRIPTS POLAS / SELF-TAPE -->
+      <!-- TAB 4 : CHECKLIST & SCRIPTS -->
       <section id="pane-checklist" class="tab-pane hidden no-print">
         <div class="card">
           <div class="card-head">
-            <div>
-              <h3 class="font-serif">Plan d’attaque 4 semaines</h3>
-              <p>Coche chaque étape au fur et à mesure — synchronisé entre ton iPhone et le PC de Jimmy.</p>
-            </div>
+            <div><h3 class="font-serif">Plan d’attaque 4 semaines</h3><p>Synchronisé entre ton iPhone et le PC de Jimmy.</p></div>
             <span id="checkProgressPill" class="tag tag-dark">0 / 8 faits</span>
           </div>
           <div id="checklistBox" class="list-stack"></div>
         </div>
-
         <div class="card">
-          <div class="card-head">
-            <div>
-              <h3 class="font-serif">Scripts prêts à filmer (Self-Tape 30 s &amp; Polas)</h3>
-              <p>Garde cette page ouverte sur ton téléphone devant une fenêtre en lumière naturelle.</p>
-            </div>
-          </div>
+          <div class="card-head"><div><h3 class="font-serif">Scripts Self-Tape 30 s &amp; Polas</h3><p>À lire directement devant une fenêtre en lumière naturelle.</p></div></div>
           <div class="list-stack" style="font-size:13px; line-height:1.65;">
-            <div class="item-row">
-              <strong>🎥 Self-Tape 30 s — Version Française</strong>
-              <p style="margin:0; color:#3B3631;">« Bonjour, je m’appelle Jade Frediani, j’ai 27 ans et je mesure 1m70 pour une taille 34. Je suis basée dans le Sud de la France, dans le Var, et je me déplace très facilement sur Marseille, Nice, Monaco et Paris. Je travaille principalement en publicité, beauté, bijoux et e-commerce. » <em>(Sourire franc → profil gauche → profil droit → montrer les 2 mains paumes &amp; dos 3 s → sourire final : « Merci et à très vite ! »)</em></p>
-            </div>
-            <div class="item-row">
-              <strong>🎥 Self-Tape 30 s — English Version</strong>
-              <p style="margin:0; color:#3B3631;">“Hi, I’m Jade Frediani, I’m 27 years old, 170 cm — 5'7" — size 34 French / XS. I’m based in the South of France, near Provence and the Riviera, and regularly available in Paris and across Europe for commercial, beauty, jewelry and e-commerce bookings.” <em>(Natural smile → slow left &amp; right profile → hands 3s → warm smile: “Thank you, hope to work with you soon!”)</em></p>
-            </div>
-            <div class="item-row">
-              <strong>📸 Les 6 Polas / Digitals (iPhone arrière 1×, fenêtre, zéro filtre)</strong>
-              <p style="margin:0; color:#3B3631;">1) Portrait face neutre · 2) Portrait face souriant (capital pour la pub !) · 3) Portrait profil cheveux attachés · 4) <strong>En pied de face</strong> (tête aux pieds, débardeur noir + jean) · 5) <strong>En pied de profil</strong> · 6) <strong>2 gros plans Mains &amp; Bijoux</strong> sur tissu lin neutre.</p>
-            </div>
+            <div class="item-row"><strong>🎥 Self-Tape 30 s — Français</strong><p style="margin:0; color:#3B3631;">« Bonjour, je m’appelle Jade Frediani, j’ai 27 ans et je mesure 1m70 pour une taille 34. Je suis basée dans le Sud de la France, dans le Var, et je me déplace très facilement sur Marseille, Nice, Monaco et Paris. Je travaille principalement en publicité, beauté, bijoux et e-commerce. » <em>(Sourire → profil gauche → profil droit → montrer les 2 mains 3 s → « Merci et à très vite ! »)</em></p></div>
+            <div class="item-row"><strong>🎥 Self-Tape 30 s — English</strong><p style="margin:0; color:#3B3631;">“Hi, I’m Jade Frediani, I’m 27 years old, 170 cm — 5'7" — size 34 French / XS. I’m based in the South of France, near Provence and the Riviera, and regularly available in Paris and across Europe for commercial, beauty, jewelry and e-commerce bookings.” <em>(Smile → profiles → hands 3 s → “Thank you, hope to work with you soon!”)</em></p></div>
+            <div class="item-row"><strong>📸 Les 6 Polas / Digitals (iPhone arrière 1×, fenêtre, zéro filtre)</strong><p style="margin:0; color:#3B3631;">1) Portrait face neutre · 2) Portrait souriant · 3) Profil cheveux attachés · 4) <strong>En pied face</strong> (tête aux pieds) · 5) <strong>En pied profil</strong> · 6) <strong>2 gros plans Mains &amp; Bijoux</strong> sur lin beige.</p></div>
           </div>
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- FULL-SCREEN PHOTO SELECTION VIEWER (Swipe / Arrows + Choose + Jump to Preview!) -->
+  <div id="fsModal" class="fs-modal hidden no-print" role="dialog" aria-modal="true" aria-label="Sélection photo plein écran">
+    <div class="fs-top">
+      <div>
+        <strong id="fsCounter" style="font-size:13px;">Photo 1 / 21</strong>
+        <span id="fsTag" style="font-size:11px; color:#C59B57; margin-left:8px;"></span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="btnFsToPreview" type="button" class="btn-outline" style="background:rgba(255,255,255,0.1); color:#FFFFFF; border-color:rgba(255,255,255,0.25); padding:6px 12px; font-size:11px;">🪪 Aperçu carte</button>
+        <button id="btnFsClose" type="button" class="btn-outline" style="background:rgba(255,255,255,0.12); color:#FFFFFF; border-color:transparent; padding:6px 11px;">✕</button>
+      </div>
+    </div>
+    <div id="fsSlotRow" class="fs-slot-row"></div>
+    <div id="fsStage" class="fs-stage">
+      <button id="btnFsPrev" type="button" class="fs-nav fs-prev" aria-label="Photo précédente">‹</button>
+      <img id="fsImg" class="fs-img" src="" alt="" />
+      <button id="btnFsNext" type="button" class="fs-nav fs-next" aria-label="Photo suivante">›</button>
+    </div>
+    <div class="fs-bottom">
+      <div class="fs-meta-row">
+        <span>Cadrage sur la carte :</span>
+        <div class="pill-group" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.15);">
+          <button type="button" class="pill-btn" data-fs-crop="center 8%" style="color:#EAE4DC;">Haut</button>
+          <button type="button" class="pill-btn" data-fs-crop="center 22%" style="color:#EAE4DC;">Normal</button>
+          <button type="button" class="pill-btn" data-fs-crop="center 50%" style="color:#EAE4DC;">Centre</button>
+          <button type="button" class="pill-btn" data-fs-crop="center 80%" style="color:#EAE4DC;">Bas</button>
+        </div>
+      </div>
+      <div class="fs-actions">
+        <button id="btnFsSelect" type="button" class="btn-gold" style="padding:12px 16px; font-size:13px;">✓ Choisir pour Recto</button>
+        <button id="btnFsNextSlot" type="button" class="btn-outline" style="background:rgba(255,255,255,0.12); color:#FFFFFF; border-color:rgba(255,255,255,0.22);">Case suiv. →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-APP AGENCY EMAIL COMPOSER MODAL -->
+  <div id="emailModal" class="modal-bg hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <strong id="emAgencyTitle" style="font-size:16px; display:block;">Email candidature</strong>
+          <span id="emAgencyNote" style="font-size:11px; color:var(--muted);">Modifie le texte librement avant d’ouvrir Gmail</span>
+        </div>
+        <button id="btnCloseEmailModal" type="button" class="btn-outline" style="padding:5px 10px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:12px;">
+          <span style="font-size:11px; color:var(--muted); font-weight:600;">Modèle :</span>
+          <div class="pill-group">
+            <button type="button" class="pill-btn" data-em-tpl="fr">FR Commercial</button>
+            <button type="button" class="pill-btn" data-em-tpl="en">EN Inter.</button>
+            <button type="button" class="pill-btn" data-em-tpl="hands">Mains</button>
+            <button type="button" class="pill-btn" data-em-tpl="followup">Relance J+10</button>
+          </div>
+        </div>
+        <div id="emWebFormBanner" class="ok-box hidden" style="background:var(--warn-bg); color:var(--warn); font-size:11px;"></div>
+        <div class="field">
+          <label for="inEmTo">Destinataire (Email de l’agence)</label>
+          <input id="inEmTo" type="email" class="input" placeholder="casting@agence.fr (ou laisser vide pour choisir dans Gmail)" />
+        </div>
+        <div class="field">
+          <label for="inEmSubject">Objet</label>
+          <input id="inEmSubject" type="text" class="input" />
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="inEmBody">Message (modifiable directement ici)</label>
+          <textarea id="inEmBody" rows="9" class="input" style="line-height:1.5; resize:vertical;"></textarea>
+        </div>
+        <div style="font-size:11px; color:var(--muted); background:var(--stone); padding:9px 11px; border-radius:10px;">
+          📎 <strong>Pense-bête :</strong> dès que Gmail s’ouvre avec ton texte pré-rempli, joins ta <strong>Comp Card PDF</strong> + tes <strong>4 Polas JPEG</strong> (&lt; 4 Mo) puis clique sur Envoyer !
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btnCopyEmDraft" type="button" class="btn-outline">Copier le texte</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="btnSaveEmDraft" type="button" class="btn-outline">Sauvegarder brouillon</button>
+          <button id="btnTriggerSendConfirm" type="button" class="btn-gold">Valider &amp; envoyer via Gmail →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION POP-UP ("Êtes-vous sûre ?") BEFORE OPENING GMAIL -->
+  <div id="confirmSendModal" class="modal-bg hidden no-print" style="z-index:92;" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <strong style="font-size:16px;">Confirmer l’envoi de la candidature</strong>
+        <button id="btnCloseConfirmSend" type="button" class="btn-outline" style="padding:5px 10px;">✕</button>
+      </div>
+      <div class="modal-body" style="font-size:13px; line-height:1.6;">
+        <p id="confirmSendSummary" style="margin:0 0 12px;"></p>
+        <p style="margin:0; font-size:12px; color:var(--muted);">Cela va sauvegarder ton mail corrigé, passer automatiquement cette agence en statut <strong>« Envoyée »</strong> (avec rappel J+10) et ouvrir ton email prêt à partir dans Gmail.</p>
+      </div>
+      <div class="modal-foot" style="justify-content:flex-end;">
+        <button id="btnCancelConfirmSend" type="button" class="btn-outline">Annuler</button>
+        <button id="btnConfirmOpenMailApp" type="button" class="btn-outline">Appli Mail / iPhone</button>
+        <button id="btnConfirmOpenGmail" type="button" class="btn-dark">Oui, ouvrir Gmail ✓</button>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -678,25 +1052,25 @@
     const STUDIO_ID = CFG.studioId || 'studio-dore-la-garde';
 
     const ALL_PHOTOS = [
-      { id: 'wedding-03', src: './img/wedding-03.jpg', cat: 'bridal', tag: 'Bridal', hd: true },
-      { id: 'portraits-05', src: './img/portraits-05.jpg', cat: 'beauty', tag: 'Beauté', hd: false },
-      { id: 'portraits-01', src: './img/portraits-01.jpg', cat: 'beauty', tag: 'Riviera', hd: true },
-      { id: 'portraits-02', src: './img/portraits-02.jpg', cat: 'beauty', tag: 'Été', hd: false },
-      { id: 'portraits-03', src: './img/portraits-03.jpg', cat: 'beauty', tag: 'Resort', hd: false },
-      { id: 'portraits-04', src: './img/portraits-04.jpg', cat: 'beauty', tag: 'Palmier', hd: false },
-      { id: 'eshop-01', src: './img/eshop-01.jpg', cat: 'eshop', tag: 'Sourire', hd: true },
-      { id: 'eshop-02', src: './img/eshop-02.jpg', cat: 'eshop', tag: 'Lunettes', hd: false },
-      { id: 'eshop-03', src: './img/eshop-03.jpg', cat: 'eshop', tag: 'Maille', hd: false },
-      { id: 'eshop-04', src: './img/eshop-04.jpg', cat: 'eshop', tag: 'E-Shop', hd: false },
-      { id: 'eshop-05', src: './img/eshop-05.jpg', cat: 'eshop', tag: 'Lookbook', hd: false },
-      { id: 'wedding-01', src: './img/wedding-01.jpg', cat: 'bridal', tag: 'Robe', hd: true },
-      { id: 'wedding-02', src: './img/wedding-02.jpg', cat: 'bridal', tag: 'Couture', hd: true },
-      { id: 'wedding-04', src: './img/wedding-04.jpg', cat: 'bridal', tag: 'Dos', hd: true },
+      { id: 'wedding-03', src: './img/wedding-03.jpg', cat: 'bridal', tag: 'Bridal Bouquet', hd: true },
+      { id: 'portraits-05', src: './img/portraits-05.jpg', cat: 'beauty', tag: 'Beauté Perles', hd: false },
+      { id: 'portraits-01', src: './img/portraits-01.jpg', cat: 'beauty', tag: 'Riviera Mer', hd: true },
+      { id: 'portraits-02', src: './img/portraits-02.jpg', cat: 'beauty', tag: 'Été Chapeau', hd: false },
+      { id: 'portraits-03', src: './img/portraits-03.jpg', cat: 'beauty', tag: 'Resort Plage', hd: false },
+      { id: 'portraits-04', src: './img/portraits-04.jpg', cat: 'beauty', tag: 'Palmier Bijoux', hd: false },
+      { id: 'eshop-01', src: './img/eshop-01.jpg', cat: 'eshop', tag: 'Sourire Jaune', hd: true },
+      { id: 'eshop-02', src: './img/eshop-02.jpg', cat: 'eshop', tag: 'Lunettes & Sac', hd: false },
+      { id: 'eshop-03', src: './img/eshop-03.jpg', cat: 'eshop', tag: 'Maille Porte', hd: false },
+      { id: 'eshop-04', src: './img/eshop-04.jpg', cat: 'eshop', tag: 'E-Shop Maille', hd: false },
+      { id: 'eshop-05', src: './img/eshop-05.jpg', cat: 'eshop', tag: 'Lookbook Salon', hd: false },
+      { id: 'wedding-01', src: './img/wedding-01.jpg', cat: 'bridal', tag: 'Robe Rochers', hd: true },
+      { id: 'wedding-02', src: './img/wedding-02.jpg', cat: 'bridal', tag: 'Profil Perlé', hd: true },
+      { id: 'wedding-04', src: './img/wedding-04.jpg', cat: 'bridal', tag: 'Bridal Dos', hd: true },
       { id: 'jewelry-04', src: './img/jewelry-04.jpg', cat: 'jewelry', tag: 'Mains Mer', hd: false },
-      { id: 'jewelry-03', src: './img/jewelry-03.jpg', cat: 'jewelry', tag: 'Bagues', hd: true },
+      { id: 'jewelry-03', src: './img/jewelry-03.jpg', cat: 'jewelry', tag: 'Bagues Camée', hd: true },
       { id: 'jewelry-05', src: './img/jewelry-05.jpg', cat: 'jewelry', tag: 'Mains Ciel', hd: false },
-      { id: 'jewelry-02', src: './img/jewelry-02.jpg', cat: 'jewelry', tag: 'Créoles', hd: true },
-      { id: 'polas-03', src: './img/polas-03.jpg', cat: 'polas', tag: 'Pola 3/4', hd: true },
+      { id: 'jewelry-02', src: './img/jewelry-02.jpg', cat: 'jewelry', tag: 'Détail Créoles', hd: true },
+      { id: 'polas-03', src: './img/polas-03.jpg', cat: 'polas', tag: 'Pola 3/4 Visage', hd: true },
       { id: 'polas-02', src: './img/polas-02.jpg', cat: 'polas', tag: 'Pola Face', hd: true },
       { id: 'polas-01', src: './img/polas-01.jpg', cat: 'polas', tag: 'Pola Profil', hd: true }
     ];
@@ -709,28 +1083,28 @@
     };
 
     const DEFAULT_AGENCIES = [
-      { id: 'ag_hourra', name: 'Hourra Models', city: 'Marseille / Nice / Paris', wave: 'paca', url: 'https://www.hourra.net', spec: 'SYNAM · Licence DREETS · Commercial & Pub TV/Print (1m70 idéal)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_enjoy', name: 'Enjoy Models Management', city: 'Marseille / Nice / Paris', wave: 'paca', url: 'https://www.enjoy-models.com', spec: 'SYNAM · Commercial, lifestyle, e-shop & divisions détails', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_sud', name: 'Sud Agence Models', city: 'Marseille / PACA', wave: 'paca', url: 'https://sudagencemodels.com', spec: 'SYNAM · Publicité, catalogues & productions Sud-Est', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_graine', name: 'Une Graine de Mode', city: 'Nice (06)', wave: 'paca', url: '', spec: 'Prêt-à-porter, lookbooks, campagnes Côte d’Azur', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_passions', name: 'Passions Productions', city: 'Marseille (13)', wave: 'paca', url: '', spec: 'Castings publicité & audiovisuel PACA', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_people', name: 'Agence People (People of Publicity)', city: 'Paris', wave: 'paris', url: 'https://www.people.fr', spec: 'Référence historique Pub TV / Print / Digital · 1m70 commercial', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_mademoiselle', name: 'Mademoiselle Agency', city: 'Paris (8e)', wave: 'paris', url: 'https://www.mademoiselleagency.fr', spec: 'Prêt-à-porter, beauté, visages commerciaux & éditoriaux', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_metro', name: 'Metropolitan Models (Commercial)', city: 'Paris', wave: 'paris', url: 'https://www.metropolitanmodels.com', spec: 'SYNAM · Viser département Commercial / Beauté / Advertising', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_crystal', name: 'Crystal Models', city: 'Paris', wave: 'paris', url: 'https://www.crystal-models.com', spec: 'SYNAM · Mode commerciale, beauté & publicité', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_vip', name: 'VIP Models', city: 'Paris / Lyon / Toulouse', wave: 'paris', url: 'https://www.vipmodels.fr', spec: 'SYNAM · Commercial, e-commerce & catalogues', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_apparence', name: 'Apparence Agency', city: 'Paris / Lyon / Bordeaux', wave: 'paris', url: 'https://www.apparence.fr', spec: 'SYNAM · Commercial, beauté, e-shop (casting@apparence.fr)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_wanted', name: 'Wanted Models', city: 'Paris (3e)', wave: 'paris', url: 'https://www.wantedmodels.com', spec: 'Profils expressifs, éditorial & commercial hors podium', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_karin', name: 'Karin Models (Beauté/Commercial)', city: 'Paris', wave: 'paris', url: 'https://www.karinmodels.com', spec: 'SYNAM · Viser pôle Beauté / Skincare / Commercial', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_lilim', name: 'Lili M Agency', city: 'Nantes / National', wave: 'paris', url: 'https://www.lilim.fr', spec: 'SYNAM · E-commerce & catalogues nationaux prêt-à-porter', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_bodyparts', name: 'Simply Body Parts', city: 'Paris / Europe', wave: 'hands', url: 'https://www.simplybodyparts.com', spec: 'Niche Mannequin Mains, Joaillerie, Parfums & Luxe (0 critère taille)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_castprod', name: 'Castprod & Neocasting', city: 'France (en ligne)', wave: 'platforms', url: 'https://www.castprod.com', spec: 'Plateformes gratuites de castings pub & silhouettes vérifiés', status: 'todo', sentDate: '', notes: '' }
+      { id: 'ag_hourra', name: 'Hourra Models', email: '', city: 'Marseille / Nice / Paris', wave: 'paca', url: 'https://www.hourra.net', spec: 'SYNAM · Licence DREETS · Commercial & Pub TV/Print (formulaire site)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_enjoy', name: 'Enjoy Models Management', email: '', city: 'Marseille / Nice / Paris', wave: 'paca', url: 'https://www.enjoy-models.com', spec: 'SYNAM · Commercial, lifestyle, e-shop & divisions détails (formulaire site)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_sud', name: 'Sud Agence Models', email: '', city: 'Marseille / PACA', wave: 'paca', url: 'https://sudagencemodels.com', spec: 'SYNAM · Publicité, catalogues & productions Sud-Est', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_graine', name: 'Une Graine de Mode', email: '', city: 'Nice (06)', wave: 'paca', url: '', spec: 'Prêt-à-porter, lookbooks, campagnes Côte d’Azur', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_passions', name: 'Passions Productions', email: '', city: 'Marseille (13)', wave: 'paca', url: '', spec: 'Castings publicité & audiovisuel PACA', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_people', name: 'Agence People (People of Publicity)', email: '', city: 'Paris', wave: 'paris', url: 'https://www.people.fr', spec: 'Référence Pub TV / Print / Digital · 1m70 commercial (portail site)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_mademoiselle', name: 'Mademoiselle Agency', email: '', city: 'Paris (8e)', wave: 'paris', url: 'https://www.mademoiselleagency.fr', spec: 'Prêt-à-porter, beauté, visages commerciaux (formulaire Submit now)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_metro', name: 'Metropolitan Models (Commercial)', email: '', city: 'Paris', wave: 'paris', url: 'https://www.metropolitanmodels.com', spec: 'SYNAM · Viser département Commercial / Beauté / Advertising', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_crystal', name: 'Crystal Models', email: '', city: 'Paris', wave: 'paris', url: 'https://www.crystal-models.com', spec: 'SYNAM · Mode commerciale, beauté & publicité', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_vip', name: 'VIP Models', email: '', city: 'Paris / Lyon / Toulouse', wave: 'paris', url: 'https://www.vipmodels.fr', spec: 'SYNAM · Commercial, e-commerce & catalogues', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_apparence', name: 'Apparence Agency', email: 'casting@apparence.fr', city: 'Paris / Lyon / Bordeaux', wave: 'paris', url: 'https://www.apparence.fr', spec: 'SYNAM · Commercial, beauté, e-shop (email direct vérifié)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_wanted', name: 'Wanted Models', email: '', city: 'Paris (3e)', wave: 'paris', url: 'https://www.wantedmodels.com', spec: 'Profils expressifs, éditorial & commercial hors podium', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_karin', name: 'Karin Models (Beauté/Commercial)', email: '', city: 'Paris', wave: 'paris', url: 'https://www.karinmodels.com', spec: 'SYNAM · Viser pôle Beauté / Skincare / Commercial', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_lilim', name: 'Lili M Agency', email: '', city: 'Nantes / National', wave: 'paris', url: 'https://www.lilim.fr', spec: 'SYNAM · E-commerce & catalogues nationaux prêt-à-porter', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_bodyparts', name: 'Simply Body Parts', email: '', city: 'Paris / Europe', wave: 'hands', url: 'https://www.simplybodyparts.com', spec: 'Niche Mannequin Mains, Joaillerie, Parfums & Luxe (0 critère taille)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_castprod', name: 'Castprod & Neocasting', email: '', city: 'France (en ligne)', wave: 'platforms', url: 'https://www.castprod.com', spec: 'Plateformes gratuites de castings pub & silhouettes vérifiés', status: 'todo', sentDate: '', notes: '' }
     ];
 
     const DEFAULT_CHECKLIST = [
       { id: 'chk_polas', label: 'Prendre les 2 Polas manquants « en pied » (face + profil devant un mur neutre)', done: false },
       { id: 'chk_hands', label: 'Prendre 2–3 gros plans Mains & Bijoux impeccables (lumière naturelle, lin beige)', done: false },
-      { id: 'chk_tape', label: 'Filmer la Self-Tape 30 secondes (FR + EN) et coller le lien dans Comp Card & Site', done: false },
+      { id: 'chk_tape', label: 'Filmer la Self-Tape 30 secondes (FR + EN) et coller le lien dans Comp Card', done: false },
       { id: 'chk_insta', label: 'Mettre à jour @jade.frediani (bio pro + email + 1 seul lien portfolio + 5 Highlights)', done: false },
       { id: 'chk_domain', label: 'Réserver jadefrediani.fr (ou .com) à ~6 €/an et le brancher sur le portfolio', done: false },
       { id: 'chk_wave1', label: 'Envoyer Vague 1 — Agences PACA (Hourra, Enjoy, Sud Agence, Une Graine de Mode)', done: false },
@@ -756,16 +1130,22 @@
 
     let sbClient = null, sbUser = null, saveTimer = null;
     let state = makeDefaultState();
+    let lastPublishedSig = '';
     let activeTab = 'compcard';
+    let ccMode = 'select'; // 'select' | 'preview'
     let activeSlot = 0;
     let activeCarCat = 'all';
     let activeAgencyFilter = 'all';
+    let fsVisibleList = [];
+    let fsIndex = 0;
+    let editingAgencyId = null;
 
-    const SLOT_LABELS = ['Recto', 'Verso 1', 'Verso 2', 'Verso 3', 'Verso 4'];
+    const SLOT_SHORT = ['Recto', 'V1', 'V2', 'V3', 'V4'];
+    const SLOT_FULL = ['Recto', 'Verso 1', 'Verso 2', 'Verso 3', 'Verso 4'];
     const IMG_IDS = ['imgFront', 'imgB1', 'imgB2', 'imgB3', 'imgB4'];
     const CAR_CATS = [
       { id: 'all', label: 'Tout' }, { id: 'beauty', label: 'Beauté' }, { id: 'eshop', label: 'E-Shop' },
-      { id: 'bridal', label: 'Bridal' }, { id: 'jewelry', label: 'Bijoux/Mains' }, { id: 'polas', label: 'Polas' }
+      { id: 'bridal', label: 'Bridal' }, { id: 'jewelry', label: 'Bijoux' }, { id: 'polas', label: 'Polas' }
     ];
     const STATUS_MAP = {
       todo: { label: 'À envoyer', cls: 'tag-stone' },
@@ -780,6 +1160,7 @@
     const todayIso = () => new Date().toISOString().slice(0, 10);
     const fmtEur = (n) => Math.round(Number(n || 0)).toLocaleString('fr-FR') + ' €';
     const daysSince = (iso) => iso ? Math.max(0, Math.round((new Date(todayIso()) - new Date(iso)) / 86400000)) : 0;
+    const compSig = (cc) => JSON.stringify([cc.slotPhotos, cc.slotCrops, cc.agencyLabel || '', cc.lang || 'en', cc.selfTapeUrl || '']);
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -811,8 +1192,7 @@
     }
 
     function setSyncState(label, isBusy) {
-      const pill = document.getElementById('syncPill');
-      pill.innerHTML = `<span class="sync-dot" style="background:${isBusy ? '#C59B57' : '#26614A'};"></span>${esc(label)}`;
+      document.getElementById('syncPill').innerHTML = `<span class="sync-dot" style="background:${isBusy ? '#C59B57' : '#26614A'};"></span>${esc(label)}`;
     }
 
     function ensureStateShape(s) {
@@ -822,6 +1202,15 @@
       if (!Array.isArray(s.compCard.slotPhotos) || s.compCard.slotPhotos.length !== 5) s.compCard.slotPhotos = def.compCard.slotPhotos;
       if (!Array.isArray(s.compCard.slotCrops) || s.compCard.slotCrops.length !== 5) s.compCard.slotCrops = def.compCard.slotCrops;
       if (!Array.isArray(s.agencies) || s.agencies.length === 0) s.agencies = def.agencies;
+      else {
+        // Hydrate known verified emails on existing saved agencies if missing
+        s.agencies.forEach((ag) => {
+          if (ag.email === undefined) {
+            const match = DEFAULT_AGENCIES.find((d) => d.id === ag.id);
+            ag.email = match ? match.email : '';
+          }
+        });
+      }
       if (!Array.isArray(s.jobs)) s.jobs = [];
       if (!Array.isArray(s.checklist) || s.checklist.length === 0) s.checklist = def.checklist;
       if (!s.goalMonthly) s.goalMonthly = 2200;
@@ -845,16 +1234,25 @@
           setSyncState('Synchronisé ✓', false);
         } catch (err) {
           setSyncState('Erreur synchro', true);
-          showToast('Erreur de sauvegarde : ' + (err.message || 'RLS'));
+          showToast('Erreur sauvegarde : ' + (err.message || 'RLS'));
         }
       }, 450);
+    }
+
+    function updateDirtyIndicator() {
+      const dirty = lastPublishedSig && compSig(state.compCard) !== lastPublishedSig;
+      const hint = document.getElementById('publishStatusHint');
+      if (dirty) {
+        hint.innerHTML = '<span class="dirty-badge">● Modifications prêtes à publier</span>';
+      } else {
+        hint.textContent = 'Identique à ta Comp Card officielle en ligne ✓';
+      }
     }
 
     async function publishPublicCard() {
       if (!sbClient || !sbUser) return;
       const btn = document.getElementById('btnPublishLive');
-      btn.disabled = true;
-      btn.textContent = 'Publication…';
+      btn.disabled = true; btn.textContent = 'Publication…';
       try {
         const cleanVideo = normalizeVideoEmbed(document.getElementById('inSelfTapeUrl').value);
         state.compCard.selfTapeUrl = cleanVideo;
@@ -872,13 +1270,14 @@
           updated_at: new Date().toISOString()
         }, { onConflict: 'profile_id' });
         if (error) throw error;
+        lastPublishedSig = compSig(state.compCard);
+        updateDirtyIndicator();
         saveWorkspaceCloud();
-        showToast('Comp Card & Portfolio publiés en direct sur le site public ✨');
+        showToast('Comp Card officielle & site public mis à jour en direct ✨');
       } catch (err) {
-        showToast('Publication refusée : ' + (err.message || 'vérifie le SQL Supabase'));
+        showToast('Publication refusée : ' + (err.message || 'erreur serveur'));
       } finally {
-        btn.disabled = false;
-        btn.textContent = '✨ Publier sur mon site public';
+        btn.disabled = false; btn.textContent = '✨ Publier sur mon site public';
       }
     }
 
@@ -886,49 +1285,59 @@
 
     function renderCompCardSection() {
       const cc = state.compCard;
-      document.getElementById('inAgencyLabel').value = cc.agencyLabel || '';
-      document.getElementById('inSelfTapeUrl').value = cc.selfTapeUrl || '';
-      document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('active', b.dataset.lang === (cc.lang || 'en')));
+      const isSelect = ccMode === 'select';
+      document.getElementById('btnModeSelect').classList.toggle('active', isSelect);
+      document.getElementById('btnModePreview').classList.toggle('active', !isSelect);
+      document.getElementById('ccViewSelect').classList.toggle('hidden', !isSelect);
+      document.getElementById('ccViewPreview').classList.toggle('hidden', isSelect);
+      document.getElementById('printCompArea').classList.toggle('hidden', isSelect);
 
+      if (document.activeElement !== document.getElementById('inAgencyLabel')) document.getElementById('inAgencyLabel').value = cc.agencyLabel || '';
+      if (document.activeElement !== document.getElementById('inSelfTapeUrl')) document.getElementById('inSelfTapeUrl').value = cc.selfTapeUrl || '';
+      document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('active', b.dataset.lang === (cc.lang || 'en')));
+      document.getElementById('activeSlotNameInline').textContent = SLOT_FULL[activeSlot];
+
+      // 1-line clean 5-slot strip
+      document.getElementById('slotStrip').innerHTML = SLOT_SHORT.map((lbl, idx) => {
+        const p = getPhoto(cc.slotPhotos[idx]);
+        return `<button type="button" class="slot-pill ${idx === activeSlot ? 'active' : ''}" data-pick-slot="${idx}"><img src="${p.src}" alt="${lbl}" /><span>${lbl}</span></button>`;
+      }).join('');
+      document.querySelectorAll('[data-pick-slot]').forEach((b) => b.addEventListener('click', () => {
+        activeSlot = Number(b.dataset.pickSlot);
+        renderCompCardSection();
+      }));
+
+      // Category filter pills
+      document.getElementById('catFilters').innerHTML = CAR_CATS.map((c) => `<button type="button" class="pill-btn ${activeCarCat === c.id ? 'active' : ''}" data-car-cat="${c.id}">${c.label}</button>`).join('');
+      document.querySelectorAll('[data-car-cat]').forEach((b) => b.addEventListener('click', () => { activeCarCat = b.dataset.carCat; renderCompCardSection(); }));
+
+      // Large clear photo selection grid
+      const visible = activeCarCat === 'all' ? ALL_PHOTOS : ALL_PHOTOS.filter((p) => p.cat === activeCarCat);
+      const curPid = cc.slotPhotos[activeSlot];
+      document.getElementById('photoPickGrid').innerHTML = visible.map((p, idx) => {
+        const usedIdx = cc.slotPhotos.indexOf(p.id);
+        const isCurrent = p.id === curPid;
+        return `<button type="button" class="pick-card ${isCurrent ? 'is-current' : ''}" data-open-fs="${idx}">
+          <img src="${p.src}" alt="${p.tag}" loading="lazy" />
+          <div class="pick-badges">
+            ${usedIdx >= 0 ? `<span class="badge-used">${SLOT_SHORT[usedIdx]}</span>` : '<span></span>'}
+            ${p.hd ? '<span class="badge-hd">4K</span>' : ''}
+          </div>
+          <div class="pick-foot"><span>${p.tag}</span><span style="opacity:0.85;">Plein écran ↗</span></div>
+        </button>`;
+      }).join('');
+
+      document.querySelectorAll('[data-open-fs]').forEach((btn) => btn.addEventListener('click', () => {
+        openFullScreenPicker(visible, Number(btn.dataset.openFs));
+      }));
+
+      // Update Comp Card live preview images & stats
       cc.slotPhotos.forEach((pid, idx) => {
         const p = getPhoto(pid);
         const imgEl = document.getElementById(IMG_IDS[idx]);
         imgEl.src = p.src;
         imgEl.style.objectPosition = cc.slotCrops[idx] || 'center 22%';
-        const slotEl = document.getElementById('slot-' + idx);
-        slotEl.classList.toggle('is-active', idx === activeSlot);
-        const chip = slotEl.querySelector('.slot-chip');
-        if (chip) chip.textContent = idx === activeSlot ? `${SLOT_LABELS[idx]} · En cours` : SLOT_LABELS[idx];
       });
-
-      document.getElementById('slotTabs').innerHTML = SLOT_LABELS.map((lbl, idx) => {
-        const p = getPhoto(cc.slotPhotos[idx]);
-        return `<button type="button" class="slot-tab ${idx === activeSlot ? 'active' : ''}" data-pick-slot="${idx}"><img src="${p.src}" alt="${lbl}" /><span>${lbl}</span></button>`;
-      }).join('');
-      document.querySelectorAll('[data-pick-slot]').forEach((b) => b.addEventListener('click', () => { activeSlot = Number(b.dataset.pickSlot); renderCompCardSection(); }));
-
-      document.getElementById('catFilters').innerHTML = CAR_CATS.map((c) => `<button type="button" class="pill-btn ${activeCarCat === c.id ? 'active' : ''}" data-car-cat="${c.id}">${c.label}</button>`).join('');
-      document.querySelectorAll('[data-car-cat]').forEach((b) => b.addEventListener('click', () => { activeCarCat = b.dataset.carCat; renderCompCardSection(); }));
-
-      const curPid = cc.slotPhotos[activeSlot];
-      const visible = activeCarCat === 'all' ? ALL_PHOTOS : ALL_PHOTOS.filter((p) => p.cat === activeCarCat);
-      const track = document.getElementById('carouselTrack');
-      track.innerHTML = visible.map((p) => `
-        <button type="button" class="thumb-card ${p.id === curPid ? 'selected' : ''}" data-thumb-id="${p.id}">
-          <img src="${p.src}" alt="${p.tag}" loading="lazy" />
-          ${p.hd ? '<span class="thumb-hd">4K</span>' : ''}
-          <span class="thumb-cat">${p.tag}</span>
-        </button>
-      `).join('');
-      document.querySelectorAll('[data-thumb-id]').forEach((btn) => btn.addEventListener('click', () => {
-        cc.slotPhotos[activeSlot] = btn.dataset.thumbId;
-        document.querySelectorAll('[data-preset]').forEach((x) => x.classList.remove('active'));
-        saveWorkspaceCloud();
-        renderCompCardSection();
-      }));
-
-      const curCrop = cc.slotCrops[activeSlot] || 'center 22%';
-      document.querySelectorAll('[data-crop]').forEach((b) => b.classList.toggle('active', b.dataset.crop === curCrop));
 
       const isEn = (cc.lang || 'en') === 'en';
       document.getElementById('backAgency').textContent = (cc.agencyLabel || '').trim() || (isEn ? 'Direct Booking' : 'Booking Direct');
@@ -936,17 +1345,149 @@
         ? [['Height','170 cm / 5\'7"'],['Bust','80 / 31"'],['Waist','64 / 25"'],['Hips','83 / 33"'],['Dress','34 FR / XS'],['Shoes','39 EU / 8 US'],['Eyes','Green'],['Hair','Light Brown']]
         : [['Taille','170 cm'],['Poitrine','80 cm'],['Taille','64 cm'],['Hanches','83 cm'],['Confection','34 FR'],['Pointure','39 EU'],['Yeux','Verts'],['Cheveux','Châtain clair']];
       document.getElementById('backStats').innerHTML = items.map(([k, v]) => `<span><strong>${k}</strong>${v}</span>`).join('');
+      updateDirtyIndicator();
     }
 
-    function buildAgencyEmail(ag, mode) {
+    // ==================== FULL-SCREEN PHOTO PICKER (SWIPE / ARROWS) ====================
+    function openFullScreenPicker(list, idx) {
+      fsVisibleList = list && list.length ? list : ALL_PHOTOS;
+      fsIndex = Math.max(0, Math.min(idx || 0, fsVisibleList.length - 1));
+      document.getElementById('fsModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderFullScreenPicker();
+    }
+    function closeFullScreenPicker() {
+      document.getElementById('fsModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function renderFullScreenPicker() {
+      const p = fsVisibleList[fsIndex];
+      if (!p) return;
+      const cc = state.compCard;
+      const isSelectedForActive = cc.slotPhotos[activeSlot] === p.id;
+      document.getElementById('fsCounter').textContent = `Photo ${fsIndex + 1} / ${fsVisibleList.length}`;
+      document.getElementById('fsTag').textContent = `${p.tag}${p.hd ? ' · 4K impression' : ''}`;
+      document.getElementById('fsImg').src = p.src;
+      document.getElementById('fsImg').alt = p.tag;
+
+      document.getElementById('fsSlotRow').innerHTML = SLOT_SHORT.map((lbl, idx) => `
+        <button type="button" class="fs-slot-btn ${idx === activeSlot ? 'active' : ''}" data-fs-slot="${idx}">${lbl}${cc.slotPhotos[idx] === p.id ? ' ✓' : ''}</button>
+      `).join('');
+      document.querySelectorAll('[data-fs-slot]').forEach((b) => b.addEventListener('click', () => {
+        activeSlot = Number(b.dataset.fsSlot);
+        renderFullScreenPicker();
+        renderCompCardSection();
+      }));
+
+      const curCrop = cc.slotCrops[activeSlot] || 'center 22%';
+      document.querySelectorAll('[data-fs-crop]').forEach((b) => {
+        const on = b.dataset.fsCrop === curCrop;
+        b.style.background = on ? '#C59B57' : 'transparent';
+        b.style.color = on ? '#111111' : '#EAE4DC';
+      });
+
+      const selBtn = document.getElementById('btnFsSelect');
+      selBtn.textContent = isSelectedForActive ? `✓ Déjà choisie pour ${SLOT_FULL[activeSlot]}` : `✓ Choisir pour ${SLOT_FULL[activeSlot]}`;
+    }
+
+    // Touch swipe on full-screen viewer
+    let touchStartX = 0;
+    document.getElementById('fsStage').addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    document.getElementById('fsStage').addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        fsIndex = dx < 0 ? (fsIndex + 1) % fsVisibleList.length : (fsIndex - 1 + fsVisibleList.length) % fsVisibleList.length;
+        renderFullScreenPicker();
+      }
+    }, { passive: true });
+
+    // ==================== AGENCY EMAIL DRAFTS + GMAIL CONFIRMATION FLOW ====================
+    function getDraftTemplate(ag, tpl) {
       const portfolioUrl = new URL('./index.html', window.location.href).href;
-      if (mode === 'hands') {
-        return `Objet : Hand & Jewelry Model Submission — Jade Frediani (Paris / Riviera)\n\nHello ${ag.name} Team,\n\nI am Jade Frediani, a professional model and nail technician based in South of France and available in Paris & Europe, applying for your Hands / Jewelry / Beauty Details board.\n\nMy hands, cuticles and nails are consistently maintained camera-ready for luxury jewelry, cosmetics and close-up beauty shoots (note: 1 small permanent tattoo on outer right wrist, left hand completely clear, easily concealed when needed).\n\n• Portfolio: ${portfolioUrl}\n• Attached: close-up natural hand photos + Comp Card PDF.\n\nBest regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12`;
+      if (tpl === 'followup') {
+        return {
+          subject: `Relance candidature Mannequin — Jade Frediani (170 cm · 34)`,
+          body: `Bonjour l’équipe ${ag.name},\n\nJe me permets une courte relance suite à ma candidature envoyée récemment pour votre board Commercial / Beauté.\n\nMon book & mes Polas restent accessibles en 1 clic ici : ${portfolioUrl}\nJe suis régulièrement disponible sur Paris et en région PACA si vous souhaitez convenir d’un test ou d’un entretien.\n\nBelle journée,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        };
       }
-      if (mode === 'en') {
-        return `Subject: Model Submission (Commercial / Beauty / E-Shop) — Jade Frediani (170 cm / 5'7")\n\nDear ${ag.name} Team,\n\nMy name is Jade Frediani (27), a Commercial, Beauty, Bridal & E-Commerce model based in South of France (Provence / Riviera) and regularly available in Paris & across Europe.\n\nStats: 170 cm (5'7") · 80-64-83 (31"-25"-33") · Dress 34 FR / XS · Shoes 39 EU / 8 US · Green eyes · Light brown hair · 1 small outer-wrist tattoo (easily concealed).\nSelected credits: L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Online Portfolio & Digitals: ${portfolioUrl}\n• Instagram: @jade.frediani\n• Attached: Comp Card (PDF) & recent unretouched digitals.\n\nWarm regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12`;
+      if (tpl === 'hands') {
+        return {
+          subject: `Hand & Jewelry Model Submission — Jade Frediani (Paris / Riviera)`,
+          body: `Hello ${ag.name} Team,\n\nI am Jade Frediani, a professional model and nail technician based in South of France and available in Paris & Europe, applying for your Hands / Jewelry / Beauty Details board.\n\nMy hands, cuticles and nails are consistently maintained camera-ready for luxury jewelry, cosmetics and close-up beauty shoots (note: 1 small permanent tattoo on outer right wrist, left hand completely clear, easily concealed when needed).\n\n• Online Portfolio: ${portfolioUrl}\n• Attached: close-up natural hand photos + Comp Card PDF.\n\nBest regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12`
+        };
       }
-      return `Objet : Candidature Mannequin Commercial / Beauté — Jade Frediani (170 cm · 34)\n\nBonjour l’équipe ${ag.name},\n\nJe m’appelle Jade Frediani (27 ans), mannequin commercial, beauté, e-shop et bijoux basée en Provence et régulièrement mobile sur Paris, Nice, Marseille et en Europe.\n\nMensurations : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret au poignet extérieur (facilement masquable) · Permis B.\nRéférences récentes : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Portfolio & Polas : ${portfolioUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF ainsi que mes Polas naturels récents.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`;
+      if (tpl === 'en') {
+        return {
+          subject: `Model Submission (Commercial / Beauty / E-Shop) — Jade Frediani (170 cm / 5'7")`,
+          body: `Dear ${ag.name} Team,\n\nMy name is Jade Frediani (27), a Commercial, Beauty, Bridal & E-Commerce model based in South of France (Provence / Riviera) and regularly available in Paris & across Europe.\n\nStats: 170 cm (5'7") · 80-64-83 (31"-25"-33") · Dress 34 FR / XS · Shoes 39 EU / 8 US · Green eyes · Light brown hair · 1 small outer-wrist tattoo (easily concealed).\nSelected credits: L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Online Portfolio & Digitals: ${portfolioUrl}\n• Instagram: @jade.frediani\n• Attached: Comp Card (PDF) & recent unretouched digitals.\n\nWarm regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12`
+        };
+      }
+      return {
+        subject: `Candidature Mannequin Commercial / Beauté — Jade Frediani (170 cm · 34)`,
+        body: `Bonjour l’équipe ${ag.name},\n\nJe m’appelle Jade Frediani (27 ans), mannequin commercial, beauté, e-shop et bijoux basée en Provence et régulièrement mobile sur Paris, Nice, Marseille et en Europe.\n\nMensurations : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret au poignet extérieur (facilement masquable) · Permis B.\nRéférences récentes : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Portfolio & Polas : ${portfolioUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF ainsi que mes Polas naturels récents.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+      };
+    }
+
+    function openAgencyEmailModal(agId) {
+      const ag = state.agencies.find((x) => x.id === agId);
+      if (!ag) return;
+      editingAgencyId = agId;
+      const defaultTpl = ag.status === 'sent' ? 'followup' : (ag.wave === 'hands' ? 'hands' : 'fr');
+      const baseDraft = getDraftTemplate(ag, defaultTpl);
+
+      document.getElementById('emAgencyTitle').textContent = `Candidature · ${ag.name}`;
+      document.getElementById('inEmTo').value = ag.email || '';
+      document.getElementById('inEmSubject').value = ag.draftSubject || baseDraft.subject;
+      document.getElementById('inEmBody').value = ag.draftBody || baseDraft.body;
+
+      const banner = document.getElementById('emWebFormBanner');
+      if (!ag.email && ag.url) {
+        banner.innerHTML = `💡 <strong>Info :</strong> ${esc(ag.name)} passe surtout par son formulaire en ligne (<a href="${esc(ag.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">ouvrir le site ↗</a>) — tu peux copier ce texte personnalisé ou saisir leur email casting ci-dessous si tu l’as.`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      document.querySelectorAll('[data-em-tpl]').forEach((b) => b.classList.toggle('active', b.dataset.emTpl === defaultTpl));
+      document.getElementById('emailModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEmailModal() {
+      document.getElementById('emailModal').classList.add('hidden');
+      document.getElementById('confirmSendModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function persistCurrentEmailDraft(markSent) {
+      const ag = state.agencies.find((x) => x.id === editingAgencyId);
+      if (!ag) return null;
+      ag.email = document.getElementById('inEmTo').value.trim();
+      ag.draftSubject = document.getElementById('inEmSubject').value.trim();
+      ag.draftBody = document.getElementById('inEmBody').value;
+      if (markSent) {
+        ag.status = ag.status === 'sent' ? 'followup' : 'sent';
+        if (!ag.sentDate) ag.sentDate = todayIso();
+      }
+      saveWorkspaceCloud();
+      renderAgenciesSection();
+      return ag;
+    }
+
+    function launchMailTarget(viaGmailWeb) {
+      const ag = persistCurrentEmailDraft(true);
+      if (!ag) return;
+      const to = ag.email || '';
+      const su = ag.draftSubject || '';
+      const body = ag.draftBody || '';
+      if (viaGmailWeb) {
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+        window.open(gmailUrl, '_blank', 'noopener');
+      } else {
+        window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+      }
+      closeEmailModal();
+      showToast(`${ag.name} passée en « Envoyée » · email ouvert prêt à partir ✓`);
     }
 
     function renderAgenciesSection() {
@@ -955,7 +1496,7 @@
       const signedCnt = ags.filter((a) => a.status === 'signed').length;
       const dueFollowup = ags.filter((a) => a.status === 'sent' && a.sentDate && daysSince(a.sentDate) >= 10);
 
-      document.getElementById('tabBtnAgencies').textContent = dueFollowup.length > 0 ? `Agences (${dueFollowup.length} relance)` : `Agences (${sentCnt}/${ags.length})`;
+      document.getElementById('tabBtnAgencies').textContent = dueFollowup.length > 0 ? `Agences (${dueFollowup.length})` : `Agences`;
       document.getElementById('agencyKpis').innerHTML = `
         <div class="kpi-box"><span>Candidatures envoyées</span><strong>${sentCnt} / ${ags.length}</strong></div>
         <div class="kpi-box"><span>Relances J+10 à faire</span><strong style="color:${dueFollowup.length ? '#945A18' : '#26614A'};">${dueFollowup.length}</strong></div>
@@ -964,11 +1505,11 @@
 
       const filters = [
         { id: 'all', label: `Toutes (${ags.length})` },
-        { id: 'paca', label: 'Vague 1 · PACA' },
-        { id: 'paris', label: 'Vague 2 · Paris' },
-        { id: 'hands', label: 'Vague 3 · Mains' },
+        { id: 'paca', label: 'PACA' },
+        { id: 'paris', label: 'Paris' },
+        { id: 'hands', label: 'Mains' },
         { id: 'platforms', label: 'Plateformes' },
-        { id: 'followup_due', label: `À relancer (${dueFollowup.length})` }
+        { id: 'followup_due', label: `Relances (${dueFollowup.length})` }
       ];
       document.getElementById('agencyFilters').innerHTML = filters.map((f) => `<button type="button" class="pill-btn ${activeAgencyFilter === f.id ? 'active' : ''}" data-ag-f="${f.id}">${f.label}</button>`).join('');
       document.querySelectorAll('[data-ag-f]').forEach((b) => b.addEventListener('click', () => { activeAgencyFilter = b.dataset.agF; renderAgenciesSection(); }));
@@ -984,6 +1525,7 @@
         : list.map((a) => {
             const needRel = a.status === 'sent' && a.sentDate && daysSince(a.sentDate) >= 10;
             const st = STATUS_MAP[a.status] || STATUS_MAP.todo;
+            const hasSavedDraft = !!(a.draftBody);
             return `<div class="item-row ${needRel ? 'alert' : ''}">
               <div class="item-top">
                 <div style="min-width:0; flex:1;">
@@ -991,21 +1533,21 @@
                     <strong style="font-size:14px;">${esc(a.name)}</strong>
                     <span class="tag tag-stone">${esc(a.city)}</span>
                     <span class="tag ${st.cls}">${st.label}</span>
-                    ${needRel ? `<span class="tag tag-warn">⏰ J+${daysSince(a.sentDate)} · Relance conseillée</span>` : ''}
+                    ${hasSavedDraft ? '<span class="tag tag-ok">Brouillon modifié</span>' : ''}
+                    ${needRel ? `<span class="tag tag-warn">⏰ J+${daysSince(a.sentDate)} · Relancer</span>` : ''}
                   </div>
-                  <div style="font-size:12px; color:var(--muted); margin-top:4px;">${esc(a.spec)}${a.sentDate ? ` · Envoyé le ${esc(a.sentDate.split('-').reverse().join('/'))}` : ''}</div>
+                  <div style="font-size:12px; color:var(--muted); margin-top:4px;">${esc(a.spec)}${a.email ? ` · <strong>${esc(a.email)}</strong>` : ''}${a.sentDate ? ` · Envoyé le ${esc(a.sentDate.split('-').reverse().join('/'))}` : ''}</div>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
                   <select data-ag-status="${a.id}" class="input" style="width:auto; padding:6px 10px; font-size:11px; font-weight:600;">
                     ${Object.entries(STATUS_MAP).map(([k, v]) => `<option value="${k}" ${a.status === k ? 'selected' : ''}>${v.label}</option>`).join('')}
                   </select>
-                  ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 11px; font-size:11px;">Site ↗</a>` : ''}
-                  <button type="button" data-ag-mail-fr="${a.id}" class="btn-dark" style="padding:6px 11px; font-size:11px;">Email FR</button>
-                  <button type="button" data-ag-mail-en="${a.id}" class="btn-outline" style="padding:6px 11px; font-size:11px;">${a.wave === 'hands' ? 'Email Mains' : 'Email EN'}</button>
+                  <button type="button" data-ag-compose="${a.id}" class="btn-dark" style="padding:7px 12px; font-size:11px;">✉️ Préparer &amp; envoyer</button>
+                  ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 10px; font-size:11px;">Site ↗</a>` : ''}
                   <button type="button" data-ag-del="${a.id}" aria-label="Supprimer" class="btn-outline" style="padding:6px 9px; font-size:11px; color:var(--err);">✕</button>
                 </div>
               </div>
-              <input type="text" data-ag-note="${a.id}" value="${esc(a.notes || '')}" placeholder="Notes (contact booker, retour test, date RDV…)" class="input" style="padding:7px 11px; font-size:11px; background:#FFFFFF;" />
+              <input type="text" data-ag-note="${a.id}" value="${esc(a.notes || '')}" placeholder="Notes (booker, retour, date RDV…)" class="input" style="padding:7px 11px; font-size:11px; background:#FFFFFF;" />
             </div>`;
           }).join('');
 
@@ -1014,20 +1556,12 @@
         if (!ag) return;
         ag.status = sel.value;
         if (ag.status === 'sent' && !ag.sentDate) ag.sentDate = todayIso();
-        saveWorkspaceCloud();
-        renderAgenciesSection();
+        saveWorkspaceCloud(); renderAgenciesSection();
       }));
+      document.querySelectorAll('[data-ag-compose]').forEach((b) => b.addEventListener('click', () => openAgencyEmailModal(b.dataset.agCompose)));
       document.querySelectorAll('[data-ag-note]').forEach((inp) => inp.addEventListener('change', () => {
         const ag = state.agencies.find((x) => x.id === inp.dataset.agNote);
         if (ag) { ag.notes = inp.value.trim(); saveWorkspaceCloud(); }
-      }));
-      document.querySelectorAll('[data-ag-mail-fr]').forEach((b) => b.addEventListener('click', () => {
-        const ag = state.agencies.find((x) => x.id === b.dataset.agMailFr);
-        if (ag) copyText(buildAgencyEmail(ag, 'fr'), `Email FR copié pour ${ag.name} ✓`);
-      }));
-      document.querySelectorAll('[data-ag-mail-en]').forEach((b) => b.addEventListener('click', () => {
-        const ag = state.agencies.find((x) => x.id === b.dataset.agMailEn);
-        if (ag) copyText(buildAgencyEmail(ag, ag.wave === 'hands' ? 'hands' : 'en'), `Email copié pour ${ag.name} ✓`);
       }));
       document.querySelectorAll('[data-ag-del]').forEach((b) => b.addEventListener('click', () => {
         state.agencies = state.agencies.filter((x) => x.id !== b.dataset.agDel);
@@ -1049,40 +1583,30 @@
       const pctGoal = Math.min(100, Math.round((monthTotal / Math.max(1, goal)) * 100));
 
       document.getElementById('castingKpis').innerHTML = `
-        <div class="kpi-box dark">
-          <span>Objectif Liberté du mois (${pctGoal} %)</span>
-          <strong style="color:#F4DFB8;">${fmtEur(monthTotal)} <span style="font-size:13px;font-weight:400;color:#CBBBA6;">/ ${fmtEur(goal)}</span></strong>
-          <div class="prog-bar"><div class="prog-fill" style="width:${pctGoal}%;"></div></div>
-        </div>
-        <div class="kpi-box"><span>Cumul Mannequin (salarié/agences)</span><strong style="color:var(--ok);">${fmtEur(modelTotal)}</strong></div>
-        <div class="kpi-box"><span>Cumul UGC (micro · à côté)</span><strong>${fmtEur(ugcTotal)}</strong></div>
-        <div class="kpi-box"><span>Castings &amp; options en cours</span><strong>${activeCastings}</strong></div>
+        <div class="kpi-box dark"><span>Objectif mois (${pctGoal} %)</span><strong style="color:#F4DFB8;">${fmtEur(monthTotal)} <span style="font-size:12px;font-weight:400;color:#CBBBA6;">/ ${fmtEur(goal)}</span></strong><div class="prog-bar"><div class="prog-fill" style="width:${pctGoal}%;"></div></div></div>
+        <div class="kpi-box"><span>Mannequin (salarié)</span><strong style="color:var(--ok);">${fmtEur(modelTotal)}</strong></div>
+        <div class="kpi-box"><span>UGC (à côté · micro)</span><strong>${fmtEur(ugcTotal)}</strong></div>
+        <div class="kpi-box"><span>Castings / Options</span><strong>${activeCastings}</strong></div>
       `;
 
-      const typeLbl = { model_agency: 'Mannequin Agence (salarié)', model_direct: 'Mannequin CDD direct', ugc: 'UGC (Facture Micro)' };
-      const jStLbl = { casting: ['Casting', 'tag-stone'], option: ['Option posée', 'tag-warn'], confirmed: ['Confirmé', 'tag-dark'], paid: ['Payé ✓', 'tag-ok'] };
-
+      const typeLbl = { model_agency: 'Mannequin Agence', model_direct: 'Mannequin CDD', ugc: 'UGC Micro' };
+      const jStLbl = { casting: ['Casting', 'tag-stone'], option: ['Option', 'tag-warn'], confirmed: ['Confirmé', 'tag-dark'], paid: ['Payé ✓', 'tag-ok'] };
       const sorted = [...jobs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
       document.getElementById('jobsList').innerHTML = sorted.length === 0
-        ? '<div class="item-row" style="text-align:center;color:var(--muted);font-size:12px;">Aucun casting ou cachet enregistré pour le moment. Clique sur <strong>+ Nouveau casting / job</strong> dès ta prochaine piste !</div>'
+        ? '<div class="item-row" style="text-align:center;color:var(--muted);font-size:12px;">Aucun casting ou cachet enregistré pour le moment.</div>'
         : sorted.map((j) => {
             const tot = Number(j.fee || 0) + Number(j.rights || 0);
             const [sTxt, sCls] = jStLbl[j.status] || jStLbl.casting;
             return `<div class="item-row">
               <div class="item-top">
                 <div style="min-width:0; flex:1;">
-                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-                    <strong style="font-size:14px;">${esc(j.client)}</strong>
-                    <span class="tag ${sCls}">${sTxt}</span>
-                    <span class="tag tag-stone">${typeLbl[j.type] || j.type}</span>
-                  </div>
-                  <div style="font-size:12px; color:var(--muted); margin-top:4px;">
-                    ${esc((j.date || '').split('-').reverse().join('/'))} · Cachet <strong>${fmtEur(j.fee)}</strong>${Number(j.rights) ? ` + Droits <strong>${fmtEur(j.rights)}</strong>` : ''}${Number(j.expenses) ? ` · Frais remb. ${fmtEur(j.expenses)}` : ''}${j.notes ? ` · ${esc(j.notes)}` : ''}
-                  </div>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;"><strong style="font-size:14px;">${esc(j.client)}</strong><span class="tag ${sCls}">${sTxt}</span><span class="tag tag-stone">${typeLbl[j.type] || j.type}</span></div>
+                  <div style="font-size:12px; color:var(--muted); margin-top:4px;">${esc((j.date || '').split('-').reverse().join('/'))} · Cachet <strong>${fmtEur(j.fee)}</strong>${Number(j.rights) ? ` + Droits <strong>${fmtEur(j.rights)}</strong>` : ''}${Number(j.expenses) ? ` · Frais ${fmtEur(j.expenses)}` : ''}${j.notes ? ` · ${esc(j.notes)}` : ''}</div>
                 </div>
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <strong style="font-size:15px; font-variant-numeric:tabular-nums;">${fmtEur(tot)}</strong>
-                  <select data-job-st="${j.id}" class="input" style="width:auto; padding:6px 9px; font-size:11px; font-weight:600;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <strong style="font-size:15px;">${fmtEur(tot)}</strong>
+                  <select data-job-st="${j.id}" class="input" style="width:auto; padding:6px 8px; font-size:11px; font-weight:600;">
                     <option value="casting" ${j.status === 'casting' ? 'selected' : ''}>Casting</option>
                     <option value="option" ${j.status === 'option' ? 'selected' : ''}>Option</option>
                     <option value="confirmed" ${j.status === 'confirmed' ? 'selected' : ''}>Confirmé</option>
@@ -1094,29 +1618,15 @@
             </div>`;
           }).join('');
 
-      document.querySelectorAll('[data-job-st]').forEach((sel) => sel.addEventListener('change', () => {
-        const j = state.jobs.find((x) => x.id === sel.dataset.jobSt);
-        if (j) { j.status = sel.value; saveWorkspaceCloud(); renderCastingsSection(); }
-      }));
-      document.querySelectorAll('[data-job-del]').forEach((b) => b.addEventListener('click', () => {
-        state.jobs = state.jobs.filter((x) => x.id !== b.dataset.jobDel);
-        saveWorkspaceCloud(); renderCastingsSection();
-      }));
+      document.querySelectorAll('[data-job-st]').forEach((sel) => sel.addEventListener('change', () => { const j = state.jobs.find((x) => x.id === sel.dataset.jobSt); if (j) { j.status = sel.value; saveWorkspaceCloud(); renderCastingsSection(); } }));
+      document.querySelectorAll('[data-job-del]').forEach((b) => b.addEventListener('click', () => { state.jobs = state.jobs.filter((x) => x.id !== b.dataset.jobDel); saveWorkspaceCloud(); renderCastingsSection(); }));
     }
 
     function renderChecklistSection() {
       const done = state.checklist.filter((c) => c.done).length;
       document.getElementById('checkProgressPill').textContent = `${done} / ${state.checklist.length} faits`;
-      document.getElementById('checklistBox').innerHTML = state.checklist.map((c) => `
-        <label class="check-row ${c.done ? 'done' : ''}">
-          <input type="checkbox" data-chk-id="${c.id}" ${c.done ? 'checked' : ''} style="margin-top:3px; cursor:pointer;" />
-          <span>${esc(c.label)}</span>
-        </label>
-      `).join('');
-      document.querySelectorAll('[data-chk-id]').forEach((cb) => cb.addEventListener('change', () => {
-        const item = state.checklist.find((x) => x.id === cb.dataset.chkId);
-        if (item) { item.done = cb.checked; saveWorkspaceCloud(); renderChecklistSection(); }
-      }));
+      document.getElementById('checklistBox').innerHTML = state.checklist.map((c) => `<label class="check-row ${c.done ? 'done' : ''}"><input type="checkbox" data-chk-id="${c.id}" ${c.done ? 'checked' : ''} style="margin-top:3px; cursor:pointer;" /><span>${esc(c.label)}</span></label>`).join('');
+      document.querySelectorAll('[data-chk-id]').forEach((cb) => cb.addEventListener('change', () => { const it = state.checklist.find((x) => x.id === cb.dataset.chkId); if (it) { it.done = cb.checked; saveWorkspaceCloud(); renderChecklistSection(); } }));
     }
 
     function renderQr() {
@@ -1144,19 +1654,15 @@
       sbUser = user;
       document.getElementById('authErr').classList.add('hidden');
       try {
-        // Verify RLS membership by reading private model_workspaces
-        const { data, error } = await sbClient
-          .from('model_workspaces')
-          .select('data')
-          .eq('profile_id', PROFILE_ID)
-          .maybeSingle();
+        const [{ data, error }, { data: pub }] = await Promise.all([
+          sbClient.from('model_workspaces').select('data').eq('profile_id', PROFILE_ID).maybeSingle(),
+          sbClient.from('model_public_card').select('*').eq('profile_id', PROFILE_ID).maybeSingle()
+        ]);
         if (error) throw error;
 
         if (data && data.data && Object.keys(data.data).length > 0) {
           state = ensureStateShape(data.data);
         } else {
-          // Also check if public card already has settings
-          const { data: pub } = await sbClient.from('model_public_card').select('*').eq('profile_id', PROFILE_ID).maybeSingle();
           state = makeDefaultState();
           if (pub) {
             if (Array.isArray(pub.slot_photos) && pub.slot_photos.length === 5) state.compCard.slotPhotos = pub.slot_photos;
@@ -1164,13 +1670,13 @@
             if (pub.agency_label) state.compCard.agencyLabel = pub.agency_label;
             if (pub.self_tape_url) state.compCard.selfTapeUrl = pub.self_tape_url;
           }
-          await sbClient.from('model_workspaces').upsert({
-            profile_id: PROFILE_ID,
-            studio_id: STUDIO_ID,
-            data: state,
-            updated_at: new Date().toISOString(),
-            updated_by: user.id
-          }, { onConflict: 'profile_id' });
+          await sbClient.from('model_workspaces').upsert({ profile_id: PROFILE_ID, studio_id: STUDIO_ID, data: state, updated_at: new Date().toISOString(), updated_by: user.id }, { onConflict: 'profile_id' });
+        }
+
+        if (pub) {
+          lastPublishedSig = JSON.stringify([pub.slot_photos || PRESETS.commercial, pub.slot_crops || ['center 22%','center 22%','center 22%','center 22%','center 22%'], pub.agency_label || '', pub.default_lang || 'en', pub.self_tape_url || '']);
+        } else {
+          lastPublishedSig = compSig(state.compCard);
         }
 
         document.getElementById('userBadgeText').textContent = `Connecté : ${user.email}`;
@@ -1182,130 +1688,165 @@
         await sbClient.auth.signOut();
         sbUser = null;
         const box = document.getElementById('authErr');
-        box.textContent = 'Accès refusé par la sécurité serveur (compte non autorisé ou tables Supabase non initialisées).';
+        box.textContent = 'Accès refusé par la sécurité serveur (compte non autorisé).';
         box.classList.remove('hidden');
       }
     }
 
-    // Wire UI Events
+    // UI Events
     document.querySelectorAll('.nav-tab').forEach((b) => b.addEventListener('click', () => { activeTab = b.dataset.tab; renderAllTabs(); }));
-    document.querySelectorAll('[data-slot]').forEach((el) => el.addEventListener('click', () => { activeSlot = Number(el.dataset.slot); renderCompCardSection(); }));
-    document.querySelectorAll('[data-crop]').forEach((b) => b.addEventListener('click', () => { state.compCard.slotCrops[activeSlot] = b.dataset.crop; saveWorkspaceCloud(); renderCompCardSection(); }));
-    document.getElementById('btnCarPrev').addEventListener('click', () => document.getElementById('carouselTrack').scrollBy({ left: -240, behavior: 'smooth' }));
-    document.getElementById('btnCarNext').addEventListener('click', () => document.getElementById('carouselTrack').scrollBy({ left: 240, behavior: 'smooth' }));
+    document.getElementById('btnModeSelect').addEventListener('click', () => { ccMode = 'select'; renderCompCardSection(); });
+    document.getElementById('btnModePreview').addEventListener('click', () => { ccMode = 'preview'; renderCompCardSection(); });
+
+    // Tapping a slot directly on the Preview jumps right into full-screen photo selection for that slot!
+    document.querySelectorAll('[data-slot]').forEach((el) => el.addEventListener('click', () => {
+      activeSlot = Number(el.dataset.slot);
+      const curPid = state.compCard.slotPhotos[activeSlot];
+      const idx = Math.max(0, ALL_PHOTOS.findIndex((p) => p.id === curPid));
+      openFullScreenPicker(ALL_PHOTOS, idx);
+    }));
+
     document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('[data-preset]').forEach((x) => x.classList.toggle('active', x === b));
       state.compCard.slotPhotos = [...(PRESETS[b.dataset.preset] || PRESETS.commercial)];
       state.compCard.slotCrops = ['center 22%', 'center 22%', 'center 22%', 'center 22%', 'center 22%'];
       saveWorkspaceCloud(); renderCompCardSection();
+      showToast(`Preset « ${b.textContent} » appliqué · passe sur Aperçu Comp Card pour voir ✓`);
     }));
     document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { state.compCard.lang = b.dataset.lang; saveWorkspaceCloud(); renderCompCardSection(); }));
     document.getElementById('inAgencyLabel').addEventListener('input', (e) => { state.compCard.agencyLabel = e.target.value; saveWorkspaceCloud(); renderCompCardSection(); });
-    document.getElementById('btnPrintCustom').addEventListener('click', () => window.print());
-    document.getElementById('btnPublishLive').addEventListener('click', publishPublicCard);
-    document.getElementById('btnSaveSelfTape').addEventListener('click', publishPublicCard);
+    document.getElementById('inSelfTapeUrl').addEventListener('input', (e) => { state.compCard.selfTapeUrl = e.target.value; updateDirtyIndicator(); });
 
+    document.getElementById('btnPrintCustom').addEventListener('click', () => {
+      document.getElementById('printCompArea').classList.remove('hidden');
+      window.print();
+      if (ccMode === 'select') setTimeout(() => document.getElementById('printCompArea').classList.add('hidden'), 600);
+    });
+    document.getElementById('btnPublishLive').addEventListener('click', publishPublicCard);
+
+    // Full-Screen Picker Events
+    document.getElementById('btnFsClose').addEventListener('click', closeFullScreenPicker);
+    document.getElementById('btnFsToPreview').addEventListener('click', () => { closeFullScreenPicker(); ccMode = 'preview'; renderCompCardSection(); });
+    document.getElementById('btnFsPrev').addEventListener('click', () => { fsIndex = (fsIndex - 1 + fsVisibleList.length) % fsVisibleList.length; renderFullScreenPicker(); });
+    document.getElementById('btnFsNext').addEventListener('click', () => { fsIndex = (fsIndex + 1) % fsVisibleList.length; renderFullScreenPicker(); });
+    document.querySelectorAll('[data-fs-crop]').forEach((b) => b.addEventListener('click', () => {
+      state.compCard.slotCrops[activeSlot] = b.dataset.fsCrop;
+      saveWorkspaceCloud(); renderFullScreenPicker(); renderCompCardSection();
+    }));
+    document.getElementById('btnFsSelect').addEventListener('click', () => {
+      const p = fsVisibleList[fsIndex]; if (!p) return;
+      state.compCard.slotPhotos[activeSlot] = p.id;
+      saveWorkspaceCloud(); renderFullScreenPicker(); renderCompCardSection();
+      showToast(`Photo assignée à ${SLOT_FULL[activeSlot]} ✓`);
+    });
+    document.getElementById('btnFsNextSlot').addEventListener('click', () => {
+      activeSlot = (activeSlot + 1) % 5;
+      renderFullScreenPicker(); renderCompCardSection();
+    });
+
+    // Email Composer & Confirm Pop-up Events
+    document.getElementById('btnCloseEmailModal').addEventListener('click', closeEmailModal);
+    document.querySelectorAll('[data-em-tpl]').forEach((b) => b.addEventListener('click', () => {
+      const ag = state.agencies.find((x) => x.id === editingAgencyId); if (!ag) return;
+      const d = getDraftTemplate(ag, b.dataset.emTpl);
+      document.getElementById('inEmSubject').value = d.subject;
+      document.getElementById('inEmBody').value = d.body;
+      document.querySelectorAll('[data-em-tpl]').forEach((x) => x.classList.toggle('active', x === b));
+    }));
+    document.getElementById('btnCopyEmDraft').addEventListener('click', () => {
+      const full = `Objet : ${document.getElementById('inEmSubject').value}\n\n${document.getElementById('inEmBody').value}`;
+      copyText(full, 'Email complet copié ✓');
+    });
+    document.getElementById('btnSaveEmDraft').addEventListener('click', () => {
+      persistCurrentEmailDraft(false);
+      showToast('Brouillon sauvegardé sur cette agence ✓');
+    });
+    document.getElementById('btnTriggerSendConfirm').addEventListener('click', () => {
+      const ag = state.agencies.find((x) => x.id === editingAgencyId); if (!ag) return;
+      const to = document.getElementById('inEmTo').value.trim();
+      document.getElementById('confirmSendSummary').innerHTML = `<strong>Êtes-vous sûre de vouloir valider cet envoi pour ${esc(ag.name)} ?</strong>${to ? `<br/><span style="color:var(--muted);font-size:12px;">Destinataire : ${esc(to)}</span>` : '<br/><span style="color:var(--warn);font-size:12px;">Note : aucun email renseigné (tu pourras le taper directement dans Gmail).</span>'}`;
+      document.getElementById('confirmSendModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCloseConfirmSend').addEventListener('click', () => document.getElementById('confirmSendModal').classList.add('hidden'));
+    document.getElementById('btnCancelConfirmSend').addEventListener('click', () => document.getElementById('confirmSendModal').classList.add('hidden'));
+    document.getElementById('btnConfirmOpenGmail').addEventListener('click', () => launchMailTarget(true));
+    document.getElementById('btnConfirmOpenMailApp').addEventListener('click', () => launchMailTarget(false));
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('fsModal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeFullScreenPicker();
+        if (e.key === 'ArrowLeft') { fsIndex = (fsIndex - 1 + fsVisibleList.length) % fsVisibleList.length; renderFullScreenPicker(); }
+        if (e.key === 'ArrowRight') { fsIndex = (fsIndex + 1) % fsVisibleList.length; renderFullScreenPicker(); }
+      } else if (e.key === 'Escape' && !document.getElementById('emailModal').classList.contains('hidden')) {
+        closeEmailModal();
+      }
+    });
+
+    // CRM & Castings forms
     document.getElementById('btnToggleAddAgency').addEventListener('click', () => document.getElementById('addAgencyForm').classList.toggle('hidden'));
     document.getElementById('btnCancelAg').addEventListener('click', () => document.getElementById('addAgencyForm').classList.add('hidden'));
     document.getElementById('addAgencyForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('inAgName').value.trim(); if (!name) return;
       state.agencies.unshift({
-        id: 'ag_' + Date.now(),
-        name,
+        id: 'ag_' + Date.now(), name,
+        email: document.getElementById('inAgEmail').value.trim(),
         city: document.getElementById('inAgCity').value.trim() || 'France',
         wave: document.getElementById('inAgWave').value,
         url: document.getElementById('inAgUrl').value.trim(),
         spec: document.getElementById('inAgSpec').value.trim() || 'Agence / Contact casting',
-        status: 'todo',
-        sentDate: '',
-        notes: ''
+        status: 'todo', sentDate: '', notes: ''
       });
-      e.target.reset();
-      document.getElementById('addAgencyForm').classList.add('hidden');
-      saveWorkspaceCloud(); renderAgenciesSection(); showToast(`${name} ajoutée au CRM ✓`);
+      e.target.reset(); document.getElementById('addAgencyForm').classList.add('hidden');
+      saveWorkspaceCloud(); renderAgenciesSection(); showToast(`${name} ajoutée ✓`);
     });
-
-    document.getElementById('inGoalMonthly').addEventListener('change', (e) => {
-      state.goalMonthly = Math.max(500, Number(e.target.value) || 2200);
-      saveWorkspaceCloud(); renderCastingsSection();
-    });
-    document.getElementById('btnToggleAddJob').addEventListener('click', () => {
-      const f = document.getElementById('addJobForm');
-      f.classList.toggle('hidden');
-      if (!document.getElementById('inJobDate').value) document.getElementById('inJobDate').value = todayIso();
-    });
+    document.getElementById('inGoalMonthly').addEventListener('change', (e) => { state.goalMonthly = Math.max(500, Number(e.target.value) || 2200); saveWorkspaceCloud(); renderCastingsSection(); });
+    document.getElementById('btnToggleAddJob').addEventListener('click', () => { const f = document.getElementById('addJobForm'); f.classList.toggle('hidden'); if (!document.getElementById('inJobDate').value) document.getElementById('inJobDate').value = todayIso(); });
     document.getElementById('btnCancelJob').addEventListener('click', () => document.getElementById('addJobForm').classList.add('hidden'));
     document.getElementById('addJobForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const client = document.getElementById('inJobClient').value.trim(); if (!client) return;
-      state.jobs.unshift({
-        id: 'j_' + Date.now(),
-        client,
-        date: document.getElementById('inJobDate').value || todayIso(),
-        type: document.getElementById('inJobType').value,
-        status: document.getElementById('inJobStatus').value,
-        fee: Math.max(0, Number(document.getElementById('inJobFee').value) || 0),
-        rights: Math.max(0, Number(document.getElementById('inJobRights').value) || 0),
-        expenses: Math.max(0, Number(document.getElementById('inJobExpenses').value) || 0),
-        notes: document.getElementById('inJobNotes').value.trim()
-      });
-      e.target.reset();
-      document.getElementById('addJobForm').classList.add('hidden');
+      state.jobs.unshift({ id: 'j_' + Date.now(), client, date: document.getElementById('inJobDate').value || todayIso(), type: document.getElementById('inJobType').value, status: document.getElementById('inJobStatus').value, fee: Math.max(0, Number(document.getElementById('inJobFee').value) || 0), rights: Math.max(0, Number(document.getElementById('inJobRights').value) || 0), expenses: Math.max(0, Number(document.getElementById('inJobExpenses').value) || 0), notes: document.getElementById('inJobNotes').value.trim() });
+      e.target.reset(); document.getElementById('addJobForm').classList.add('hidden');
       saveWorkspaceCloud(); renderCastingsSection(); showToast(`Casting « ${client} » enregistré ✓`);
     });
-
     document.getElementById('btnExportJobsCsv').addEventListener('click', () => {
       const safe = (s) => String(s || '').replace(/;/g, ',');
       const rows = (state.jobs || []).map((j) => `${safe(j.date)};${safe(j.client)};${safe(j.type)};${safe(j.status)};${j.fee || 0};${j.rights || 0};${j.expenses || 0};${safe(j.notes)}`).join('\n');
       const blob = new Blob(['\uFEFFDate;Client_Agence;Type;Statut;Cachet_EUR;Droits_Image_EUR;Frais_EUR;Notes\n' + rows], { type: 'text/csv;charset=utf-8' });
-      const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = 'jade-frediani-castings-revenus.csv'; a.click(); URL.revokeObjectURL(u);
-      showToast('Tableau castings & revenus exporté (CSV) ✓');
+      const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = 'jade-frediani-castings-revenus.csv'; a.click(); URL.revokeObjectURL(u);
+      showToast('CSV exporté ✓');
     });
 
-    // Supabase Auth Initialization
+    // Supabase Auth
     (async function initAuth() {
       if (!window.supabase || !CFG.supabaseUrl || !CFG.supabasePublishableKey) {
-        const box = document.getElementById('authErr');
-        box.textContent = 'Configuration Supabase introuvable dans config.js.';
-        box.classList.remove('hidden');
-        return;
+        const box = document.getElementById('authErr'); box.textContent = 'Configuration Supabase introuvable.'; box.classList.remove('hidden'); return;
       }
       sbClient = window.supabase.createClient(CFG.supabaseUrl, CFG.supabasePublishableKey);
       const { data: { session } } = await sbClient.auth.getSession();
       if (session && session.user) await bootAuthenticatedWorkspace(session.user);
     })();
-
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('inEmail').value.trim();
-      const password = document.getElementById('inPass').value;
+      const email = document.getElementById('inEmail').value.trim(), password = document.getElementById('inPass').value;
       const errBox = document.getElementById('authErr'), okBox = document.getElementById('authOk'), btn = document.getElementById('btnLogin');
-      errBox.classList.add('hidden'); okBox.classList.add('hidden');
-      btn.disabled = true; btn.textContent = 'Connexion…';
+      errBox.classList.add('hidden'); okBox.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Connexion…';
       try {
         const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
         if (error) throw error;
         await bootAuthenticatedWorkspace(data.user);
       } catch (err) {
-        errBox.textContent = err.message || 'Identifiants invalides.';
-        errBox.classList.remove('hidden');
-      } finally {
-        btn.disabled = false; btn.textContent = 'Ouvrir mon espace privé';
-      }
+        errBox.textContent = err.message || 'Identifiants invalides.'; errBox.classList.remove('hidden');
+      } finally { btn.disabled = false; btn.textContent = 'Ouvrir mon espace privé'; }
     });
-
     document.getElementById('btnForgot').addEventListener('click', async () => {
-      const email = document.getElementById('inEmail').value.trim();
-      const errBox = document.getElementById('authErr'), okBox = document.getElementById('authOk');
+      const email = document.getElementById('inEmail').value.trim(), errBox = document.getElementById('authErr'), okBox = document.getElementById('authOk');
       errBox.classList.add('hidden'); okBox.classList.add('hidden');
       if (!email) { errBox.textContent = 'Entre d’abord ton email privé ci-dessus.'; errBox.classList.remove('hidden'); return; }
       const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split('#')[0] });
       if (error) { errBox.textContent = error.message; errBox.classList.remove('hidden'); }
       else { okBox.textContent = `Lien de réinitialisation envoyé à ${email} ✓`; okBox.classList.remove('hidden'); }
     });
-
     document.getElementById('btnSignOut').addEventListener('click', async () => {
       if (sbClient) await sbClient.auth.signOut();
       sbUser = null;
