@@ -536,8 +536,17 @@
         <div class="field"><label for="inEmail">Email privé</label><input id="inEmail" type="email" required autocomplete="email" placeholder="jade.frediani@gmail.com" class="input" /></div>
         <div class="field"><label for="inPass">Mot de passe</label><input id="inPass" type="password" required autocomplete="current-password" placeholder="••••••••" class="input" /></div>
         <button id="btnLogin" type="submit" class="btn-dark" style="width:100%; padding:12px;">Ouvrir mon espace privé</button>
+        <button id="btnMagicLink" type="button" class="btn-outline" style="width:100%; margin-top:8px; padding:10px; font-size:12px;">✨ Recevoir un lien magique (sans mot de passe)</button>
       </form>
-      <div style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; font-size:11px;">
+      <form id="recoveryForm" class="hidden">
+        <p style="font-size:12px; color:#3B3631; margin:0 0 12px; background:#FDF7EB; border:1px solid #E5CFA8; border-radius:10px; padding:10px;">
+          <strong>Lien validé ✓</strong> — Choisis maintenant ton mot de passe permanent (8 caractères minimum) pour te connecter en 2 secondes la prochaine fois.
+        </p>
+        <div class="field"><label for="inRecPass1">Nouveau mot de passe</label><input id="inRecPass1" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimum 8 caractères" class="input" /></div>
+        <div class="field"><label for="inRecPass2">Confirmer le mot de passe</label><input id="inRecPass2" type="password" required minlength="8" autocomplete="new-password" placeholder="Répète le mot de passe" class="input" /></div>
+        <button id="btnSaveRecoveryPass" type="submit" class="btn-gold" style="width:100%; padding:12px;">Enregistrer mon mot de passe et entrer</button>
+      </form>
+      <div id="lockLinksRow" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; font-size:11px;">
         <button id="btnForgot" type="button" style="border:0; background:none; color:var(--accent); text-decoration:underline; cursor:pointer; padding:0; font-family:inherit;">Mot de passe oublié ?</button>
         <a href="./index.html" style="color:var(--muted); text-decoration:none;">← Retour au portfolio</a>
       </div>
@@ -917,6 +926,17 @@
             <div class="field" style="margin:0;"><label for="setBizSiret">N° SIRET (factures PDF UGC · privé)</label><input id="setBizSiret" type="text" class="input tabular" placeholder="Optionnel · 14 chiffres" /></div>
             <div class="field" style="margin:0;"><label for="setBizAddress">Adresse (en-tête PDF)</label><input id="setBizAddress" type="text" class="input" placeholder="La Garde (83130), Var" /></div>
           </div>
+        </div>
+
+        <div id="cardPasswordSettings" class="card">
+          <div class="card-head">
+            <div><h3 class="font-serif">Mot de passe du compte</h3><p>Définis ou modifie ton mot de passe permanent (pratique si tu t’es connecté via un lien magique).</p></div>
+          </div>
+          <form id="settingsPassForm" class="form-grid" style="margin-bottom:0;">
+            <div class="field" style="margin:0;"><label for="inSetPass1">Nouveau mot de passe (min. 8 car.)</label><input id="inSetPass1" type="password" required minlength="8" autocomplete="new-password" placeholder="••••••••" class="input" /></div>
+            <div class="field" style="margin:0;"><label for="inSetPass2">Confirmer le mot de passe</label><input id="inSetPass2" type="password" required minlength="8" autocomplete="new-password" placeholder="••••••••" class="input" /></div>
+            <div style="display:flex; align-items:flex-end;"><button id="btnSetPass" type="submit" class="btn-dark" style="width:100%;">Enregistrer le mot de passe</button></div>
+          </form>
         </div>
 
         <div class="card velvet">
@@ -2183,27 +2203,141 @@
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
+    const cleanRedirectUrl = () => (window.location.origin + window.location.pathname);
+    let pendingRecovery = false;
+    function formatAuthError(err) {
+      const msg = String((err && err.message) || err || '');
+      const low = msg.toLowerCase();
+      if (low.includes('rate limit') || low.includes('429') || low.includes('too many')) {
+        return 'Limite gratuite Supabase (2 emails/heure) atteinte. Attends quelques minutes avant de redemander un lien, ou connecte-toi avec ton mot de passe.';
+      }
+      if (low.includes('invalid login credentials')) {
+        return 'Email ou mot de passe incorrect. Si tu n’as jamais choisi de mot de passe, clique sur « Recevoir un lien magique » ci-dessous.';
+      }
+      if (low.includes('email not confirmed')) {
+        return 'Compte pas encore confirmé : utilise le lien d’activation reçu par email ou demande un lien magique.';
+      }
+      if (low.includes('otp_expired') || low.includes('invalid or has expired')) {
+        return 'Ce lien à usage unique a expiré ou a été pré-ouvert par la protection Outlook. Demande un nouveau lien ci-dessous.';
+      }
+      return msg || 'Erreur d’authentification.';
+    }
+    function showRecoveryScreen() {
+      pendingRecovery = true;
+      document.getElementById('privateApp').classList.add('hidden');
+      document.getElementById('auraFab').classList.add('hidden');
+      document.getElementById('lockScreen').classList.remove('hidden');
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('lockLinksRow').classList.add('hidden');
+      document.getElementById('recoveryForm').classList.remove('hidden');
+      document.getElementById('authErr').classList.add('hidden');
+      document.getElementById('authOk').classList.add('hidden');
+    }
     (async function initAuth() {
       if (!window.supabase || !CFG.supabaseUrl || !CFG.supabasePublishableKey) { const b = document.getElementById('authErr'); b.textContent = 'Configuration Supabase introuvable.'; b.classList.remove('hidden'); return; }
+      const rawHash = window.location.hash || '';
+      const rawSearch = window.location.search || '';
+      const hasRecoveryHash = rawHash.includes('type=recovery') || rawHash.includes('type=invite');
+      if (rawHash.includes('error=')) {
+        const hp = new URLSearchParams(rawHash.replace(/^#/, ''));
+        const errCode = hp.get('error_code') || hp.get('error_description') || hp.get('error');
+        const b = document.getElementById('authErr');
+        b.textContent = formatAuthError(errCode);
+        b.classList.remove('hidden');
+        try { history.replaceState(null, '', window.location.pathname); } catch (_) {}
+      }
       sbClient = window.supabase.createClient(CFG.supabaseUrl, CFG.supabasePublishableKey);
+      sbClient.auth.onAuthStateChange(async (event, session) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          showRecoveryScreen();
+        } else if (event === 'SIGNED_IN' && session && session.user && !pendingRecovery && !sbUser) {
+          if (hasRecoveryHash) showRecoveryScreen();
+          else await bootAuthenticatedWorkspace(session.user);
+        }
+      });
       const { data: { session } } = await sbClient.auth.getSession();
-      if (session && session.user) await bootAuthenticatedWorkspace(session.user);
+      if (hasRecoveryHash && session && session.user) {
+        showRecoveryScreen();
+      } else if (session && session.user && !pendingRecovery && !sbUser) {
+        await bootAuthenticatedWorkspace(session.user);
+      }
+      if (rawHash.includes('access_token=') || rawSearch.includes('code=')) {
+        try { history.replaceState(null, '', window.location.pathname); } catch (_) {}
+      }
     })();
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault(); const email = document.getElementById('inEmail').value.trim(), password = document.getElementById('inPass').value;
       const errBox = document.getElementById('authErr'), okBox = document.getElementById('authOk'), btn = document.getElementById('btnLogin');
       errBox.classList.add('hidden'); okBox.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Connexion…';
       try { const { data, error } = await sbClient.auth.signInWithPassword({ email, password }); if (error) throw error; await bootAuthenticatedWorkspace(data.user); }
-      catch (err) { errBox.textContent = err.message || 'Identifiants invalides.'; errBox.classList.remove('hidden'); }
+      catch (err) { errBox.textContent = formatAuthError(err); errBox.classList.remove('hidden'); }
       finally { btn.disabled = false; btn.textContent = 'Ouvrir mon espace privé'; }
+    });
+    document.getElementById('btnMagicLink').addEventListener('click', async () => {
+      const email = document.getElementById('inEmail').value.trim(), errBox = document.getElementById('authErr'), okBox = document.getElementById('authOk'), btn = document.getElementById('btnMagicLink');
+      errBox.classList.add('hidden'); okBox.classList.add('hidden');
+      if (!email) { errBox.textContent = 'Entre d’abord ton email privé ci-dessus.'; errBox.classList.remove('hidden'); return; }
+      btn.disabled = true; btn.textContent = 'Envoi du lien…';
+      try {
+        const { error } = await sbClient.auth.signInWithOtp({ email, options: { emailRedirectTo: cleanRedirectUrl(), shouldCreateUser: false } });
+        if (error) throw error;
+        okBox.textContent = `Lien magique envoyé à ${email} ✓ (vérifie aussi les Spams ; une fois connecté, tu pourras choisir ton mot de passe dans ⚙ Réglages).`;
+        okBox.classList.remove('hidden');
+      } catch (err) {
+        errBox.textContent = formatAuthError(err); errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.textContent = '✨ Recevoir un lien magique (sans mot de passe)';
+      }
     });
     document.getElementById('btnForgot').addEventListener('click', async () => {
       const email = document.getElementById('inEmail').value.trim(), errBox = document.getElementById('authErr'), okBox = document.getElementById('authOk');
       errBox.classList.add('hidden'); okBox.classList.add('hidden');
       if (!email) { errBox.textContent = 'Entre d’abord ton email privé ci-dessus.'; errBox.classList.remove('hidden'); return; }
-      const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split('#')[0] });
-      if (error) { errBox.textContent = error.message; errBox.classList.remove('hidden'); }
-      else { okBox.textContent = `Lien envoyé à ${email} ✓`; okBox.classList.remove('hidden'); }
+      const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: cleanRedirectUrl() });
+      if (error) { errBox.textContent = formatAuthError(error); errBox.classList.remove('hidden'); }
+      else { okBox.textContent = `Lien de réinitialisation envoyé à ${email} ✓ (clique dessus pour définir ton mot de passe ici).`; okBox.classList.remove('hidden'); }
+    });
+    document.getElementById('recoveryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById('inRecPass1').value, p2 = document.getElementById('inRecPass2').value;
+      const errBox = document.getElementById('authErr'), okBox = document.getElementById('authOk'), btn = document.getElementById('btnSaveRecoveryPass');
+      errBox.classList.add('hidden'); okBox.classList.add('hidden');
+      if (p1.length < 8) { errBox.textContent = 'Le mot de passe doit faire au moins 8 caractères.'; errBox.classList.remove('hidden'); return; }
+      if (p1 !== p2) { errBox.textContent = 'Les deux mots de passe ne correspondent pas.'; errBox.classList.remove('hidden'); return; }
+      btn.disabled = true; btn.textContent = 'Enregistrement…';
+      try {
+        const { data, error } = await sbClient.auth.updateUser({ password: p1 });
+        if (error) throw error;
+        pendingRecovery = false;
+        document.getElementById('recoveryForm').classList.add('hidden');
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('lockLinksRow').classList.remove('hidden');
+        e.target.reset();
+        const user = (data && data.user) || (await sbClient.auth.getUser()).data.user;
+        if (user) { await bootAuthenticatedWorkspace(user); showToast('Mot de passe enregistré ✓'); }
+      } catch (err) {
+        errBox.textContent = formatAuthError(err); errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Enregistrer mon mot de passe et entrer';
+      }
+    });
+    document.getElementById('settingsPassForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById('inSetPass1').value, p2 = document.getElementById('inSetPass2').value;
+      const btn = document.getElementById('btnSetPass');
+      if (p1.length < 8) { showToast('Minimum 8 caractères requis'); return; }
+      if (p1 !== p2) { showToast('Les deux mots de passe diffèrent'); return; }
+      btn.disabled = true; btn.textContent = 'Enregistrement…';
+      try {
+        const { error } = await sbClient.auth.updateUser({ password: p1 });
+        if (error) throw error;
+        e.target.reset();
+        showToast('Nouveau mot de passe enregistré ✓');
+      } catch (err) {
+        showToast(formatAuthError(err));
+      } finally {
+        btn.disabled = false; btn.textContent = 'Enregistrer le mot de passe';
+      }
     });
     document.getElementById('btnSignOut').addEventListener('click', async () => {
       if (sbClient) {
