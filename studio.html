@@ -842,7 +842,7 @@
           <div class="card-head">
             <div>
               <h3 class="font-serif">Candidatures Agences</h3>
-              <p>Tous les brouillons (FR, EN, Mains, Relance J+10) sont prêts : clique sur <strong>✉️ Préparer &amp; envoyer</strong> pour corriger ton mail directement ici et l’ouvrir prêt dans Gmail.</p>
+              <p>Chacune des 16 agences a son propre <strong>brouillon sur-mesure déjà rédigé</strong> (et son email / lien officiel vérifié) : clique sur <strong>✉️ Préparer &amp; envoyer</strong> pour relire, corriger si besoin et l’ouvrir dans Gmail.</p>
             </div>
             <button id="btnToggleAddAgency" type="button" class="btn-dark">+ Ajouter agence</button>
           </div>
@@ -992,10 +992,9 @@
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:12px;">
           <span style="font-size:11px; color:var(--muted); font-weight:600;">Modèle :</span>
           <div class="pill-group">
-            <button type="button" class="pill-btn" data-em-tpl="fr">FR Commercial</button>
-            <button type="button" class="pill-btn" data-em-tpl="en">EN Inter.</button>
-            <button type="button" class="pill-btn" data-em-tpl="hands">Mains</button>
+            <button type="button" class="pill-btn active" data-em-tpl="custom">✨ Sur-mesure</button>
             <button type="button" class="pill-btn" data-em-tpl="followup">Relance J+10</button>
+            <button type="button" class="pill-btn" data-em-tpl="en">Version EN</button>
           </div>
         </div>
         <div id="emWebFormBanner" class="ok-box hidden" style="background:var(--warn-bg); color:var(--warn); font-size:11px;"></div>
@@ -1083,22 +1082,22 @@
     };
 
     const DEFAULT_AGENCIES = [
-      { id: 'ag_hourra', name: 'Hourra Models', email: '', city: 'Marseille / Nice / Paris', wave: 'paca', url: 'https://www.hourra.net', spec: 'SYNAM · Licence DREETS · Commercial & Pub TV/Print (formulaire site)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_enjoy', name: 'Enjoy Models Management', email: '', city: 'Marseille / Nice / Paris', wave: 'paca', url: 'https://www.enjoy-models.com', spec: 'SYNAM · Commercial, lifestyle, e-shop & divisions détails (formulaire site)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_sud', name: 'Sud Agence Models', email: '', city: 'Marseille / PACA', wave: 'paca', url: 'https://sudagencemodels.com', spec: 'SYNAM · Publicité, catalogues & productions Sud-Est', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_graine', name: 'Une Graine de Mode', email: '', city: 'Nice (06)', wave: 'paca', url: '', spec: 'Prêt-à-porter, lookbooks, campagnes Côte d’Azur', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_passions', name: 'Passions Productions', email: '', city: 'Marseille (13)', wave: 'paca', url: '', spec: 'Castings publicité & audiovisuel PACA', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_people', name: 'Agence People (People of Publicity)', email: '', city: 'Paris', wave: 'paris', url: 'https://www.people.fr', spec: 'Référence Pub TV / Print / Digital · 1m70 commercial (portail site)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_mademoiselle', name: 'Mademoiselle Agency', email: '', city: 'Paris (8e)', wave: 'paris', url: 'https://www.mademoiselleagency.fr', spec: 'Prêt-à-porter, beauté, visages commerciaux (formulaire Submit now)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_metro', name: 'Metropolitan Models (Commercial)', email: '', city: 'Paris', wave: 'paris', url: 'https://www.metropolitanmodels.com', spec: 'SYNAM · Viser département Commercial / Beauté / Advertising', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_crystal', name: 'Crystal Models', email: '', city: 'Paris', wave: 'paris', url: 'https://www.crystal-models.com', spec: 'SYNAM · Mode commerciale, beauté & publicité', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_vip', name: 'VIP Models', email: '', city: 'Paris / Lyon / Toulouse', wave: 'paris', url: 'https://www.vipmodels.fr', spec: 'SYNAM · Commercial, e-commerce & catalogues', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_apparence', name: 'Apparence Agency', email: 'casting@apparence.fr', city: 'Paris / Lyon / Bordeaux', wave: 'paris', url: 'https://www.apparence.fr', spec: 'SYNAM · Commercial, beauté, e-shop (email direct vérifié)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_wanted', name: 'Wanted Models', email: '', city: 'Paris (3e)', wave: 'paris', url: 'https://www.wantedmodels.com', spec: 'Profils expressifs, éditorial & commercial hors podium', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_karin', name: 'Karin Models (Beauté/Commercial)', email: '', city: 'Paris', wave: 'paris', url: 'https://www.karinmodels.com', spec: 'SYNAM · Viser pôle Beauté / Skincare / Commercial', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_lilim', name: 'Lili M Agency', email: '', city: 'Nantes / National', wave: 'paris', url: 'https://www.lilim.fr', spec: 'SYNAM · E-commerce & catalogues nationaux prêt-à-porter', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_bodyparts', name: 'Simply Body Parts', email: '', city: 'Paris / Europe', wave: 'hands', url: 'https://www.simplybodyparts.com', spec: 'Niche Mannequin Mains, Joaillerie, Parfums & Luxe (0 critère taille)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_castprod', name: 'Castprod & Neocasting', email: '', city: 'France (en ligne)', wave: 'platforms', url: 'https://www.castprod.com', spec: 'Plateformes gratuites de castings pub & silhouettes vérifiés', status: 'todo', sentDate: '', notes: '' }
+      { id: 'ag_hourra', name: 'Hourra Models', email: 'marseille@hourra.net', city: 'Marseille / Nice / Paris', wave: 'paca', url: 'https://www.hourra.net/candidature/', spec: 'SYNAM · Licence DREETS · Commercial & Pub TV/Print PACA (formulaire + marseille@ / nice@hourra.net)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_enjoy', name: 'Enjoy Models Management', email: 'contact@enjoy-models.net', city: 'Marseille / Nice / Paris', wave: 'paca', url: 'https://www.enjoy-models.com/en/becomeamodel/', spec: 'SYNAM · Commercial Riviera, lifestyle, e-shop & division Détails/Mains', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_sud', name: 'Sud Agence Models', email: 'contact@sudagencemodels.com', city: 'Marseille / PACA', wave: 'paca', url: 'https://sudagencemodels.com/contact', spec: 'SYNAM · Publicité, catalogues & productions Sud de la France', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_graine', name: 'Une Graine de Mode', email: '', city: 'Nice (06)', wave: 'paca', url: '', spec: 'Prêt-à-porter, lookbooks & créateurs Côte d’Azur (11 rue de Dijon, Nice)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_passions', name: 'Passions Productions', email: '', city: 'Marseille (13)', wave: 'paca', url: '', spec: 'Castings publicité TV, digital & audiovisuel PACA (Marseille)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_people', name: 'Agence People (People of Publicity)', email: 'booking@people.fr', city: 'Paris', wave: 'paris', url: 'https://www.people.fr/candidature', spec: 'Référence Pub TV / Print / Digital · 1m70 commercial (tranche 22–30 ans)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_mademoiselle', name: 'Mademoiselle Agency', email: 'info@mademoiselleagency.fr', city: 'Paris (8e)', wave: 'paris', url: 'https://www.mademoiselleagency.fr/become-a-model/', spec: 'Prêt-à-porter, beauté & éditorial — exige 2 photos < 1 Mo (en pied + visage face)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_metro', name: 'Metropolitan Models (Commercial)', email: 'contact@metropolitanmodels.com', city: 'Paris', wave: 'paris', url: 'https://www.metropolitanmodels.com/become/', spec: 'SYNAM · Viser explicitement le pôle Commercial / Beauté / Advertising', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_crystal', name: 'Crystal Models', email: 'info@crystal-models.com', city: 'Paris', wave: 'paris', url: 'https://www.crystal-models.com/contact', spec: 'SYNAM · Mode commerciale, beauté, bijoux & bridal (depuis 1984)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_vip', name: 'VIP Models', email: '', city: 'Paris / Lyon / Toulouse', wave: 'paris', url: 'https://www.vipmodels.fr/fr/candidature/', spec: 'SYNAM · Commercial, e-commerce, catalogues & fitting 34 FR (formulaire site)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_apparence', name: 'Apparence Agency', email: 'casting@apparence.fr', city: 'Paris / Lyon / Bordeaux', wave: 'paris', url: 'https://www.apparence.fr', spec: 'SYNAM · Commercial, beauté & e-shop national (email direct vérifié)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_wanted', name: 'Wanted Models', email: 'candidats3@wantedmodels.com', city: 'Paris (3e)', wave: 'paris', url: 'https://wantedmodels.com/apply', spec: 'Profils expressifs, éditorial & commercial hors critères podium', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_karin', name: 'Karin Models (Beauté / Visage)', email: 'info@karinmodelsparis.com', city: 'Paris', wave: 'paris', url: 'https://www.karinmodelsparis.com', spec: 'SYNAM · Cibler Beauté/Skincare (demande 2 portraits + 2 en pied sans maquillage)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_lilim', name: 'Lili M Agency', email: '', city: 'Nantes / National', wave: 'paris', url: 'https://www.lilim.fr/participez-au-prochain-casting/', spec: 'SYNAM · E-commerce & catalogues nationaux (formulaire JPG 50 Ko–3 Mo)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_bodyparts', name: 'Simply Body Parts', email: 'casting@simplybodyparts.com', city: 'Paris / Europe', wave: 'hands', url: 'https://www.simplybodyparts.com', spec: 'Niche Mannequin Mains, Joaillerie, Parfums & Luxe (0 critère de taille)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_castprod', name: 'Castprod & Neocasting', email: '', city: 'France (en ligne)', wave: 'platforms', url: 'https://www.castprod.com', spec: 'Plateformes gratuites de castings pub & silhouettes vérifiés (réponse directe)', status: 'todo', sentDate: '', notes: '' }
     ];
 
     const DEFAULT_CHECKLIST = [
@@ -1203,12 +1202,13 @@
       if (!Array.isArray(s.compCard.slotCrops) || s.compCard.slotCrops.length !== 5) s.compCard.slotCrops = def.compCard.slotCrops;
       if (!Array.isArray(s.agencies) || s.agencies.length === 0) s.agencies = def.agencies;
       else {
-        // Hydrate known verified emails on existing saved agencies if missing
+        // Hydrate verified official emails, application URLs & updated specs on default agencies without overwriting user edits
         s.agencies.forEach((ag) => {
-          if (ag.email === undefined) {
-            const match = DEFAULT_AGENCIES.find((d) => d.id === ag.id);
-            ag.email = match ? match.email : '';
-          }
+          const match = DEFAULT_AGENCIES.find((d) => d.id === ag.id);
+          if (!match) return;
+          if (!ag.email && match.email) ag.email = match.email;
+          if (match.url && (!ag.url || ag.url.length < match.url.length)) ag.url = match.url;
+          if (match.spec) ag.spec = match.spec;
         });
       }
       if (!Array.isArray(s.jobs)) s.jobs = [];
@@ -1401,30 +1401,96 @@
       }
     }, { passive: true });
 
-    // ==================== AGENCY EMAIL DRAFTS + GMAIL CONFIRMATION FLOW ====================
+    // ==================== 16 BESPOKE PERSONALIZED AGENCY EMAIL DRAFTS + GMAIL FLOW ====================
+    function getBespokeAgencyDraft(ag) {
+      const bookUrl = new URL('./index.html', window.location.href).href;
+      const statsFr = '170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret (poignet ext., facilement masquable) · Permis B, véhiculée.';
+      const byId = {
+        ag_hourra: {
+          subject: 'Candidature Mannequin Commercial PACA (Marseille / Nice) — Jade Frediani (27 ans · 1m70)',
+          body: `Bonjour l’équipe Hourra Models,\n\nBasée dans le Var (véhiculée, disponible sans frais de déplacement sur Marseille, Aix, Toulon, Nice, Cannes et Monaco), je vous soumets ma candidature pour votre board Commercial / Publicité (print & TV).\n\nJ’ai 27 ans et un profil commercial & beauté déjà éprouvé sur des campagnes de marques (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris).\n\nMensurations : ${statsFr}\n• Portfolio & Polas naturels : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas lumière naturelle.\n\nJe suis disponible très rapidement pour passer vous rencontrer à Marseille ou Nice.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_enjoy: {
+          subject: 'Candidature Commercial Riviera & Division Détails/Mains — Jade Frediani (27 ans · 1m70)',
+          body: `Bonjour l’équipe Enjoy Models (Nice / Marseille),\n\nRésidant dans le Var et véhiculée sur toute la région PACA (Nice, Monaco, Cannes, Marseille) ainsi qu’à Paris, je souhaiterais intégrer votre board Commercial / Lifestyle, ainsi que votre division Détails / Mains.\n\nEn plus de mes shootings mode, beauté et campagnes (L’Oréal Paris, Cluse, Calzedonia), je suis également prothésiste ongulaire — mes mains et mes ongles sont donc en permanence impeccables pour les tournages cosmétiques et joaillerie.\n\nMensurations : ${statsFr}\n• Book & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas naturels.\n\nJe serais ravie de vous rencontrer lors d’un prochain passage à Nice ou Marseille.\n\nBelle journée,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_sud: {
+          subject: 'Candidature Mannequin Publicité & Catalogues Sud — Jade Frediani (27 ans · Var / Marseille)',
+          body: `Bonjour l’équipe Sud Agence Models,\n\nBasée dans le Var à moins d’une heure de Marseille (Permis B, véhiculée), je vous propose mon profil pour vos castings publicitaires, catalogues et tournages dans le Sud de la France.\n\nJe joue naturellement une tranche d’âge 22–30 ans, à l’aise aussi bien en photo (beauté, prêt-à-porter, hôtellerie/tourisme, bridal) qu’en vidéo face caméra (L’Oréal Paris, Cluse, Calzedonia).\n\nMensurations : ${statsFr}\n• Book complet & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas récents.\n\nAu plaisir d’échanger ou de vous rencontrer à Marseille,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_graine: {
+          subject: 'Candidature Lookbooks & Campagnes Côte d’Azur — Jade Frediani (1m70 · Taille 34)',
+          body: `Bonjour l’équipe Une Graine de Mode,\n\nBasée dans le Var et régulièrement présente sur Nice et la Côte d’Azur (véhiculée), je vous transmets mon book pour vos prochains lookbooks, campagnes prêt-à-porter, bijoux et shootings créateurs.\n\nMon profil beauté / resort / bridal correspond particulièrement bien aux marques méditerranéennes et aux maisons de robes de mariée (Vanessa Sposi Paris, Cluse, Soera).\n\nMensurations : ${statsFr}\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas naturels.\n\nJe suis disponible sur Nice dès que vous le souhaitez pour une rencontre.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_passions: {
+          subject: 'Candidature Castings Pub TV & Audiovisuel PACA — Jade Frediani (27 ans · Tranche 22–30 ans)',
+          body: `Bonjour l’équipe Passions Productions,\n\nBasée dans le Var et véhiculée sur Marseille et toute la région PACA, je vous adresse ma candidature pour vos prochains castings publicitaires (TV, digital, print) et silhouettes.\n\nHabituée à la caméra (campagnes beauté L’Oréal Paris et contenus vidéo face caméra) avec une tranche de jeu naturelle 22–30 ans, je peux vous envoyer un self-tape dédié en moins de 24 h sur demande.\n\nMensurations : ${statsFr}\n• Portfolio, Polas & vidéo : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas naturels.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_people: {
+          subject: 'Candidature Board Publicité (TV / Print / Digital) — Jade Frediani (27 ans · 1m70)',
+          body: `Bonjour l’équipe de l’Agence People,\n\nJe vous soumets mon profil pour vos castings Publicité (TV, digital, affichage et beauté). J’ai 27 ans (tranche de jeu 22–30 ans), un profil solaire et expressif, et une solide aisance face caméra (campagne L’Oréal Paris, Cluse, Calzedonia).\n\nBasée en Provence, je monte très régulièrement sur Paris (TGV direct) et suis mobile sur toute la France et l’Europe.\n\nMensurations : ${statsFr}\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF + mes Polas lumière du jour (self-tape FR/EN disponible immédiatement).\n\nJe serais ravie de passer un test lors de mon prochain passage à Paris.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_mademoiselle: {
+          subject: 'Candidature Mannequin — Jade Frediani · 27 ans · 170 cm · France',
+          body: `Bonjour l’équipe Mademoiselle Agency,\n\nConformément aux indications de votre site, je vous transmets ma candidature accompagnée de mes 2 photos naturelles (< 1 Mo : 1 en pied + 1 gros plan visage de face sans maquillage) :\n\n• Nom & Prénom : Jade Frediani\n• Âge : 27 ans\n• Résidence : Var (Provence), régulièrement disponible à Paris\n• Taille : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret poignet extérieur (facilement masquable)\n• Références : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris\n• Book complet & Comp Card : ${bookUrl}\n• Instagram : @jade.frediani\n\nJe serais honorée de pouvoir vous rencontrer à Paris.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_metro: {
+          subject: 'Candidature Pôle Commercial / Beauté — Jade Frediani (27 ans · 170 cm · 34 FR)',
+          body: `Bonjour l’équipe Metropolitan Models,\n\nJe m’adresse spécifiquement à votre département Commercial / Beauté / Advertising. Âgée de 27 ans (1m70 · confection 34 FR très stable · yeux verts), j’ai un profil particulièrement adapté aux campagnes skincare, maquillage, joaillerie et prêt-à-porter (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris).\n\nBasée dans le Sud de la France, je suis mobile toute l’année sur Paris et en Europe.\n\nMensurations : ${statsFr}\n• Portfolio & Polas naturels : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas sans retouche.\n\nJe reste à votre disposition pour un rendez-vous à Paris ou un self-tape dédié.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_crystal: {
+          subject: 'Candidature Beauté, Joaillerie & Commercial — Jade Frediani (27 ans · 1m70)',
+          body: `Bonjour l’équipe Crystal Models,\n\nJe vous soumets ma candidature pour vos boards Beauté, Commercial et Bridal. Mon profil (27 ans, yeux verts, peau lumineuse, taille 34 FR) s’illustre particulièrement en close-up beauté, bijoux, robes de mariée et campagnes lifestyle (L’Oréal Paris, Cluse, Vanessa Sposi Paris, Calzedonia).\n\nBasée en Provence et régulièrement à Paris, je me déplace sur toute la France et l’Europe.\n\nMensurations : ${statsFr}\n• Book & Digitals : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF + mes 4 Polas naturels (face, profil, buste, en pied).\n\nAu plaisir de vous rencontrer à Paris,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_vip: {
+          subject: 'Candidature E-Commerce, Catalogues & Fitting 34 FR — Jade Frediani (170 cm)',
+          body: `Bonjour l’équipe VIP Models,\n\nJe vous propose mon profil pour vos castings E-Commerce, Catalogues prêt-à-porter et Fitting / Showroom. Mes mensurations (170 cm · 80-64-83 · confection 34 FR · pointure 39) sont parfaitement stables et très recherchées pour les shootings e-shop et campagnes commerciales.\n\nBasée dans le Sud-Est (mobile sur Paris, Lyon, Toulouse et toute la France), j’ai déjà travaillé avec des marques nationales et internationales (L’Oréal Paris, Calzedonia, Cluse, Soera).\n\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF (orientation E-Shop) + Polas naturels.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_apparence: {
+          subject: 'Candidature Commercial, Beauté & E-Shop — Jade Frediani (27 ans · 170 cm · 34 FR)',
+          body: `Bonjour l’équipe Apparence Agency,\n\nJe vous adresse ma candidature pour vos pôles Commercial, Beauté et E-Commerce (Paris / Lyon / Bordeaux / National). Âgée de 27 ans, je suis habituée aux rythmes soutenus des shootings e-shop et aux campagnes beauté/bijoux (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris).\n\nMensurations : ${statsFr}\n• Portfolio complet & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF + mes Polas lumière naturelle.\n\nJe suis mobile partout en France et disponible pour un échange ou un essai.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_wanted: {
+          subject: 'Candidature Profil Expressif / Éditorial & Commercial — Jade Frediani (27 ans · 170 cm)',
+          body: `Bonjour l’équipe Wanted Models,\n\nJ’apprécie particulièrement la singularité et la modernité des profils que vous représentez loin des codes podium figés. Je vous soumets ma candidature (27 ans, 1m70, taille 34, yeux verts intenses, forte expressivité photo & vidéo) pour vos projets éditoriaux, beauté et campagnes commerciales.\n\nBasée en Provence et régulièrement à Paris, j’ai déjà collaboré avec L’Oréal Paris, Cluse, Calzedonia et Vanessa Sposi Paris.\n\nMensurations : ${statsFr}\n• Book & Digitals : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas sans retouche.\n\nAu plaisir de vous rencontrer rue Saint-Claude lors de mon prochain passage à Paris,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_karin: {
+          subject: 'Candidature Pôle Beauté / Close-Up & Skincare — Jade Frediani (27 ans · Yeux verts)',
+          body: `Bonjour l’équipe Karin Models Paris,\n\nBien que mesurant 170 cm, je me permets de vous soumettre ma candidature spécifiquement pour votre département Beauté / Skincare / Joaillerie & Commercial, où l’harmonie du visage, la qualité de peau et le regard priment (déjà choisie par L’Oréal Paris et Cluse).\n\nComme indiqué sur votre site, vous trouverez ci-joint 2 portraits + 2 photos en pied en lumière naturelle sans maquillage :\n\n• Âge : 27 ans · Taille : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret poignet ext. (facilement masquable)\n• Portfolio complet : ${bookUrl}\n• Instagram : @jade.frediani\n\nMerci pour votre attention,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_lilim: {
+          subject: 'Candidature Catalogues & E-Commerce National — Jade Frediani (170 cm · 34 FR)',
+          body: `Bonjour l’équipe Lili M,\n\nJe vous adresse ma candidature pour vos shootings E-Commerce, prêt-à-porter et catalogues nationaux. Ma silhouette 1m70 / taille 34 FR (80-64-83, pointure 39) correspond exactement aux standards e-shop et fitting des marques grand public et premium.\n\nBasée dans le Var, je me déplace facilement sur toute la France (Paris, Grand Ouest, Sud).\n\n• Références : L’Oréal Paris, Calzedonia, Cluse, Soera\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : 1 portrait + 1 photo en pied JPG récents + Comp Card PDF.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        },
+        ag_bodyparts: {
+          subject: 'Hand & Jewelry Model Application (Paris / French Riviera) — Jade Frediani',
+          body: `Hello Simply Body Parts Team,\n\nI am Jade Frediani (27), a professional commercial/beauty model and nail technician based in the South of France (Riviera / Provence) and regularly available in Paris, Milan & across Europe. I would love to apply for your Hands, Jewelry & Beauty Details board.\n\nBecause I work professionally in natural nail care, my hands, cuticles and nails are consistently camera-ready for luxury jewelry, watches, perfume bottles and close-up skincare shoots (note for full transparency: 1 small permanent geometric tattoo on my outer right wrist; left hand is 100% clear and the wrist mark is easily concealed when required).\n\n• Online Portfolio (Jewelry & Hands tab): ${bookUrl}\n• Selected credits: L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris\n• Attached: close-up natural hand photos + Beauty/Jewelry Comp Card PDF.\n\nI can send any custom hand test photos or short movement video upon request.\n\nBest regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12`
+        },
+        ag_castprod: {
+          subject: 'Candidature Casting Pub / Mannequin — Jade Frediani (27 ans · 1m70 · PACA & Paris)',
+          body: `Bonjour,\n\nSuite à votre annonce de casting, je vous soumets ma candidature :\n\n• Jade Frediani — 27 ans (tranche de jeu 22–30 ans)\n• Mensurations : ${statsFr}\n• Expériences : campagnes L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris, e-shop, bijoux & bridal\n• Mobilité : Var / Marseille / Nice / Monaco (véhiculée) + Paris\n• Portfolio, Polas & Comp Card PDF : ${bookUrl}\n• Instagram : @jade.frediani\n• Disponible pour envoyer un self-tape dédié dès aujourd’hui.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        }
+      };
+
+      if (byId[ag.id]) return byId[ag.id];
+      return {
+        subject: `Candidature Mannequin Commercial / Beauté — Jade Frediani (170 cm · 34)`,
+        body: `Bonjour l’équipe ${ag.name},\n\nJe m’appelle Jade Frediani (27 ans), mannequin commercial, beauté, e-shop et bijoux basée en Provence et mobile sur Paris, Nice, Marseille et en Europe.\n\nMensurations : ${statsFr}\nRéférences récentes : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas naturels récents.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+      };
+    }
+
     function getDraftTemplate(ag, tpl) {
-      const portfolioUrl = new URL('./index.html', window.location.href).href;
+      const bookUrl = new URL('./index.html', window.location.href).href;
+      if (tpl === 'custom') return getBespokeAgencyDraft(ag);
       if (tpl === 'followup') {
         return {
           subject: `Relance candidature Mannequin — Jade Frediani (170 cm · 34)`,
-          body: `Bonjour l’équipe ${ag.name},\n\nJe me permets une courte relance suite à ma candidature envoyée récemment pour votre board Commercial / Beauté.\n\nMon book & mes Polas restent accessibles en 1 clic ici : ${portfolioUrl}\nJe suis régulièrement disponible sur Paris et en région PACA si vous souhaitez convenir d’un test ou d’un entretien.\n\nBelle journée,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
-        };
-      }
-      if (tpl === 'hands') {
-        return {
-          subject: `Hand & Jewelry Model Submission — Jade Frediani (Paris / Riviera)`,
-          body: `Hello ${ag.name} Team,\n\nI am Jade Frediani, a professional model and nail technician based in South of France and available in Paris & Europe, applying for your Hands / Jewelry / Beauty Details board.\n\nMy hands, cuticles and nails are consistently maintained camera-ready for luxury jewelry, cosmetics and close-up beauty shoots (note: 1 small permanent tattoo on outer right wrist, left hand completely clear, easily concealed when needed).\n\n• Online Portfolio: ${portfolioUrl}\n• Attached: close-up natural hand photos + Comp Card PDF.\n\nBest regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12`
-        };
-      }
-      if (tpl === 'en') {
-        return {
-          subject: `Model Submission (Commercial / Beauty / E-Shop) — Jade Frediani (170 cm / 5'7")`,
-          body: `Dear ${ag.name} Team,\n\nMy name is Jade Frediani (27), a Commercial, Beauty, Bridal & E-Commerce model based in South of France (Provence / Riviera) and regularly available in Paris & across Europe.\n\nStats: 170 cm (5'7") · 80-64-83 (31"-25"-33") · Dress 34 FR / XS · Shoes 39 EU / 8 US · Green eyes · Light brown hair · 1 small outer-wrist tattoo (easily concealed).\nSelected credits: L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Online Portfolio & Digitals: ${portfolioUrl}\n• Instagram: @jade.frediani\n• Attached: Comp Card (PDF) & recent unretouched digitals.\n\nWarm regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12`
+          body: `Bonjour l’équipe ${ag.name},\n\nJe me permets une courte relance suite à ma candidature envoyée récemment pour votre board Commercial / Beauté.\n\nMon book & mes Polas restent accessibles en 1 clic ici : ${bookUrl}\nJe suis régulièrement disponible sur Paris et en région PACA si vous souhaitez convenir d’un test ou d’un entretien.\n\nBelle journée,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
         };
       }
       return {
-        subject: `Candidature Mannequin Commercial / Beauté — Jade Frediani (170 cm · 34)`,
-        body: `Bonjour l’équipe ${ag.name},\n\nJe m’appelle Jade Frediani (27 ans), mannequin commercial, beauté, e-shop et bijoux basée en Provence et régulièrement mobile sur Paris, Nice, Marseille et en Europe.\n\nMensurations : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret au poignet extérieur (facilement masquable) · Permis B.\nRéférences récentes : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Portfolio & Polas : ${portfolioUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF ainsi que mes Polas naturels récents.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        subject: `Model Submission (Commercial / Beauty / E-Shop) — Jade Frediani (170 cm / 5'7")`,
+        body: `Dear ${ag.name} Team,\n\nMy name is Jade Frediani (27), a Commercial, Beauty, Bridal & E-Commerce model based in South of France (Provence / Riviera) and regularly available in Paris & across Europe.\n\nStats: 170 cm (5'7") · 80-64-83 (31"-25"-33") · Dress 34 FR / XS · Shoes 39 EU / 8 US · Green eyes · Light brown hair · 1 small outer-wrist tattoo (easily concealed).\nSelected credits: L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Online Portfolio & Digitals: ${bookUrl}\n• Instagram: @jade.frediani\n• Attached: Comp Card (PDF) & recent unretouched digitals.\n\nWarm regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12`
       };
     }
 
@@ -1432,7 +1498,7 @@
       const ag = state.agencies.find((x) => x.id === agId);
       if (!ag) return;
       editingAgencyId = agId;
-      const defaultTpl = ag.status === 'sent' ? 'followup' : (ag.wave === 'hands' ? 'hands' : 'fr');
+      const defaultTpl = ag.status === 'sent' ? 'followup' : 'custom';
       const baseDraft = getDraftTemplate(ag, defaultTpl);
 
       document.getElementById('emAgencyTitle').textContent = `Candidature · ${ag.name}`;
@@ -1442,7 +1508,10 @@
 
       const banner = document.getElementById('emWebFormBanner');
       if (!ag.email && ag.url) {
-        banner.innerHTML = `💡 <strong>Info :</strong> ${esc(ag.name)} passe surtout par son formulaire en ligne (<a href="${esc(ag.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">ouvrir le site ↗</a>) — tu peux copier ce texte personnalisé ou saisir leur email casting ci-dessous si tu l’as.`;
+        banner.innerHTML = `💡 <strong>Info :</strong> ${esc(ag.name)} privilégie son formulaire officiel (<a href="${esc(ag.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">ouvrir la page candidature ↗</a>) — ce texte sur-mesure est prêt à copier-coller (ou à envoyer si tu ajoutes un email ci-dessous).`;
+        banner.classList.remove('hidden');
+      } else if (ag.email && ag.url) {
+        banner.innerHTML = `✨ <strong>Double canal disponible :</strong> email direct pré-rempli (<strong>${esc(ag.email)}</strong>) + formulaire officiel (<a href="${esc(ag.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">ouvrir ↗</a>).`;
         banner.classList.remove('hidden');
       } else {
         banner.classList.add('hidden');
