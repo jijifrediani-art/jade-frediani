@@ -1,0 +1,19 @@
+{
+  "name": "JF Studio — Espace Carrière Mannequin",
+  "short_name": "JF Studio",
+  "description": "Gestion complète carrière mannequin : Comp Card, Agences, Castings, Revenus, Factures PDF, Feux verts & Aura hors-ligne.",
+  "start_url": "./studio.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EE",
+  "theme_color": "#111111",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
