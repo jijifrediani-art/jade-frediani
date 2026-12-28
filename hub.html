@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
   <script src="./config.js"></script>
   <style>
     :root {
@@ -513,7 +513,7 @@
         const [modelRes, nailRes, reqRes] = await Promise.all([
           sbClient.from('model_workspaces').select('data').eq('profile_id', PROFILE_ID).maybeSingle(),
           sbClient.from('studio_workspaces').select('state').eq('studio_id', STUDIO_ID).maybeSingle(),
-          sbClient.from('booking_requests').select('id, client_name, preferred_date, preferred_time, service_name, created_at').eq('studio_id', STUDIO_ID).eq('status', 'new').order('created_at', { ascending: false }).limit(20)
+          sbClient.from('booking_requests').select('*').eq('studio_id', STUDIO_ID).eq('status', 'new').order('created_at', { ascending: false }).limit(20)
         ]);
 
         const mm = computeModelMetrics(modelRes.data && modelRes.data.data);
