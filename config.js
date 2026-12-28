@@ -1,4 +1,4 @@
-// Configuration du Portfolio Mannequin — Jade Frediani
+// Configuration du Portfolio Mannequin - Jade Frediani
 // Clé Supabase publique "Publishable" uniquement : toute écriture et donnée privée
 // est protégée côté serveur par les règles RLS strictes (2 comptes autorisés : Jade & Jimmy).
 window.JADE_PORTFOLIO_CONFIG = {

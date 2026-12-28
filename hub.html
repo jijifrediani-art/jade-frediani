@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Hub Jade" />
-  <title>Hub Jade — Mannequin &amp; Ongles (Portail Unifié)</title>
+  <title>Hub Jade : Mannequin et Ongles (Portail Unifié)</title>
   <link rel="manifest" href="./hub-manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -56,6 +56,10 @@
     .btn-outline:hover { background: var(--stone); }
     .btn-danger { background: var(--err-bg); color: var(--err); border-color: #F2D1D1; }
 
+    .pill-group { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--stone); border: 1px solid var(--border); border-radius: 12px; padding: 3px; }
+    .pill-btn { border: 0; background: transparent; color: var(--muted); padding: 6px 11px; border-radius: 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: 0.14s; }
+    .pill-btn.active { background: var(--ink); color: #FFFFFF; }
+
     .input {
       width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
       background: #FCFBF9; color: var(--ink); font-family: inherit; font-size: 14px; outline: none;
@@ -88,17 +92,17 @@
     .hub-shell { min-height: 100vh; display: flex; flex-direction: column; }
     .app-header { position: sticky; top: 0; z-index: 40; background: rgba(246,243,238,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
     .app-header-inner { max-width: 1120px; margin: 0 auto; padding: 9px 14px 8px; display: flex; flex-direction: column; gap: 8px; }
-    .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-badge { width: 32px; height: 32px; border-radius: 9px; background: var(--ink); color: #E8CFA1; display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
     .brand-row h2 { margin: 0; font-size: 19px; font-weight: 500; line-height: 1; }
-    .brand-row span { display: block; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+    .brand-row span { display: block; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 155px; }
     .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .sync-pill { display: none; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); background: var(--paper); border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; }
-    @media (min-width: 640px) { .sync-pill { display: inline-flex; } }
+    @media (min-width: 680px) { .sync-pill { display: inline-flex; } }
     .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 
-    /* 1-Tap Portal Switcher (instant in-shell switching — 0 reload, 0 re-login) */
+    /* 1-Tap Portal Switcher */
     .portal-switch {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
       background: var(--paper); border: 1px solid var(--border); border-radius: 13px;
@@ -113,7 +117,7 @@
     .ps-btn:hover { background: var(--stone); color: var(--ink); }
     .ps-btn.active { background: var(--ink); color: #F4DFB8; }
 
-    .main-wrap { max-width: 1120px; width: 100%; margin: 0 auto; padding: 14px 14px 48px; }
+    .main-wrap { max-width: 1120px; width: 100%; margin: 0 auto; padding: 14px 14px 86px; }
 
     /* Full-Height Seamless Embedded Workspace Panes */
     .embed-pane { flex: 1; width: 100%; display: flex; flex-direction: column; min-height: calc(100dvh - 108px); background: var(--bg); }
@@ -127,6 +131,7 @@
     .card-head h3 { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.15; }
     .card-head p { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
 
+    .kpi-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     @media (min-width: 780px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .kpi-box { background: var(--paper); border: 1px solid var(--border); border-radius: 16px; padding: 13px 14px; }
@@ -138,18 +143,68 @@
     .kpi-box.dark .kpi-sub { color: #D4C5B2; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 760px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 820px) { .grid-2 { grid-template-columns: 1.25fr 1fr; } }
+    .grid-2-eq { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 760px) { .grid-2-eq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .split-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; display: flex; margin-top: 10px; }
     .split-model { background: #56B88D; height: 100%; transition: width 0.35s; }
     .split-nails { background: #E4BD79; height: 100%; transition: width 0.35s; }
 
+    /* Visual Calendar Grid */
+    .cal-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 12px; }
+    .cal-dow { text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 4px 0; }
+    .cal-cell {
+      min-height: 54px; padding: 5px 4px; border-radius: 11px; border: 1px solid var(--border);
+      background: #FCFBF9; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      cursor: pointer; transition: 0.14s; font-family: inherit; color: var(--ink);
+    }
+    .cal-cell:hover { background: var(--stone); }
+    .cal-cell.other-m { opacity: 0.38; }
+    .cal-cell.is-today { border-color: var(--gold); background: #FDF7EB; }
+    .cal-cell.is-selected { border: 2px solid var(--ink); background: #FFFFFF; box-shadow: 0 4px 12px rgba(17,17,17,0.08); }
+    .cal-cell.has-conflict { border-color: #C95B5B; background: #FFF5F5; }
+    .cal-num { font-size: 12px; font-weight: 600; line-height: 1; }
+    .cal-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 4px; }
+    .dot-m { width: 7px; height: 7px; border-radius: 50%; background: #111111; }
+    .dot-n { width: 7px; height: 7px; border-radius: 50%; background: #C59B57; }
+    .cal-cnt { font-size: 9.5px; font-weight: 700; color: var(--muted); }
+
     .list-stack { display: flex; flex-direction: column; gap: 8px; }
     .item-row { padding: 11px 13px; border-radius: 14px; background: #FAF8F4; border: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; cursor: pointer; text-align: left; width: 100%; }
     .item-row.conflict { background: #FFF5F5; border-color: #EDB8B8; }
     .item-row.warn { background: #FFFBF2; border-color: #E5CFA8; }
-
     .space-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+
+    /* Offline Aura Companion Orb + Drawer */
+    .aura-fab {
+      position: fixed; right: 16px; bottom: 20px; z-index: 65; width: 58px; height: 58px;
+      border-radius: 50%; border: 0; background: transparent; cursor: pointer; padding: 0;
+      display: grid; place-items: center;
+    }
+    .aura-halo { position: absolute; inset: -4px; border-radius: 50%; background: radial-gradient(circle, rgba(226,188,122,0.52) 0%, rgba(226,188,122,0) 72%); animation: auraPulse 3s ease-in-out infinite; }
+    .aura-core { position: relative; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF9EC 0%, #E8C787 58%, #B98B45 100%); box-shadow: 0 8px 24px rgba(139,115,85,0.42), inset 0 2px 6px rgba(255,255,255,0.85); display: grid; place-items: center; }
+    .aura-dot { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #111111; color: #F4DFB8; font-size: 10px; font-weight: 700; display: grid; place-items: center; border: 2px solid #FAF7F2; }
+    @keyframes auraPulse { 0%,100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.14); opacity: 1; } }
+
+    .aura-drawer-bg { position: fixed; inset: 0; z-index: 80; background: rgba(17,17,17,0.45); display: flex; align-items: flex-end; justify-content: flex-end; padding: 12px; }
+    @media (min-width: 640px) { .aura-drawer-bg { padding: 20px; } }
+    .aura-drawer { width: 100%; max-width: 420px; height: 78vh; max-height: 600px; background: var(--paper); border-radius: 22px; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,0.25); display: flex; flex-direction: column; overflow: hidden; }
+    .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .aura-msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; background: #FAF7F2; }
+    .aura-msgs p { margin: 0 0 6px; } .aura-msgs p:last-child { margin-bottom: 0; }
+    .aura-msgs ul { margin: 4px 0 6px; padding-left: 16px; } .aura-msgs li { margin-bottom: 4px; }
+    .aura-chips { padding: 8px 12px; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; border-top: 1px solid var(--border); background: #FFFFFF; }
+    .aura-chips button { flex-shrink: 0; }
+
+    /* Visual Spotlight Guided Tour */
+    #tourLayer { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+    #tourBackdrop { position: fixed; inset: 0; background: rgba(17,17,17,0.52); pointer-events: auto; }
+    #tourRing { position: fixed; border-radius: 18px; border: 2.5px solid #E2B86B; box-shadow: 0 0 0 9999px rgba(17,17,17,0.48), 0 0 0 6px rgba(226,184,107,0.28); pointer-events: none; transition: 0.25s; z-index: 91; }
+    #tourBeacon { position: fixed; z-index: 92; background: #111111; color: #F4DFB8; font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid #C59B57; pointer-events: none; transition: 0.25s; }
+    #tourCard { position: fixed; z-index: 93; width: calc(100vw - 24px); max-width: 370px; background: #FFFFFF; border-radius: 20px; border: 1px solid #E6DFD6; padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); pointer-events: auto; transition: 0.25s; }
+
     .toast {
       position: fixed; bottom: 18px; right: 16px; left: 16px; z-index: 95;
       background: var(--ink); color: #FFFFFF; padding: 11px 16px; border-radius: 14px;
@@ -163,23 +218,23 @@
 <body>
   <div id="toast" class="toast"><span id="toastMsg"></span></div>
 
-  <!-- 100% LOCKED AUTH GATE (1 SINGLE LOGIN FOR ALL 3 VIEWS) -->
+  <!-- 100% LOCKED AUTH GATE -->
   <section id="lockScreen" class="lock-screen">
     <div class="lock-card">
       <div class="lock-monogram font-serif">JF</div>
       <h1 class="font-serif">Hub Jade · Portail Unifié</h1>
-      <p><strong>1 seule connexion automatique</strong> pour piloter les deux vies de Jade : revenus combinés, agenda croisé anti-conflits et accès instantané à <strong>JF Studio (Mannequin)</strong> et <strong>Le Studio Doré (Ongles)</strong> sans jamais se reconnecter.</p>
+      <p><strong>Une seule connexion automatique</strong> pour piloter les deux activités de Jade : revenus combinés, calendrier croisé anti-conflits et accès instantané à <strong>JF Studio (Mannequin)</strong> et <strong>Le Studio Doré (Ongles)</strong>.</p>
       <div id="authErr" class="err-box hidden"></div>
       <div id="authOk" class="ok-box hidden"></div>
       <form id="loginForm">
         <div class="field"><label for="inEmail">Email privé</label><input id="inEmail" type="email" required autocomplete="email" placeholder="jade.frediani@gmail.com" class="input" /></div>
         <div class="field"><label for="inPass">Mot de passe</label><input id="inPass" type="password" required autocomplete="current-password" placeholder="••••••••" class="input" /></div>
         <button id="btnLogin" type="submit" class="btn-dark" style="width:100%; padding:12px;">Ouvrir le Hub unifié</button>
-        <button id="btnMagicLink" type="button" class="btn-outline" style="width:100%; margin-top:8px; padding:10px; font-size:12px;">✨ Recevoir un lien magique (sans mot de passe)</button>
+        <button id="btnMagicLink" type="button" class="btn-outline" style="width:100%; margin-top:8px; padding:10px; font-size:12px;">Recevoir un lien magique (sans mot de passe)</button>
       </form>
       <form id="recoveryForm" class="hidden">
         <p style="font-size:12px; color:#3B3631; margin:0 0 12px; background:#FDF7EB; border:1px solid #E5CFA8; border-radius:10px; padding:10px;">
-          <strong>Lien validé ✓</strong> — Choisis ton mot de passe permanent (8 caractères minimum).
+          <strong>Lien validé.</strong> Choisis ton mot de passe permanent (8 caractères minimum).
         </p>
         <div class="field"><label for="inRecPass1">Nouveau mot de passe</label><input id="inRecPass1" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimum 8 caractères" class="input" /></div>
         <div class="field"><label for="inRecPass2">Confirmer le mot de passe</label><input id="inRecPass2" type="password" required minlength="8" autocomplete="new-password" placeholder="Répète le mot de passe" class="input" /></div>
@@ -187,7 +242,7 @@
       </form>
       <div id="lockLinksRow" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; font-size:11px;">
         <button id="btnForgot" type="button" style="border:0; background:none; color:var(--accent); text-decoration:underline; cursor:pointer; padding:0; font-family:inherit;">Mot de passe oublié ?</button>
-        <a href="./index.html" style="color:var(--muted);">← Portfolio public</a>
+        <a href="./index.html" style="color:var(--muted);">Retour au portfolio</a>
       </div>
     </div>
   </section>
@@ -206,101 +261,150 @@
           </div>
           <div class="hdr-right">
             <span id="syncPill" class="sync-pill"><span class="sync-dot"></span>2 bases synchronisées</span>
-            <button id="btnRefreshHub" type="button" class="btn-outline" style="padding:5px 10px; font-size:11px;">↻</button>
+            <button id="btnOpenTour" type="button" class="btn-outline" style="padding:5px 10px; font-size:11px; background:#FDF7EB; border-color:#E5CFA8; color:#8A6225;">? Guide</button>
+            <button id="btnRefreshHub" type="button" class="btn-outline" style="padding:5px 10px; font-size:11px;" title="Actualiser">Actualiser</button>
             <button id="btnSignOut" type="button" class="btn-danger" style="padding:5px 10px; font-size:11px;">Sortir</button>
           </div>
         </div>
         <!-- 1-Tap Instant In-Shell Switcher -->
-        <nav class="portal-switch" role="tablist" aria-label="Basculer entre les espaces">
-          <button id="swHome" type="button" class="ps-btn active" data-hub-view="home">✦ Vue Globale</button>
-          <button id="swModel" type="button" class="ps-btn" data-hub-view="model">✨ Mannequin</button>
-          <button id="swNails" type="button" class="ps-btn" data-hub-view="nails">💅 Ongles</button>
+        <nav id="portalSwitch" class="portal-switch" role="tablist" aria-label="Basculer entre les espaces">
+          <button id="swHome" type="button" class="ps-btn active" data-hub-view="home">Vue Globale</button>
+          <button id="swModel" type="button" class="ps-btn" data-hub-view="model">Mannequin</button>
+          <button id="swNails" type="button" class="ps-btn" data-hub-view="nails">Ongles</button>
         </nav>
       </div>
     </header>
 
     <!-- VIEW 1 : CONSOLIDATED GLOBAL OVERVIEW -->
     <main id="paneHubHome" class="main-wrap">
-      <!-- Consolidated Revenue Hero -->
-      <section id="heroCombined" class="card velvet">
-        <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px;">
-          <div>
-            <span class="tag" style="background:rgba(255,255,255,0.14); color:#F4DFB8;">Vue combinée du mois · Mannequin + Ongles</span>
-            <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-top:8px;">
-              <strong id="heroTotalNet" class="font-serif tabular" style="font-size:40px; font-weight:500; color:#FAF7F2; line-height:1;">0 €</strong>
-              <span style="font-size:12px; color:#D7C7B2;">net mensuel combiné estimé</span>
-            </div>
-          </div>
-          <span id="demoWarningBadge" class="tag tag-warn hidden">⚠️ Ongles en mode démo</span>
-        </div>
-        <div class="split-bar">
-          <div id="barModel" class="split-model" style="width:0%;"></div>
-          <div id="barNails" class="split-nails" style="width:0%;"></div>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:8px; font-size:11.5px; color:#D7C7B2;">
-          <span id="heroModelLegend">● Mannequin &amp; UGC : 0 €</span>
-          <span id="heroNailsLegend">● Filet Ongles : 0 €</span>
-        </div>
-      </section>
+      <!-- KPI Visibility Toolbar -->
+      <div class="kpi-toolbar">
+        <span style="font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.08em;">Indicateurs clés</span>
+        <button id="btnToggleKpis" type="button" class="btn-outline" style="padding:5px 11px; font-size:11px;">Masquer les indicateurs</button>
+      </div>
 
-      <!-- 4 Cross-Business KPIs -->
-      <section class="kpi-grid">
-        <div class="kpi-box"><span class="kpi-lbl">Mannequin + UGC (mois)</span><strong id="kpiModelNet" class="kpi-val tabular">0 €</strong><span id="kpiModelSub" class="kpi-sub">0/16 agences · 0/30 marques</span></div>
-        <div class="kpi-box"><span class="kpi-lbl">Ongles · Filet (mois)</span><strong id="kpiNailsNet" class="kpi-val tabular">0 €</strong><span id="kpiNailsSub" class="kpi-sub">0 h/sem · 0 demande web</span></div>
-        <div class="kpi-box"><span class="kpi-lbl">Conflits &amp; Alertes</span><strong id="kpiAlerts" class="kpi-val tabular">0</strong><span id="kpiAlertsSub" class="kpi-sub">Agenda &amp; relances</span></div>
-        <div class="kpi-box dark"><span class="kpi-lbl">Feux verts Liberté</span><strong id="kpiGo" class="kpi-val tabular" style="color:#F4DFB8;">0 / 4</strong><span id="kpiGoSub" class="kpi-sub">Objectif transition</span></div>
-      </section>
+      <div id="hubKpiWrap">
+        <!-- Consolidated Revenue Hero -->
+        <section id="heroCombined" class="card velvet">
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px;">
+            <div>
+              <span class="tag" style="background:rgba(255,255,255,0.14); color:#F4DFB8;">Vue combinée du mois : Mannequin + Ongles</span>
+              <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-top:8px;">
+                <strong id="heroTotalNet" class="font-serif tabular" style="font-size:40px; font-weight:500; color:#FAF7F2; line-height:1;">0 €</strong>
+                <span style="font-size:12px; color:#D7C7B2;">net mensuel combiné estimé</span>
+              </div>
+            </div>
+            <span id="demoWarningBadge" class="tag tag-warn hidden">Ongles en mode démo</span>
+          </div>
+          <div class="split-bar">
+            <div id="barModel" class="split-model" style="width:0%;"></div>
+            <div id="barNails" class="split-nails" style="width:0%;"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:8px; font-size:11.5px; color:#D7C7B2;">
+            <span id="heroModelLegend">Mannequin et UGC : 0 €</span>
+            <span id="heroNailsLegend">Filet Ongles : 0 €</span>
+          </div>
+        </section>
+
+        <!-- 4 Cross-Business KPIs -->
+        <section class="kpi-grid">
+          <div class="kpi-box"><span class="kpi-lbl">Mannequin + UGC (mois)</span><strong id="kpiModelNet" class="kpi-val tabular">0 €</strong><span id="kpiModelSub" class="kpi-sub">0/16 agences · 0/30 marques</span></div>
+          <div class="kpi-box"><span class="kpi-lbl">Ongles · Filet (mois)</span><strong id="kpiNailsNet" class="kpi-val tabular">0 €</strong><span id="kpiNailsSub" class="kpi-sub">0 h/sem · 0 demande web</span></div>
+          <div class="kpi-box"><span class="kpi-lbl">Conflits et Alertes</span><strong id="kpiAlerts" class="kpi-val tabular">0</strong><span id="kpiAlertsSub" class="kpi-sub">Agenda et relances</span></div>
+          <div class="kpi-box dark"><span class="kpi-lbl">Feux verts Liberté</span><strong id="kpiGo" class="kpi-val tabular" style="color:#F4DFB8;">0 / 4</strong><span id="kpiGoSub" class="kpi-sub">Objectif transition</span></div>
+        </section>
+      </div>
 
       <!-- Conflict Alert Banner -->
       <section id="conflictCard" class="card hidden" style="background:#FFF5F5; border-color:#E7B5B5;">
         <div class="card-head" style="margin-bottom:8px;">
           <div>
-            <h3 class="font-serif" style="color:#8F2D2D;">⚠️ Risque de double-booking détecté</h3>
-            <p style="color:#7C3A3A;">Ces journées ont à la fois un <strong>casting / shooting</strong> et des <strong>RDV ongles</strong> : pense à décaler les poses pour libérer la journée.</p>
+            <h3 class="font-serif" style="color:#8F2D2D;">Risque de double-booking détecté</h3>
+            <p style="color:#7C3A3A;">Ces journées ont à la fois un <strong>casting ou shooting</strong> et des <strong>RDV ongles</strong> : pense à décaler les poses pour libérer la journée.</p>
           </div>
         </div>
         <div id="conflictList" class="list-stack"></div>
       </section>
 
-      <!-- Unified 14-Day Cross Agenda + Unified Alerts -->
+      <!-- Unified Cross Calendar / Planning + Alerts -->
       <section class="grid-2">
-        <div class="card" style="margin:0;">
-          <div class="card-head">
+        <div id="cardCrossAgenda" class="card" style="margin:0;">
+          <div class="card-head" style="margin-bottom:10px;">
             <div>
-              <h3 class="font-serif">Agenda croisé (14 prochains jours)</h3>
-              <p>Tes <strong>castings / shootings</strong> et tes <strong>RDV ongles</strong> réunis dans le même fil chronologique.</p>
+              <h3 class="font-serif">Calendrier croisé</h3>
+              <p>Castings, shootings et RDV ongles réunis sur un même planning.</p>
             </div>
-            <span id="agendaCountPill" class="tag tag-stone">0 événement</span>
+            <div class="pill-group">
+              <button id="btnViewCal" type="button" class="pill-btn active">Calendrier</button>
+              <button id="btnViewList" type="button" class="pill-btn">Liste</button>
+            </div>
           </div>
+
+          <!-- Visual Calendar View -->
+          <div id="hubCalWrap">
+            <div class="cal-bar">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button id="btnCalPrev" type="button" class="btn-outline" style="padding:5px 10px;">&lsaquo;</button>
+                <strong id="calMonthTitle" class="font-serif" style="font-size:20px; text-transform:capitalize; min-width:130px; text-align:center;"></strong>
+                <button id="btnCalNext" type="button" class="btn-outline" style="padding:5px 10px;">&rsaquo;</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:11px; color:var(--muted);">
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="dot-m"></span>Mannequin</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;"><span class="dot-n"></span>Ongles</span>
+                <button id="btnCalToday" type="button" class="btn-outline" style="padding:4px 9px; font-size:11px;">Aujourd’hui</button>
+              </div>
+            </div>
+            <div id="hubCalGrid" class="cal-grid"></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <strong id="calSelectedDayLabel" style="font-size:12px; color:var(--ink);"></strong>
+              <button id="btnCalShowMonth" type="button" class="btn-outline hidden" style="padding:4px 9px; font-size:11px;">Voir tout le mois</button>
+            </div>
+          </div>
+
+          <!-- Period Filters (for List View) -->
+          <div id="hubListControls" class="hidden" style="margin-bottom:10px;">
+            <div class="pill-group" style="margin-bottom:8px;">
+              <button type="button" class="pill-btn active" data-hperiod="week">7 jours</button>
+              <button type="button" class="pill-btn" data-hperiod="month">Ce mois</button>
+              <button type="button" class="pill-btn" data-hperiod="3months">3 prochains mois</button>
+              <button type="button" class="pill-btn" data-hperiod="custom">Personnalisée</button>
+            </div>
+            <div id="hubCustomRange" class="hidden" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:12px;">
+              <span>Du</span><input id="inHubFrom" type="date" class="input" style="width:auto; padding:6px 10px; font-size:12px;" />
+              <span>au</span><input id="inHubTo" type="date" class="input" style="width:auto; padding:6px 10px; font-size:12px;" />
+            </div>
+          </div>
+
           <div id="unifiedAgendaList" class="list-stack"></div>
         </div>
 
-        <div class="card" style="margin:0;">
+        <div id="cardUnifiedAlerts" class="card" style="margin:0;">
           <div class="card-head">
             <div>
-              <h3 class="font-serif">Priorités &amp; Relances du jour</h3>
-              <p>Tout ce qui demande une action rapide dans les deux activités.</p>
+              <h3 class="font-serif">Priorités et relances</h3>
+              <p>Tout ce qui demande une action rapide sur les deux activités.</p>
             </div>
+            <span id="agendaCountPill" class="tag tag-stone">0 événement</span>
           </div>
           <div id="unifiedAlertsList" class="list-stack"></div>
         </div>
       </section>
 
       <!-- 2 Connected Space Launcher Cards -->
-      <section class="grid-2" style="margin-top:14px;">
+      <section id="cardSpacesWrap" class="grid-2-eq" style="margin-top:14px;">
         <div class="card space-card" style="margin:0;">
           <div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
               <span class="tag tag-dark">Priorité Carrière</span>
               <span id="modelStatusTag" class="tag tag-ok">Synchronisé</span>
             </div>
-            <h3 class="font-serif" style="margin:0 0 6px; font-size:25px; font-weight:500;">✨ JF Studio · Mannequin</h3>
-            <p style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.55;">16 agences licenciées, 30 marques &amp; studios photo (Booking Jimmy), frais assignés aux missions, Comp Card plein écran, Bilan PDF et Aura hors-ligne.</p>
+            <h3 class="font-serif" style="margin:0 0 6px; font-size:25px; font-weight:500;">JF Studio · Mannequin</h3>
+            <p style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.55;">16 agences licenciées, 30 marques et studios photo (Booking Jimmy), frais assignés aux missions, Comp Card plein écran, Bilan PDF et Aura hors-ligne.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="button" data-hub-view="model" class="btn-dark" style="flex:1;">Ouvrir JF Studio →</button>
-            <a href="./index.html" target="_blank" rel="noopener" class="btn-outline">Portfolio ↗</a>
-            <a href="./compcard.html" target="_blank" rel="noopener" class="btn-outline">Comp Card ↗</a>
+            <button type="button" data-hub-view="model" class="btn-dark" style="flex:1;">Ouvrir JF Studio</button>
+            <a href="./index.html" target="_blank" rel="noopener" class="btn-outline">Portfolio</a>
+            <a href="./compcard.html" target="_blank" rel="noopener" class="btn-outline">Comp Card</a>
           </div>
         </div>
 
@@ -310,13 +414,13 @@
               <span class="tag tag-gold">Filet de Sécurité (2 j/sem)</span>
               <span id="nailsStatusTag" class="tag tag-stone">Synchronisé</span>
             </div>
-            <h3 class="font-serif" style="margin:0 0 6px; font-size:25px; font-weight:500;">💅 Le Studio Doré · Ongles</h3>
-            <p style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.55;">RDV clientes, demandes en ligne à valider, stocks de produits, relances &gt; 4 sem. et déclaration URSSAF Micro-entreprise.</p>
+            <h3 class="font-serif" style="margin:0 0 6px; font-size:25px; font-weight:500;">Le Studio Doré · Ongles</h3>
+            <p style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.55;">Planning multi-périodes, demandes en ligne à valider, stocks de produits, relances clientes et déclaration URSSAF Micro-entreprise.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="button" data-hub-view="nails" class="btn-gold" style="flex:1;">Ouvrir Le Studio Doré →</button>
-            <a href="../studio-dore-cockpit/vitrine.html" target="_blank" rel="noopener" class="btn-outline">Vitrine ↗</a>
-            <a href="../studio-dore-cockpit/reserver.html" target="_blank" rel="noopener" class="btn-outline">Réserver ↗</a>
+            <button type="button" data-hub-view="nails" class="btn-gold" style="flex:1;">Ouvrir Le Studio Doré</button>
+            <a href="../studio-dore-cockpit/vitrine.html" target="_blank" rel="noopener" class="btn-outline">Vitrine</a>
+            <a href="../studio-dore-cockpit/reserver.html" target="_blank" rel="noopener" class="btn-outline">Réserver</a>
           </div>
         </div>
       </section>
@@ -324,20 +428,79 @@
       <!-- iPhone 1-Icon PWA Tip -->
       <section class="card champagne" style="margin-top:14px;">
         <div style="font-size:12.5px; line-height:1.55; color:#4A3A20;">
-          <strong>📱 Astuce iPhone (1 seule icône pour tout) :</strong> ouvre cette page <code>hub.html</code> dans <strong>Safari</strong> → bouton <strong>Partager</strong> → <strong>Sur l’écran d’accueil</strong>. Les deux espaces s’ouvrent <strong>directement ici sans jamais te reconnecter</strong> !
+          <strong>Installation iPhone (une seule icône pour tout) :</strong> ouvre cette page <code>hub.html</code> dans <strong>Safari</strong>, touche <strong>Partager</strong> puis <strong>Sur l’écran d’accueil</strong>. Les deux espaces s’ouvrent directement ici sans jamais te reconnecter.
         </div>
       </section>
     </main>
 
-    <!-- VIEW 2 : EMBEDDED JF STUDIO (AUTO-LOGGED IN, ZERO RELOAD) -->
+    <!-- VIEW 2 : EMBEDDED JF STUDIO -->
     <section id="paneHubModel" class="embed-pane hidden" aria-label="JF Studio Mannequin">
-      <iframe id="frameModel" class="embed-frame" title="JF Studio — Carrière Mannequin" src="about:blank"></iframe>
+      <iframe id="frameModel" class="embed-frame" title="JF Studio Carrière Mannequin" src="about:blank"></iframe>
     </section>
 
-    <!-- VIEW 3 : EMBEDDED LE STUDIO DORÉ (AUTO-LOGGED IN, ZERO RELOAD) -->
+    <!-- VIEW 3 : EMBEDDED LE STUDIO DORÉ -->
     <section id="paneHubNails" class="embed-pane hidden" aria-label="Le Studio Doré Ongles">
-      <iframe id="frameNails" class="embed-frame" title="Le Studio Doré — Ongles" src="about:blank"></iframe>
+      <iframe id="frameNails" class="embed-frame" title="Le Studio Doré Ongles" src="about:blank"></iframe>
     </section>
+  </div>
+
+  <!-- OFFLINE AI COMPANION AURA (HIDDEN WHEN LOGGED OUT) -->
+  <button id="auraFab" type="button" aria-label="Ouvrir Aura, ta coach unifiée hors-ligne" class="aura-fab hidden">
+    <span class="aura-halo"></span>
+    <span class="aura-core">
+      <svg width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="14" fill="#FFFDF8" fill-opacity="0.72"/>
+        <path d="M24 14.5C24.5 19.6 28.4 23.5 33.5 24C28.4 24.5 24.5 28.4 24 33.5C23.5 28.4 19.6 24.5 14.5 24C19.6 23.5 23.5 19.6 24 14.5Z" fill="#9E783B"/>
+      </svg>
+    </span>
+    <span id="auraDot" class="aura-dot hidden"></span>
+  </button>
+
+  <div id="auraDrawerBg" class="aura-drawer-bg hidden">
+    <div class="aura-drawer">
+      <div class="modal-head" style="background:linear-gradient(135deg,#FBF5E9 0%,#FAF7F2 100%);">
+        <div>
+          <div style="display:flex; align-items:center; gap:6px;"><strong class="font-serif" style="font-size:21px;">Aura · Coach Globale</strong><span class="tag tag-ok">Hors-ligne</span></div>
+          <span id="auraPulse" style="font-size:11px; color:var(--muted);">Connectée aux deux espaces</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="btnAuraLaunchTour" type="button" class="btn-outline" style="padding:5px 10px; font-size:11px; background:#FDF7EB; border-color:#E5CFA8; color:#8A6225;">Visite guidée</button>
+          <button id="btnCloseAura" type="button" class="btn-outline" style="padding:5px 10px;">&times;</button>
+        </div>
+      </div>
+      <div id="auraMsgs" class="aura-msgs"></div>
+      <div class="aura-chips">
+        <button type="button" class="pill-btn active" data-aura-q="Où j'en suis sur mes deux activités ?">Point global</button>
+        <button type="button" class="pill-btn" data-aura-q="Ai-je des conflits d'agenda ?">Conflits agenda</button>
+        <button type="button" class="pill-btn" data-aura-q="Fiscalité micro-entreprise et caisse NF525">Fiscalité et NF525</button>
+        <button type="button" class="pill-btn" data-aura-q="Lancer la visite guidée du Hub">Visite guidée</button>
+        <button type="button" class="pill-btn" data-aura-q="Plan 15 euros Meta Ads et 10 clientes ongles">10 clientes ongles</button>
+      </div>
+      <form id="auraForm" style="display:flex; gap:8px; padding:10px 12px; background:var(--stone); border-top:1px solid var(--border);">
+        <input id="inAuraQ" type="text" class="input" style="border-radius:999px; padding:9px 14px; font-size:12px;" placeholder="Pose ta question à Aura..." />
+        <button type="submit" class="btn-dark" style="padding:8px 15px;">OK</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VISUAL SPOTLIGHT GUIDED TOUR BY AURA -->
+  <div id="tourLayer" class="hidden">
+    <div id="tourBackdrop"></div>
+    <div id="tourRing"></div>
+    <div id="tourBeacon">Aura : regarde ici</div>
+    <div id="tourCard">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+        <div style="display:flex; gap:6px; align-items:center;"><span id="tourBadge" class="tag tag-warn">AURA · GUIDE</span><span id="tourCounter" style="font-size:11px; color:var(--muted);"></span></div>
+        <button id="btnCloseTour" type="button" class="btn-outline" style="padding:4px 9px;">&times;</button>
+      </div>
+      <h4 id="tourTitle" class="font-serif" style="margin:0 0 6px; font-size:21px; font-weight:500;"></h4>
+      <p id="tourBody" style="margin:0 0 10px; font-size:12px; color:#4A423A; line-height:1.55;"></p>
+      <div id="tourTip" style="font-size:11px; background:#FDF7EB; border:1px solid #E5CFA8; color:#7A531E; padding:8px 10px; border-radius:10px; margin-bottom:12px;"></div>
+      <div style="display:flex; justify-content:space-between; gap:8px;">
+        <button id="btnTourPrev" type="button" class="btn-outline">Précédent</button>
+        <button id="btnTourNext" type="button" class="btn-dark">Suivant</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -345,15 +508,23 @@
     const PROFILE_ID = CFG.profileId || 'jade-frediani';
     const STUDIO_ID = CFG.studioId || 'studio-dore-la-garde';
     const SHARED_AUTH_STORAGE_KEY = 'sb-evmbgwzszvjppuacgnrk-auth-token';
+    const KPI_PREF_KEY = 'hub_jade_hide_kpis';
 
     let sbClient = null, sbUser = null, pendingRecovery = false, bootInFlight = false, toastTimer = null;
     let activeHubView = 'home', modelFrameLoaded = false, nailsFrameLoaded = false;
+    let kpisHidden = localStorage.getItem(KPI_PREF_KEY) === '1';
+    let agendaViewMode = 'cal', listPeriod = 'month';
+    let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(), selectedDayIso = '';
+    let lastHubData = { mm: null, nm: null, events: [], conflicts: [], pendingBookings: [] };
+    let auraMessages = [];
 
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const pad2 = (n) => String(n).padStart(2, '0');
     const todayIso = () => new Date().toISOString().slice(0, 10);
     const addDaysIso = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
-    const fmtEur = (n) => (n < 0 ? '−' : '') + Math.round(Math.abs(Number(n || 0))).toLocaleString('fr-FR') + ' €';
-    const fmtFrDate = (iso) => iso ? iso.split('-').reverse().join('/') : '—';
+    const fmtEur = (n) => (n < 0 ? '-' : '') + Math.round(Math.abs(Number(n || 0))).toLocaleString('fr-FR') + ' €';
+    const fmtFrDate = (iso) => iso ? iso.split('-').reverse().join('/') : '-';
     const daysSince = (iso) => iso ? Math.max(0, Math.round((new Date(todayIso()) - new Date(iso)) / 86400000)) : 0;
 
     function showToast(msg) {
@@ -363,6 +534,17 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
     }
+
+    function applyKpiVisibility() {
+      document.getElementById('hubKpiWrap').classList.toggle('hidden', kpisHidden);
+      document.getElementById('btnToggleKpis').textContent = kpisHidden ? 'Afficher les indicateurs' : 'Masquer les indicateurs';
+    }
+    document.getElementById('btnToggleKpis').addEventListener('click', () => {
+      kpisHidden = !kpisHidden;
+      try { localStorage.setItem(KPI_PREF_KEY, kpisHidden ? '1' : '0'); } catch (_) {}
+      applyKpiVisibility();
+    });
+    applyKpiVisibility();
 
     function formatAuthError(err) {
       const msg = String((err && err.message) || err || ''), low = msg.toLowerCase();
@@ -375,13 +557,13 @@
     function showRecoveryScreen() {
       pendingRecovery = true;
       document.getElementById('hubApp').classList.add('hidden');
+      document.getElementById('auraFab').classList.add('hidden');
       document.getElementById('lockScreen').classList.remove('hidden');
       document.getElementById('loginForm').classList.add('hidden');
       document.getElementById('lockLinksRow').classList.add('hidden');
       document.getElementById('recoveryForm').classList.remove('hidden');
     }
 
-    // Strict same-origin session handoff to embedded child frames (guarantees 1-login SSO)
     async function pushSessionToFrame(frameEl) {
       if (!sbClient || !frameEl || !frameEl.contentWindow) return;
       try {
@@ -413,6 +595,7 @@
       document.getElementById('paneHubHome').classList.toggle('hidden', view !== 'home');
       document.getElementById('paneHubModel').classList.toggle('hidden', view !== 'model');
       document.getElementById('paneHubNails').classList.toggle('hidden', view !== 'nails');
+      document.getElementById('auraFab').classList.toggle('hidden', view !== 'home' || !sbUser);
 
       if (view === 'home') {
         loadUnifiedHub(true);
@@ -422,25 +605,18 @@
           modelFrameLoaded = true;
           fm.onload = () => pushSessionToFrame(fm);
           fm.src = './studio.html?embed=1';
-        } else {
-          pushSessionToFrame(fm);
-        }
+        } else pushSessionToFrame(fm);
       } else if (view === 'nails') {
         const fn = document.getElementById('frameNails');
         if (!nailsFrameLoaded) {
           nailsFrameLoaded = true;
           fn.onload = () => pushSessionToFrame(fn);
           fn.src = '../studio-dore-cockpit/?embed=1';
-        } else {
-          pushSessionToFrame(fn);
-        }
+        } else pushSessionToFrame(fn);
       }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-
-    document.querySelectorAll('[data-hub-view]').forEach((el) => {
-      el.addEventListener('click', () => switchHubView(el.dataset.hubView));
-    });
+    document.querySelectorAll('[data-hub-view]').forEach((el) => el.addEventListener('click', () => switchHubView(el.dataset.hubView)));
 
     function computeNailMetrics(ns) {
       if (!ns || typeof ns !== 'object') return { isDemo: false, monthCa: 0, monthNet: 0, avgHours: 0, appointments: [], services: [], clientsCount: 0, cashReserve: 0 };
@@ -497,14 +673,96 @@
       return { monthRev, monthNet, jobs, agencies: ags, brands: brs, dueAg, dueBr, unpaid, sentAg, signedAg, sentBr, goCount, goal, kitReady };
     }
 
+    function renderCrossAgenda() {
+      const { events } = lastHubData;
+      const isCal = agendaViewMode === 'cal';
+      document.getElementById('btnViewCal').classList.toggle('active', isCal);
+      document.getElementById('btnViewList').classList.toggle('active', !isCal);
+      document.getElementById('hubCalWrap').classList.toggle('hidden', !isCal);
+      document.getElementById('hubListControls').classList.toggle('hidden', isCal);
+
+      const byDate = new Map();
+      events.forEach((ev) => {
+        if (!byDate.has(ev.date)) byDate.set(ev.date, []);
+        byDate.get(ev.date).push(ev);
+      });
+
+      let shown = [];
+      if (isCal) {
+        const firstDay = new Date(calYear, calMonth, 1);
+        const monthLbl = firstDay.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+        document.getElementById('calMonthTitle').textContent = monthLbl;
+        const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const prevDays = new Date(calYear, calMonth, 0).getDate();
+        const tIso = todayIso();
+        const dows = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+        let html = dows.map((d) => `<div class="cal-dow">${d}</div>`).join('');
+        const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+        for (let i = 0; i < totalCells; i++) {
+          let y = calYear, m = calMonth, d = 1, other = false;
+          if (i < startOffset) { d = prevDays - startOffset + i + 1; m = calMonth - 1; if (m < 0) { m = 11; y--; } other = true; }
+          else if (i >= startOffset + daysInMonth) { d = i - startOffset - daysInMonth + 1; m = calMonth + 1; if (m > 11) { m = 0; y++; } other = true; }
+          else { d = i - startOffset + 1; }
+          const iso = `${y}-${pad2(m + 1)}-${pad2(d)}`;
+          const dayEvs = byDate.get(iso) || [];
+          const hasM = dayEvs.some((x) => x.kind === 'model');
+          const hasN = dayEvs.some((x) => x.kind === 'nails');
+          const cls = ['cal-cell', other ? 'other-m' : '', iso === tIso ? 'is-today' : '', iso === selectedDayIso ? 'is-selected' : '', (hasM && hasN) ? 'has-conflict' : ''].filter(Boolean).join(' ');
+          html += `<button type="button" class="${cls}" data-cal-day="${iso}">
+            <span class="cal-num tabular">${d}</span>
+            <div class="cal-dots">${hasM ? '<span class="dot-m"></span>' : ''}${hasN ? '<span class="dot-n"></span>' : ''}${dayEvs.length > 0 ? `<span class="cal-cnt">${dayEvs.length}</span>` : ''}</div>
+          </button>`;
+        }
+        document.getElementById('hubCalGrid').innerHTML = html;
+        document.querySelectorAll('[data-cal-day]').forEach((b) => b.addEventListener('click', () => {
+          selectedDayIso = selectedDayIso === b.dataset.calDay ? '' : b.dataset.calDay;
+          renderCrossAgenda();
+        }));
+
+        const ym = `${calYear}-${pad2(calMonth + 1)}`;
+        shown = selectedDayIso ? (byDate.get(selectedDayIso) || []) : events.filter((e) => String(e.date || '').startsWith(ym));
+        document.getElementById('calSelectedDayLabel').textContent = selectedDayIso ? `Rendez-vous du ${fmtFrDate(selectedDayIso)} (${shown.length})` : `Tous les rendez-vous de ${monthLbl} (${shown.length})`;
+        document.getElementById('btnCalShowMonth').classList.toggle('hidden', !selectedDayIso);
+      } else {
+        let startIso = todayIso(), endIso = addDaysIso(30);
+        if (listPeriod === 'week') endIso = addDaysIso(7);
+        else if (listPeriod === 'month') { const y = new Date().getFullYear(), m = new Date().getMonth(); startIso = `${y}-${pad2(m + 1)}-01`; endIso = `${y}-${pad2(m + 1)}-${pad2(new Date(y, m + 1, 0).getDate())}`; }
+        else if (listPeriod === '3months') endIso = addDaysIso(92);
+        else if (listPeriod === 'custom') {
+          startIso = document.getElementById('inHubFrom').value || todayIso();
+          endIso = document.getElementById('inHubTo').value || addDaysIso(60);
+        }
+        shown = events.filter((e) => e.date >= startIso && e.date <= endIso);
+      }
+
+      document.getElementById('agendaCountPill').textContent = `${shown.length} événement${shown.length > 1 ? 's' : ''}`;
+      document.getElementById('unifiedAgendaList').innerHTML = shown.length === 0
+        ? '<div class="item-row" style="justify-content:center; color:var(--muted); cursor:default;">Aucun événement sur cette période.</div>'
+        : shown.slice(0, 30).map((ev) => {
+            const dayEvs = byDate.get(ev.date) || [];
+            const isConf = dayEvs.some((x) => x.kind === 'model') && dayEvs.some((x) => x.kind === 'nails');
+            return `<button type="button" data-jump-view="${ev.view}" class="item-row ${isConf ? 'conflict' : ''}">
+              <div>
+                <span class="tag ${ev.kind === 'model' ? 'tag-dark' : 'tag-gold'}">${ev.kind === 'model' ? 'Mannequin' : 'Ongles'}</span>
+                <strong style="margin-left:6px;">${esc(ev.title)}</strong>
+                <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">${esc(fmtFrDate(ev.date))} à ${esc(ev.time)} · ${esc(ev.meta)}</div>
+              </div>
+              <span style="font-size:11px; color:var(--muted); font-weight:600;">Ouvrir</span>
+            </button>`;
+          }).join('');
+      document.querySelectorAll('#unifiedAgendaList [data-jump-view]').forEach((btn) => btn.addEventListener('click', () => switchHubView(btn.dataset.jumpView)));
+    }
+
     async function loadUnifiedHub(silent) {
       if (!sbClient || !sbUser) return;
-      document.getElementById('syncPill').innerHTML = '<span class="sync-dot" style="background:#C59B57;"></span>Synchronisation…';
+      document.getElementById('syncPill').innerHTML = '<span class="sync-dot" style="background:#C59B57;"></span>Synchronisation...';
       try {
         const memRes = await sbClient.from('studio_members').select('studio_id, role').eq('studio_id', STUDIO_ID).maybeSingle();
         if (memRes.error || !memRes.data) {
           await sbClient.auth.signOut(); sbUser = null;
           document.getElementById('hubApp').classList.add('hidden');
+          document.getElementById('auraFab').classList.add('hidden');
           document.getElementById('lockScreen').classList.remove('hidden');
           const b = document.getElementById('authErr'); b.textContent = 'Accès refusé (compte non autorisé).'; b.classList.remove('hidden');
           return;
@@ -527,8 +785,8 @@
         document.getElementById('heroTotalNet').textContent = fmtEur(totalNet);
         document.getElementById('barModel').style.width = mPct + '%';
         document.getElementById('barNails').style.width = nPct + '%';
-        document.getElementById('heroModelLegend').textContent = `● Mannequin & UGC : ${fmtEur(mm.monthNet)} (${mPct} %)`;
-        document.getElementById('heroNailsLegend').textContent = `● Filet Ongles : ${fmtEur(nm.monthNet)} (${nPct} %)${nm.isDemo ? ' · démo' : ''}`;
+        document.getElementById('heroModelLegend').textContent = `Mannequin et UGC : ${fmtEur(mm.monthNet)} (${mPct} %)`;
+        document.getElementById('heroNailsLegend').textContent = `Filet Ongles : ${fmtEur(nm.monthNet)} (${nPct} %)${nm.isDemo ? ' (démo)' : ''}`;
         document.getElementById('demoWarningBadge').classList.toggle('hidden', !nm.isDemo);
 
         // Top 4 KPIs
@@ -537,93 +795,215 @@
         document.getElementById('kpiNailsNet').textContent = fmtEur(nm.monthNet);
         document.getElementById('kpiNailsSub').textContent = `${nm.avgHours.toFixed(1).replace('.', ',')} h/sem · ${pendingBookings.length} demande${pendingBookings.length > 1 ? 's' : ''} web`;
         document.getElementById('kpiGo').textContent = `${mm.goCount} / 4`;
-        document.getElementById('kpiGoSub').textContent = mm.goCount === 4 ? 'Prête 100 % Mannequin !' : `Objectif ${fmtEur(mm.goal)}/m`;
+        document.getElementById('kpiGoSub').textContent = mm.goCount === 4 ? 'Prête 100 % Mannequin' : `Objectif ${fmtEur(mm.goal)}/m`;
 
-        // Cross Agenda (next 14 days) + Double-booking conflict detection
-        const t0 = todayIso(), t14 = addDaysIso(14);
+        // Collect all events (past & future for full calendar browsing)
         const events = [];
         const modelDays = new Map(), nailDays = new Map();
+        const t0 = todayIso();
 
-        mm.jobs.filter((j) => j.date && j.date >= t0 && j.date <= t14).forEach((j) => {
+        mm.jobs.filter((j) => j.date).forEach((j) => {
           events.push({ date: j.date, time: j.time || '09:30', kind: 'model', title: j.client, meta: `${j.status === 'casting' ? 'Casting' : 'Shooting'}${j.location ? ' · ' + j.location : ''}`, view: 'model' });
-          if (!modelDays.has(j.date)) modelDays.set(j.date, []);
-          modelDays.get(j.date).push(j.client);
+          if (j.date >= t0) { if (!modelDays.has(j.date)) modelDays.set(j.date, []); modelDays.get(j.date).push(j.client); }
         });
-        nm.appointments.filter((a) => a.date && a.date >= t0 && a.date <= t14 && a.status !== 'cancelled').forEach((a) => {
+        nm.appointments.filter((a) => a.date && a.status !== 'cancelled').forEach((a) => {
           const svc = nm.services.find((s) => s.id === a.serviceId);
           events.push({ date: a.date, time: a.time || '10:00', kind: 'nails', title: a.clientName || 'Cliente ongles', meta: svc ? svc.name : 'Pose ongles', view: 'nails' });
-          if (!nailDays.has(a.date)) nailDays.set(a.date, []);
-          nailDays.get(a.date).push(a.clientName || 'RDV ongles');
+          if (a.date >= t0) { if (!nailDays.has(a.date)) nailDays.set(a.date, []); nailDays.get(a.date).push(a.clientName || 'RDV ongles'); }
         });
         events.sort((a, b) => (a.date + ' ' + a.time).localeCompare(b.date + ' ' + b.time));
 
         const conflicts = [];
-        modelDays.forEach((mList, d) => {
-          if (nailDays.has(d)) conflicts.push({ date: d, mList, nList: nailDays.get(d) });
-        });
+        modelDays.forEach((mList, d) => { if (nailDays.has(d)) conflicts.push({ date: d, mList, nList: nailDays.get(d) }); });
+
+        lastHubData = { mm, nm, events, conflicts, pendingBookings };
+        renderCrossAgenda();
 
         const totalAlertCnt = conflicts.length + pendingBookings.length + mm.dueAg.length + mm.dueBr.length + mm.unpaid.length;
         document.getElementById('kpiAlerts').textContent = String(totalAlertCnt);
         document.getElementById('kpiAlerts').style.color = conflicts.length > 0 ? '#A04444' : (totalAlertCnt > 0 ? '#945A18' : '#26614A');
-        document.getElementById('kpiAlertsSub').textContent = conflicts.length > 0 ? `⚠️ ${conflicts.length} conflit${conflicts.length > 1 ? 's' : ''} agenda` : '0 conflit · relances suivies';
+        document.getElementById('kpiAlertsSub').textContent = conflicts.length > 0 ? `${conflicts.length} conflit${conflicts.length > 1 ? 's' : ''} agenda` : '0 conflit · relances suivies';
 
         const confCard = document.getElementById('conflictCard');
         if (conflicts.length > 0) {
           confCard.classList.remove('hidden');
           document.getElementById('conflictList').innerHTML = conflicts.map((c) => `
             <div class="item-row conflict" style="cursor:default;">
-              <div><strong>${esc(fmtFrDate(c.date))}</strong> · ✨ ${esc(c.mList.join(', '))} <strong style="color:#A04444;">VS</strong> 💅 ${c.nList.length} RDV ongles (${esc(c.nList.slice(0, 3).join(', '))})</div>
-              <button type="button" data-jump-view="nails" class="btn-outline" style="padding:5px 10px; font-size:11px;">Décaler ongles →</button>
+              <div><strong>${esc(fmtFrDate(c.date))}</strong> : Mannequin (${esc(c.mList.join(', '))}) vs ${c.nList.length} RDV ongles (${esc(c.nList.slice(0, 3).join(', '))})</div>
+              <button type="button" data-jump-view="nails" class="btn-outline" style="padding:5px 10px; font-size:11px;">Décaler ongles</button>
             </div>`).join('');
         } else confCard.classList.add('hidden');
-
-        document.getElementById('agendaCountPill').textContent = `${events.length} événement${events.length > 1 ? 's' : ''}`;
-        document.getElementById('unifiedAgendaList').innerHTML = events.length === 0
-          ? '<div class="item-row" style="justify-content:center; color:var(--muted); cursor:default;">Aucun casting ni RDV ongles planifié sur les 14 prochains jours.</div>'
-          : events.slice(0, 14).map((ev) => {
-              const isConf = modelDays.has(ev.date) && nailDays.has(ev.date);
-              return `<button type="button" data-jump-view="${ev.view}" class="item-row ${isConf ? 'conflict' : ''}">
-                <div>
-                  <span class="tag ${ev.kind === 'model' ? 'tag-dark' : 'tag-gold'}">${ev.kind === 'model' ? '✨ Mannequin' : '💅 Ongles'}</span>
-                  <strong style="margin-left:6px;">${esc(ev.title)}</strong>
-                  <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">${esc(fmtFrDate(ev.date))} à ${esc(ev.time)} · ${esc(ev.meta)}</div>
-                </div>
-                <span style="font-size:12px; color:var(--muted);">→</span>
-              </button>`;
-            }).join('');
 
         // Unified Alerts & Priorities
         const alerts = [];
         if (pendingBookings.length > 0) {
-          alerts.push(`<button type="button" data-jump-view="nails" class="item-row warn"><div><strong>💅 ${pendingBookings.length} demande${pendingBookings.length > 1 ? 's' : ''} RDV ongles en ligne</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(pendingBookings[0].client_name || 'Cliente')} · à valider dans Le Studio Doré</div></div><span class="tag tag-warn">Valider →</span></button>`);
+          alerts.push(`<button type="button" data-jump-view="nails" class="item-row warn"><div><strong>${pendingBookings.length} demande${pendingBookings.length > 1 ? 's' : ''} RDV ongles en ligne</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(pendingBookings[0].client_name || 'Cliente')} · à valider dans Le Studio Doré</div></div><span class="tag tag-warn">Valider</span></button>`);
         }
         if (mm.unpaid.length > 0) {
-          alerts.push(`<button type="button" data-jump-view="model" class="item-row conflict"><div><strong>💸 ${mm.unpaid.length} cachet${mm.unpaid.length > 1 ? 's' : ''} impayé${mm.unpaid.length > 1 ? 's' : ''} (&gt; 30 j)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Relance prête dans JF Studio → Relances</div></div><span class="tag tag-err">Relancer →</span></button>`);
+          alerts.push(`<button type="button" data-jump-view="model" class="item-row conflict"><div><strong>${mm.unpaid.length} cachet${mm.unpaid.length > 1 ? 's' : ''} impayé${mm.unpaid.length > 1 ? 's' : ''} (&gt; 30 j)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Relance prête dans JF Studio</div></div><span class="tag tag-err">Relancer</span></button>`);
         }
         if (mm.dueAg.length > 0) {
-          alerts.push(`<button type="button" data-jump-view="model" class="item-row warn"><div><strong>🏛️ ${mm.dueAg.length} agence${mm.dueAg.length > 1 ? 's' : ''} à relancer (J+10)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(mm.dueAg[0].name)}</div></div><span class="tag tag-warn">Gmail →</span></button>`);
+          alerts.push(`<button type="button" data-jump-view="model" class="item-row warn"><div><strong>${mm.dueAg.length} agence${mm.dueAg.length > 1 ? 's' : ''} à relancer (J+10)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(mm.dueAg[0].name)}</div></div><span class="tag tag-warn">Gmail</span></button>`);
         }
         if (mm.dueBr.length > 0) {
-          alerts.push(`<button type="button" data-jump-view="model" class="item-row warn"><div><strong>✨ ${mm.dueBr.length} marque${mm.dueBr.length > 1 ? 's' : ''} / studio à relancer (J+7 · Jimmy)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(mm.dueBr[0].name)}</div></div><span class="tag tag-warn">Relancer →</span></button>`);
+          alerts.push(`<button type="button" data-jump-view="model" class="item-row warn"><div><strong>${mm.dueBr.length} marque${mm.dueBr.length > 1 ? 's' : ''} ou studio à relancer (J+7 · Jimmy)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(mm.dueBr[0].name)}</div></div><span class="tag tag-warn">Relancer</span></button>`);
         }
         if (!mm.kitReady) {
-          alerts.push(`<button type="button" data-jump-view="model" class="item-row"><div><strong>🎬 Séance 30 min Polas &amp; Self-Tape à finaliser</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Valide le Feu vert #1 pour envoyer les 16 agences licenciées</div></div><span class="tag tag-stone">Checklist →</span></button>`);
+          alerts.push(`<button type="button" data-jump-view="model" class="item-row"><div><strong>Séance 30 min Polas et Self-Tape à finaliser</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Valide le Feu vert 1 pour envoyer les 16 agences licenciées</div></div><span class="tag tag-stone">Checklist</span></button>`);
         }
         if (alerts.length === 0) {
-          alerts.push('<div class="item-row" style="justify-content:center; background:var(--ok-bg); border-color:#C3DFCF; color:var(--ok); cursor:default;">✓ Aucune alerte ni retard sur les deux activités !</div>');
+          alerts.push('<div class="item-row" style="justify-content:center; background:var(--ok-bg); border-color:#C3DFCF; color:var(--ok); cursor:default;">Aucune alerte ni retard sur les deux activités.</div>');
         }
         document.getElementById('unifiedAlertsList').innerHTML = alerts.join('');
-        document.querySelectorAll('[data-jump-view]').forEach((btn) => btn.addEventListener('click', () => switchHubView(btn.dataset.jumpView)));
+        document.querySelectorAll('#conflictCard [data-jump-view], #unifiedAlertsList [data-jump-view]').forEach((btn) => btn.addEventListener('click', () => switchHubView(btn.dataset.jumpView)));
 
         document.getElementById('modelStatusTag').textContent = `${mm.signedAg} signée · ${mm.jobs.length} jobs`;
         document.getElementById('nailsStatusTag').textContent = nm.isDemo ? 'Mode démo' : `${nm.clientsCount} clientes · ${fmtEur(nm.monthCa)} CA/m`;
-        document.getElementById('syncPill').innerHTML = '<span class="sync-dot"></span>2 bases synchronisées ✓';
-        if (!silent) showToast('Vue combinée actualisée ✓');
+        document.getElementById('syncPill').innerHTML = '<span class="sync-dot"></span>2 bases synchronisées';
+
+        // Aura Badge & Pulse
+        const dot = document.getElementById('auraDot');
+        if (totalAlertCnt > 0) { dot.textContent = String(totalAlertCnt); dot.classList.remove('hidden'); }
+        else dot.classList.add('hidden');
+        document.getElementById('auraPulse').textContent = `Net combiné ${fmtEur(totalNet)}/m · ${mm.goCount}/4 Feux verts`;
+
+        if (!silent) showToast('Vue combinée actualisée');
       } catch (err) {
         document.getElementById('syncPill').innerHTML = '<span class="sync-dot" style="background:#A04444;"></span>Erreur réseau';
         showToast('Erreur de synchro : ' + (err && err.message ? err.message : 'réessaie'));
       }
     }
+
+    // Calendar & List Controls
+    document.getElementById('btnViewCal').addEventListener('click', () => { agendaViewMode = 'cal'; renderCrossAgenda(); });
+    document.getElementById('btnViewList').addEventListener('click', () => { agendaViewMode = 'list'; renderCrossAgenda(); });
+    document.getElementById('btnCalPrev').addEventListener('click', () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } selectedDayIso = ''; renderCrossAgenda(); });
+    document.getElementById('btnCalNext').addEventListener('click', () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } selectedDayIso = ''; renderCrossAgenda(); });
+    document.getElementById('btnCalToday').addEventListener('click', () => { calYear = new Date().getFullYear(); calMonth = new Date().getMonth(); selectedDayIso = todayIso(); renderCrossAgenda(); });
+    document.getElementById('btnCalShowMonth').addEventListener('click', () => { selectedDayIso = ''; renderCrossAgenda(); });
+    document.querySelectorAll('[data-hperiod]').forEach((b) => b.addEventListener('click', () => {
+      listPeriod = b.dataset.hperiod;
+      document.querySelectorAll('[data-hperiod]').forEach((x) => x.classList.toggle('active', x === b));
+      document.getElementById('hubCustomRange').classList.toggle('hidden', listPeriod !== 'custom');
+      if (listPeriod === 'custom' && !document.getElementById('inHubFrom').value) {
+        document.getElementById('inHubFrom').value = todayIso();
+        document.getElementById('inHubTo').value = addDaysIso(60);
+      }
+      renderCrossAgenda();
+    }));
+    ['inHubFrom', 'inHubTo'].forEach((id) => document.getElementById(id).addEventListener('change', renderCrossAgenda));
+
+    // ==================== VISUAL SPOTLIGHT GUIDED TOUR BY AURA ====================
+    const HUB_TOUR_STEPS = [
+      { sel: '#portalSwitch', title: 'Bascule en 1 clic sans reconnexion', body: 'Depuis cette barre, tu passes instantanément de la Vue Globale à JF Studio (Mannequin) ou au Studio Doré (Ongles) sans jamais retaper de mot de passe.', tip: 'Installe hub.html sur l’écran d’accueil iPhone pour avoir une seule application.' },
+      { sel: '#hubKpiWrap', title: 'Tes revenus combinés (masquables)', body: 'Cette zone additionne automatiquement ton net Mannequin/UGC et ton filet Ongles. Tu peux la masquer en un clic via le bouton juste au-dessus pour libérer l’écran.', tip: 'Ta préférence Masquer/Afficher est mémorisée automatiquement.' },
+      { sel: '#cardCrossAgenda', title: 'Calendrier croisé anti-conflits', body: 'Navigue de mois en mois, touche un jour précis ou passe en vue Liste (7 jours, mois, 3 mois ou période personnalisée). Les points noirs sont tes castings, les points dorés tes RDV ongles.', tip: 'Si un casting et des ongles tombent le même jour, la case s’encadre en rouge.' },
+      { sel: '#cardUnifiedAlerts', title: 'Priorités et relances unifiées', body: 'Toutes tes actions urgentes apparaissent ici : demandes RDV ongles en ligne, cachets impayés à 30 jours, agences à relancer à J+10 et marques Jimmy à J+7.', tip: 'Touche une alerte pour ouvrir directement le bon espace.' },
+      { sel: '#cardSpacesWrap', title: 'Accès direct aux espaces et sites publics', body: 'Ouvre tes espaces privés ou accède rapidement aux liens publics (Portfolio, Comp Card, Vitrine et page de réservation) à partager aux agences ou clientes.', tip: 'Les sites publics ne comportent aucun lien vers tes espaces privés.' }
+    ];
+    let tourActive = false, tourIdx = 0;
+
+    function startHubTour() {
+      document.getElementById('auraDrawerBg').classList.add('hidden');
+      if (activeHubView !== 'home') switchHubView('home');
+      if (kpisHidden) { kpisHidden = false; applyKpiVisibility(); }
+      tourIdx = 0;
+      tourActive = true;
+      document.getElementById('tourLayer').classList.remove('hidden');
+      showTourStep();
+    }
+    function closeTour() { tourActive = false; document.getElementById('tourLayer').classList.add('hidden'); }
+    function positionTour() {
+      const st = HUB_TOUR_STEPS[tourIdx]; if (!tourActive || !st) return;
+      const el = document.querySelector(st.sel), ring = document.getElementById('tourRing'), bcn = document.getElementById('tourBeacon'), card = document.getElementById('tourCard');
+      const vw = window.innerWidth, vh = window.innerHeight;
+      if (!el) { ring.style.display = 'none'; bcn.style.display = 'none'; card.style.left = '12px'; card.style.bottom = '16px'; card.style.top = 'auto'; return; }
+      const r = el.getBoundingClientRect(), pad = 6;
+      const rTop = Math.max(8, Math.min(vh - 140, r.top - pad)), rH = Math.min(r.height + pad * 2, vh * 0.44);
+      ring.style.display = 'block'; ring.style.left = Math.max(6, r.left - pad) + 'px'; ring.style.top = rTop + 'px'; ring.style.width = Math.min(vw - 12, r.width + pad * 2) + 'px'; ring.style.height = rH + 'px';
+      bcn.style.display = 'block'; bcn.style.top = Math.max(8, rTop > 36 ? rTop - 28 : rTop + 8) + 'px'; bcn.style.left = Math.min(vw - 140, Math.max(12, r.left + 8)) + 'px';
+      card.style.left = vw < 640 ? '12px' : Math.max(16, Math.min(vw - 386, r.left)) + 'px';
+      if (vh - (rTop + rH) > 220) { card.style.top = (rTop + rH + 12) + 'px'; card.style.bottom = 'auto'; }
+      else { card.style.top = 'auto'; card.style.bottom = '14px'; }
+    }
+    function showTourStep() {
+      const st = HUB_TOUR_STEPS[tourIdx]; if (!st) { closeTour(); return; }
+      document.getElementById('tourCounter').textContent = `${tourIdx + 1} / ${HUB_TOUR_STEPS.length}`;
+      document.getElementById('tourTitle').textContent = st.title;
+      document.getElementById('tourBody').textContent = st.body;
+      document.getElementById('tourTip').innerHTML = `<strong>Conseil Aura :</strong> ${esc(st.tip)}`;
+      document.getElementById('btnTourPrev').style.visibility = tourIdx === 0 ? 'hidden' : 'visible';
+      document.getElementById('btnTourNext').textContent = tourIdx === HUB_TOUR_STEPS.length - 1 ? 'Terminer' : 'Suivant';
+      const el = document.querySelector(st.sel);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      requestAnimationFrame(positionTour); setTimeout(positionTour, 320);
+    }
+    document.getElementById('btnOpenTour').addEventListener('click', startHubTour);
+    document.getElementById('btnAuraLaunchTour').addEventListener('click', startHubTour);
+    document.getElementById('btnCloseTour').addEventListener('click', closeTour);
+    document.getElementById('tourBackdrop').addEventListener('click', closeTour);
+    document.getElementById('btnTourPrev').addEventListener('click', () => { if (tourIdx > 0) { tourIdx--; showTourStep(); } });
+    document.getElementById('btnTourNext').addEventListener('click', () => { if (tourIdx < HUB_TOUR_STEPS.length - 1) { tourIdx++; showTourStep(); } else closeTour(); });
+    window.addEventListener('resize', () => { if (tourActive) positionTour(); });
+
+    // ==================== OFFLINE AURA HUB COACH ====================
+    function buildAuraReply(raw) {
+      const q = norm(raw);
+      const { mm, nm, conflicts, pendingBookings } = lastHubData;
+      const has = (arr) => arr.some((w) => q.includes(w));
+      if (has(['visite', 'tuto', 'guide', 'explique', 'comment fonctionne'])) {
+        setTimeout(() => startHubTour(), 250);
+        return { title: 'Visite guidée lancée', html: '<p>Je lance le parcours visuel étape par étape sur le Hub.</p>' };
+      }
+      if (has(['conflit', 'agenda', 'calendrier', 'double'])) {
+        if (!conflicts.length) return { title: 'Aucun conflit détecté', html: '<p>Aucun casting ou shooting ne chevauche tes RDV ongles sur les jours à venir. Tu peux aussi explorer le calendrier mois par mois.</p>' };
+        return { title: `${conflicts.length} conflit(s) à anticiper`, html: `<ul>${conflicts.map((c) => `<li><strong>${esc(fmtFrDate(c.date))}</strong> : ${esc(c.mList.join(', '))} vs ${c.nList.length} RDV ongles</li>`).join('')}</ul><p>Clique sur l’onglet <strong>Ongles</strong> pour décaler ces poses et libérer la journée.</p>` };
+      }
+      if (has(['fiscal', 'nf525', 'caisse', 'api', 'urssaf', 'tva', 'auto', 'micro'])) {
+        return {
+          title: 'Micro-entreprise et caisse certifiée (NF525)',
+          html: '<ul><li><strong>En micro-entreprise (franchise en base de TVA, art. 293 B CGI) :</strong> tu n’es <strong>pas obligée</strong> d’utiliser un logiciel de caisse certifié NF525 ni de brancher d’API tant que tu ne factures pas la TVA.</li><li><strong>Déclarations déjà prémâchées :</strong> l’onglet Fiscalité de Le Studio Doré calcule le montant exact à recopier sur autoentrepreneur.urssaf.fr, génère ton livre des recettes, tes factures PDF et ton Bilan 1 page.</li><li><strong>Côté Mannequin :</strong> les cachets d’agences sont salariés (case 1AJ pré-remplie aux impôts), séparés de tes factures UGC Micro.</li></ul>'
+        };
+      }
+      if (has(['meta', 'pub', '15', 'cliente', 'ongle', 'garde'])) {
+        return {
+          title: 'Acquérir 10 à 20 clientes à La Garde (0 € à 15 €)',
+          html: '<ul><li><strong>0 € :</strong> marrainage clientes actuelles (-5 € / -5 € sur 10 places), fiche Google Maps + avis 5 étoiles, 3 Reels avant/après géotagués La Garde et groupes locaux.</li><li><strong>Micro-test 15 € :</strong> 5 €/jour sur 3 jours (jeudi 17h à dimanche 21h), 1 seul Reel avant/après, rayon 6 km autour de La Garde, objectif Messages Instagram (DM). Une seule cliente rembourse 3 fois la mise.</li></ul>'
+        };
+      }
+      const mNet = mm ? mm.monthNet : 0, nNet = nm ? nm.monthNet : 0;
+      return {
+        title: 'Point global sur tes deux activités',
+        html: `<ul><li><strong>Net combiné estimé :</strong> ${fmtEur(Math.max(0, mNet) + Math.max(0, nNet))} / mois (Mannequin/UGC : ${fmtEur(mNet)} · Ongles : ${fmtEur(nNet)})</li><li><strong>Prospection Mannequin :</strong> ${mm ? mm.sentAg : 0}/16 agences · ${mm ? mm.sentBr : 0}/30 marques et studios</li><li><strong>Ongles :</strong> ${pendingBookings.length} demande(s) web en attente · ${conflicts.length} conflit(s) agenda</li></ul><p>Besoin d’un repère visuel ? Clique sur <strong>Visite guidée</strong> en haut de cette fenêtre.</p>`
+      };
+    }
+
+    function renderAuraMsgs() {
+      const box = document.getElementById('auraMsgs');
+      box.innerHTML = auraMessages.map((msg) => msg.role === 'user'
+        ? `<div style="align-self:flex-end; max-width:84%; background:var(--ink); color:#FFFFFF; padding:9px 13px; border-radius:16px 16px 4px 16px;">${esc(msg.text)}</div>`
+        : `<div style="align-self:flex-start; max-width:92%; background:#FFFFFF; border:1px solid var(--border); padding:11px 13px; border-radius:16px 16px 16px 4px; line-height:1.55;"><strong style="display:block; margin-bottom:4px;">${esc(msg.title || 'Aura')}</strong>${msg.html}</div>`
+      ).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    function askAura(text) {
+      const clean = String(text || '').trim(); if (!clean) return;
+      auraMessages.push({ role: 'user', text: clean });
+      const rep = buildAuraReply(clean);
+      auraMessages.push({ role: 'aura', title: rep.title, html: rep.html });
+      renderAuraMsgs();
+    }
+    document.getElementById('auraFab').addEventListener('click', () => {
+      if (auraMessages.length === 0) {
+        auraMessages.push({ role: 'aura', title: 'Bonjour, je suis Aura', html: '<p>Je supervise tes deux espaces (Mannequin et Ongles) même hors-ligne. Pose-moi une question ou clique sur <strong>Visite guidée</strong> pour découvrir chaque bloc du Hub avec repères visuels.</p>' });
+      }
+      renderAuraMsgs();
+      document.getElementById('auraDrawerBg').classList.remove('hidden');
+    });
+    document.getElementById('btnCloseAura').addEventListener('click', () => document.getElementById('auraDrawerBg').classList.add('hidden'));
+    document.getElementById('auraDrawerBg').addEventListener('click', (e) => { if (e.target.id === 'auraDrawerBg') document.getElementById('auraDrawerBg').classList.add('hidden'); });
+    document.querySelectorAll('[data-aura-q]').forEach((b) => b.addEventListener('click', () => askAura(b.dataset.auraQ)));
+    document.getElementById('auraForm').addEventListener('submit', (e) => { e.preventDefault(); const inp = document.getElementById('inAuraQ'); if (inp.value.trim()) { askAura(inp.value.trim()); inp.value = ''; } });
 
     async function bootHub(user) {
       if (!user || bootInFlight) return;
@@ -634,13 +1014,13 @@
         document.getElementById('userBadgeText').textContent = user.email;
         document.getElementById('lockScreen').classList.add('hidden');
         document.getElementById('hubApp').classList.remove('hidden');
+        document.getElementById('auraFab').classList.toggle('hidden', activeHubView !== 'home');
         await loadUnifiedHub(true);
       } finally {
         bootInFlight = false;
       }
     }
 
-    // Service Worker + Shared Supabase Auth (No Web Lock deadlock!)
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
@@ -682,6 +1062,8 @@
           document.getElementById('frameModel').src = 'about:blank';
           document.getElementById('frameNails').src = 'about:blank';
           document.getElementById('hubApp').classList.add('hidden');
+          document.getElementById('auraFab').classList.add('hidden');
+          document.getElementById('auraDrawerBg').classList.add('hidden');
           document.getElementById('lockScreen').classList.remove('hidden');
         }
       });
@@ -691,7 +1073,7 @@
       e.preventDefault();
       const email = document.getElementById('inEmail').value.trim(), password = document.getElementById('inPass').value;
       const errBox = document.getElementById('authErr'), okBox = document.getElementById('authOk'), btn = document.getElementById('btnLogin');
-      errBox.classList.add('hidden'); okBox.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Connexion…';
+      errBox.classList.add('hidden'); okBox.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Connexion...';
       try { const { data, error } = await sbClient.auth.signInWithPassword({ email, password }); if (error) throw error; await bootHub(data.user); }
       catch (err) { errBox.textContent = formatAuthError(err); errBox.classList.remove('hidden'); }
       finally { btn.disabled = false; btn.textContent = 'Ouvrir le Hub unifié'; }
@@ -700,13 +1082,13 @@
       const email = document.getElementById('inEmail').value.trim(), errBox = document.getElementById('authErr'), okBox = document.getElementById('authOk'), btn = document.getElementById('btnMagicLink');
       errBox.classList.add('hidden'); okBox.classList.add('hidden');
       if (!email) { errBox.textContent = 'Entre d’abord ton email privé ci-dessus.'; errBox.classList.remove('hidden'); return; }
-      btn.disabled = true; btn.textContent = 'Envoi du lien…';
+      btn.disabled = true; btn.textContent = 'Envoi du lien...';
       try {
         const { error } = await sbClient.auth.signInWithOtp({ email, options: { emailRedirectTo: cleanRedirectUrl(), shouldCreateUser: false } });
         if (error) throw error;
-        okBox.textContent = `Lien magique envoyé à ${email} ✓`; okBox.classList.remove('hidden');
+        okBox.textContent = `Lien magique envoyé à ${email}.`; okBox.classList.remove('hidden');
       } catch (err) { errBox.textContent = formatAuthError(err); errBox.classList.remove('hidden'); }
-      finally { btn.disabled = false; btn.textContent = '✨ Recevoir un lien magique (sans mot de passe)'; }
+      finally { btn.disabled = false; btn.textContent = 'Recevoir un lien magique (sans mot de passe)'; }
     });
     document.getElementById('btnForgot').addEventListener('click', async () => {
       const email = document.getElementById('inEmail').value.trim(), errBox = document.getElementById('authErr'), okBox = document.getElementById('authOk');
@@ -714,7 +1096,7 @@
       if (!email) { errBox.textContent = 'Entre d’abord ton email privé ci-dessus.'; errBox.classList.remove('hidden'); return; }
       const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: cleanRedirectUrl() });
       if (error) { errBox.textContent = formatAuthError(error); errBox.classList.remove('hidden'); }
-      else { okBox.textContent = `Lien de réinitialisation envoyé à ${email} ✓`; okBox.classList.remove('hidden'); }
+      else { okBox.textContent = `Lien de réinitialisation envoyé à ${email}.`; okBox.classList.remove('hidden'); }
     });
     document.getElementById('recoveryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -723,7 +1105,7 @@
       errBox.classList.add('hidden');
       if (p1.length < 8) { errBox.textContent = 'Minimum 8 caractères requis.'; errBox.classList.remove('hidden'); return; }
       if (p1 !== p2) { errBox.textContent = 'Les mots de passe ne correspondent pas.'; errBox.classList.remove('hidden'); return; }
-      btn.disabled = true; btn.textContent = 'Enregistrement…';
+      btn.disabled = true; btn.textContent = 'Enregistrement...';
       try {
         const { data, error } = await sbClient.auth.updateUser({ password: p1 }); if (error) throw error;
         pendingRecovery = false;
@@ -732,14 +1114,14 @@
         document.getElementById('lockLinksRow').classList.remove('hidden');
         e.target.reset();
         const user = (data && data.user) || (await sbClient.auth.getUser()).data.user;
-        if (user) { await bootHub(user); showToast('Mot de passe enregistré ✓'); }
+        if (user) { await bootHub(user); showToast('Mot de passe enregistré'); }
       } catch (err) { errBox.textContent = formatAuthError(err); errBox.classList.remove('hidden'); }
       finally { btn.disabled = false; btn.textContent = 'Enregistrer et entrer'; }
     });
     document.getElementById('btnRefreshHub').addEventListener('click', () => {
       if (activeHubView === 'home') loadUnifiedHub(false);
-      else if (activeHubView === 'model') { const fm = document.getElementById('frameModel'); fm.src = './studio.html?embed=1&r=' + Date.now(); showToast('JF Studio actualisé ✓'); }
-      else if (activeHubView === 'nails') { const fn = document.getElementById('frameNails'); fn.src = '../studio-dore-cockpit/?embed=1&r=' + Date.now(); showToast('Le Studio Doré actualisé ✓'); }
+      else if (activeHubView === 'model') { const fm = document.getElementById('frameModel'); fm.src = './studio.html?embed=1&r=' + Date.now(); showToast('JF Studio actualisé'); }
+      else if (activeHubView === 'nails') { const fn = document.getElementById('frameNails'); fn.src = '../studio-dore-cockpit/?embed=1&r=' + Date.now(); showToast('Le Studio Doré actualisé'); }
     });
     document.getElementById('btnSignOut').addEventListener('click', async () => {
       if (sbClient) await sbClient.auth.signOut();
@@ -748,6 +1130,8 @@
       document.getElementById('frameModel').src = 'about:blank';
       document.getElementById('frameNails').src = 'about:blank';
       document.getElementById('hubApp').classList.add('hidden');
+      document.getElementById('auraFab').classList.add('hidden');
+      document.getElementById('auraDrawerBg').classList.add('hidden');
       document.getElementById('lockScreen').classList.remove('hidden');
       showToast('Déconnecté en toute sécurité');
     });

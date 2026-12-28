@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="JF Studio" />
-  <title>JF Studio — Gestion Carrière Mannequin</title>
+  <title>JF Studio - Gestion Carrière Mannequin</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -51,6 +51,19 @@
     .hidden { display: none !important; }
     body.embedded-in-hub .hub-only-hide { display: none !important; }
     .tabular { font-variant-numeric: tabular-nums; }
+    .cal-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 12px; }
+    .cal-dow { text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 4px 0; }
+    .cal-cell { min-height: 50px; padding: 5px 4px; border-radius: 10px; border: 1px solid var(--border); background: #FCFBF9; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer; transition: 0.14s; font-family: inherit; color: var(--ink); }
+    .cal-cell:hover { background: var(--stone); }
+    .cal-cell.other-m { opacity: 0.38; }
+    .cal-cell.is-today { border-color: var(--gold); background: #FDF7EB; }
+    .cal-cell.is-selected { border: 2px solid var(--ink); background: #FFFFFF; }
+    .cal-num { font-size: 12px; font-weight: 600; line-height: 1; }
+    .cal-dots { display: flex; align-items: center; justify-content: center; gap: 3px; margin-top: 3px; }
+    .cal-dot-m { width: 7px; height: 7px; border-radius: 50%; background: #111111; }
+    .cal-dot-u { width: 7px; height: 7px; border-radius: 50%; background: #C59B57; }
+    .cal-cnt { font-size: 9.5px; font-weight: 700; color: var(--muted); }
 
     /* Auth Lock Screen */
     .lock-screen {
@@ -436,7 +449,7 @@
     #tourBeacon { position: fixed; pointer-events: none; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #FDF7EB; color: #8A6225; border: 1px solid #E5CFA8; box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
     #tourCard { position: fixed; background: #FFFFFF; border-radius: 22px; border-top: 3px solid var(--gold); padding: 16px 18px; width: calc(100vw - 24px); max-width: 370px; box-shadow: 0 22px 50px rgba(0,0,0,0.28); z-index: 78; }
 
-    /* Offline Companion AI « Aura » — Warm Cottony Golden Light Orb */
+    /* Offline Companion AI « Aura » - Warm Cottony Golden Light Orb */
     @keyframes auraFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
     @keyframes auraPulse { 0%, 100% { transform: scale(0.95); opacity: 0.72; } 50% { transform: scale(1.1); opacity: 1; } }
     .aura-fab {
@@ -537,11 +550,11 @@
         <div class="field"><label for="inEmail">Email privé</label><input id="inEmail" type="email" required autocomplete="email" placeholder="jade.frediani@gmail.com" class="input" /></div>
         <div class="field"><label for="inPass">Mot de passe</label><input id="inPass" type="password" required autocomplete="current-password" placeholder="••••••••" class="input" /></div>
         <button id="btnLogin" type="submit" class="btn-dark" style="width:100%; padding:12px;">Ouvrir mon espace privé</button>
-        <button id="btnMagicLink" type="button" class="btn-outline" style="width:100%; margin-top:8px; padding:10px; font-size:12px;">✨ Recevoir un lien magique (sans mot de passe)</button>
+        <button id="btnMagicLink" type="button" class="btn-outline" style="width:100%; margin-top:8px; padding:10px; font-size:12px;">Recevoir un lien magique (sans mot de passe)</button>
       </form>
       <form id="recoveryForm" class="hidden">
         <p style="font-size:12px; color:#3B3631; margin:0 0 12px; background:#FDF7EB; border:1px solid #E5CFA8; border-radius:10px; padding:10px;">
-          <strong>Lien validé ✓</strong> — Choisis maintenant ton mot de passe permanent (8 caractères minimum) pour te connecter en 2 secondes la prochaine fois.
+          <strong>Lien validé</strong> - Choisis maintenant ton mot de passe permanent (8 caractères minimum) pour te connecter en 2 secondes la prochaine fois.
         </p>
         <div class="field"><label for="inRecPass1">Nouveau mot de passe</label><input id="inRecPass1" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimum 8 caractères" class="input" /></div>
         <div class="field"><label for="inRecPass2">Confirmer le mot de passe</label><input id="inRecPass2" type="password" required minlength="8" autocomplete="new-password" placeholder="Répète le mot de passe" class="input" /></div>
@@ -566,11 +579,11 @@
           </div>
         </div>
         <div class="hdr-right">
-          <a href="./hub.html" class="btn-outline hub-only-hide" style="padding:6px 10px; font-size:11px; background:#111111; color:#F4DFB8; border-color:#111111;" title="Vue combinée Mannequin & Ongles">✦ Hub</a>
+          <a href="./hub.html" class="btn-outline hub-only-hide" style="padding:6px 10px; font-size:11px; background:#111111; color:#F4DFB8; border-color:#111111;" title="Vue combinée Mannequin & Ongles">Hub</a>
           <span id="syncPill" class="sync-pill"><span class="sync-dot"></span>Synchronisé</span>
           <button id="btnOpenTour" type="button" class="btn-outline" style="padding:6px 11px; font-size:11px; background:#FDF7EB; border-color:#E5CFA8; color:#8A6225;">? Guide</button>
           <a href="./index.html" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 10px; font-size:11px;">Site ↗</a>
-          <button id="btnOpenSettings" type="button" class="icon-btn" aria-label="Réglages" title="Réglages & sauvegardes">⚙</button>
+          <button id="btnOpenSettings" type="button" class="icon-btn" aria-label="Réglages" title="Réglages & sauvegardes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
         </div>
       </div>
     </header>
@@ -584,7 +597,11 @@
         <button type="button" class="dnav-btn" data-tab="checklist">Checklist &amp; Guide</button>
       </nav>
 
-      <!-- Top 4 Vital KPIs -->
+      <!-- Top 4 Vital KPIs (Toggleable) -->
+      <div id="kpiToolbar" class="no-print" style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+        <span style="font-size:10.5px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Indicateurs clés</span>
+        <button id="btnToggleKpis" type="button" class="btn-outline" style="padding:4px 11px; font-size:11px;">Masquer les indicateurs</button>
+      </div>
       <section id="topKpiSection" class="top-kpis no-print">
         <div class="kpi-card"><span class="kpi-label">Revenu du mois</span><strong id="kpiMonthRev" class="kpi-val tabular">0 €</strong><span id="kpiMonthSub" class="kpi-sub">Objectif : 2 200 €/m</span></div>
         <div class="kpi-card"><span class="kpi-label">Agences (16)</span><strong id="kpiAgencies" class="kpi-val tabular">0 / 16</strong><span id="kpiAgenciesSub" class="kpi-sub">0 signée</span></div>
@@ -606,10 +623,16 @@
           <div id="cardAgenda" class="card">
             <div class="card-head">
               <div>
-                <h3 class="font-serif">Agenda Castings &amp; Shootings</h3>
-                <p>Ajoute tes castings, options et tournages : export Calendrier iPhone (.ics) en 1 tap + note/facture PDF.</p>
+                <h3 class="font-serif">Calendrier Castings et Shootings</h3>
+                <p>Planifie tes castings, options et tournages sur le calendrier : export iPhone (.ics) en 1 clic et note/facture PDF.</p>
               </div>
-              <button id="btnToggleAddJob" type="button" class="btn-dark">+ Casting / Job</button>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <div class="pill-group">
+                  <button id="btnJobViewCal" type="button" class="pill-btn active">Calendrier</button>
+                  <button id="btnJobViewList" type="button" class="pill-btn">Liste</button>
+                </div>
+                <button id="btnToggleAddJob" type="button" class="btn-dark">+ Casting / Job</button>
+              </div>
             </div>
 
             <form id="addJobForm" class="form-grid hidden">
@@ -629,7 +652,7 @@
                   <option value="casting">Casting</option>
                   <option value="option">Option posée</option>
                   <option value="confirmed">Confirmé (à payer)</option>
-                  <option value="paid">Payé ✓</option>
+                  <option value="paid">Payé</option>
                 </select>
               </div>
               <div class="field" style="margin:0;"><label>Cachet brut / TTC (€)</label><input id="inJobFee" type="number" min="0" step="10" value="0" class="input tabular" /></div>
@@ -642,9 +665,37 @@
               </div>
             </form>
 
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
-              <div id="jobFilters" class="pill-group"></div>
-              <span id="jobsCountHint" style="font-size:11px; color:var(--muted);"></span>
+            <div id="jobCalWrap">
+              <div class="cal-bar">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <button id="btnJobCalPrev" type="button" class="btn-outline" style="padding:5px 10px;">&lsaquo;</button>
+                  <strong id="jobCalTitle" class="font-serif" style="font-size:20px; text-transform:capitalize; min-width:130px; text-align:center;"></strong>
+                  <button id="btnJobCalNext" type="button" class="btn-outline" style="padding:5px 10px;">&rsaquo;</button>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:11px; color:var(--muted);">
+                  <span style="display:inline-flex; align-items:center; gap:4px;"><span class="cal-dot-m"></span>Mannequin</span>
+                  <span style="display:inline-flex; align-items:center; gap:4px;"><span class="cal-dot-u"></span>UGC</span>
+                  <button id="btnJobCalToday" type="button" class="btn-outline" style="padding:4px 9px; font-size:11px;">Aujourd’hui</button>
+                </div>
+              </div>
+              <div id="jobCalGrid" class="cal-grid"></div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:10px;">
+                <strong id="jobCalSelLbl" style="font-size:12px;"></strong>
+                <div style="display:flex; gap:6px;">
+                  <button id="btnJobCalAllMonth" type="button" class="btn-outline hidden" style="padding:4px 9px; font-size:11px;">Tout le mois</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="jobListControls" class="hidden" style="margin-bottom:10px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+                <div id="jobFilters" class="pill-group"></div>
+                <span id="jobsCountHint" style="font-size:11px; color:var(--muted);"></span>
+              </div>
+              <div id="jobCustomRange" class="hidden" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:12px;">
+                <span>Du</span><input id="inJobFrom" type="date" class="input" style="width:auto; padding:6px 10px; font-size:12px;" />
+                <span>au</span><input id="inJobTo" type="date" class="input" style="width:auto; padding:6px 10px; font-size:12px;" />
+              </div>
             </div>
             <div id="jobsList" class="list-stack"></div>
           </div>
@@ -665,7 +716,7 @@
                   <option value="quarter">Ce trimestre</option>
                   <option value="year">Année en cours</option>
                 </select>
-                <button id="btnOpenBilanPdf" type="button" class="btn-outline" style="background:#FDF7EB; border-color:#DFC28C; color:#8A6225;">📄 Bilan PDF</button>
+                <button id="btnOpenBilanPdf" type="button" class="btn-outline" style="background:#FDF7EB; border-color:#DFC28C; color:#8A6225;">Bilan PDF</button>
                 <button id="btnExportComptaCsv" type="button" class="btn-dark">Pack CSV</button>
               </div>
             </div>
@@ -685,7 +736,7 @@
             </div>
             <form id="expForm" class="form-grid hidden">
               <div class="field" style="margin:0;"><label>Date</label><input id="inExpDate" type="date" required class="input" /></div>
-              <div class="field" style="margin:0;"><label>Libellé</label><input id="inExpLabel" required class="input" placeholder="ex. TGV Toulon–Paris A/R" /></div>
+              <div class="field" style="margin:0;"><label>Libellé</label><input id="inExpLabel" required class="input" placeholder="ex. TGV Toulon-Paris A/R" /></div>
               <div class="field" style="margin:0;"><label>Catégorie</label>
                 <select id="inExpCat" class="input">
                   <option value="TGV / Transport">TGV / Transport</option>
@@ -760,7 +811,7 @@
               <div class="item-row">
                 <div style="display:flex; justify-content:space-between;"><span>Cachet net moyen / jour (avec droits)</span><strong id="vSimFee" class="tabular">550 €/j</strong></div>
                 <input id="simAvgFee" type="range" min="300" max="1400" step="50" value="550" style="width:100%; accent-color:#111111;" />
-                <span style="font-size:11px; color:var(--muted);">E-shop 350–500 € · Pub/Mains 600–1 400 €+</span>
+                <span style="font-size:11px; color:var(--muted);">E-shop 350-500 € · Pub/Mains 600-1 400 €+</span>
               </div>
               <div class="item-row">
                 <div style="display:flex; justify-content:space-between;"><span>Vidéos UGC (à côté · / mois)</span><strong id="vSimUgc" class="tabular">2 vidéos/m</strong></div>
@@ -776,8 +827,8 @@
       <!-- ==================== TAB 2 : AGENCES (JADE) & MARQUES / UGC (BOOKING JIMMY) ==================== -->
       <section id="tab-agencies" class="tab-pane hidden no-print">
         <div class="mode-switch" role="tablist" style="margin-bottom:14px;">
-          <button id="btnOutreachAgencies" type="button" class="mode-btn active">🏛️ Agences Licenciées (16)</button>
-          <button id="btnOutreachBrands" type="button" class="mode-btn">✨ Marques &amp; UGC · Jimmy (16)</button>
+          <button id="btnOutreachAgencies" type="button" class="mode-btn active">Agences Licenciées (16)</button>
+          <button id="btnOutreachBrands" type="button" class="mode-btn">Marques &amp; UGC · Jimmy (16)</button>
         </div>
 
         <div id="paneAgenciesList">
@@ -824,10 +875,10 @@
             </div>
 
             <details style="margin-bottom:14px; background:#FDF7EB; border:1px solid #E5CFA8; border-radius:12px; padding:10px 13px; font-size:12px; color:#523D1C;">
-              <summary style="cursor:pointer; font-weight:700;">🛡️ Rappel légal Manager Bénévole &amp; Check-list Droits d’image (à garder sous les yeux)</summary>
+              <summary style="cursor:pointer; font-weight:700;">Rappel légal Manager Bénévole &amp; Check-list Droits d’image (à garder sous les yeux)</summary>
               <div style="margin-top:8px; line-height:1.55;">
-                • <strong>Rôle bénévole :</strong> Jimmy prospecte, négocie et relance gratuitement (0 commission, 0 facturation au nom de Jimmy — conforme art. L7123-11 Code du travail).<br/>
-                • <strong>Comment la marque paie Jade :</strong> pour un <strong>shooting mannequin</strong> → la marque embauche Jade directement en <strong>CDD d’usage</strong> (ou via son agence licenciée) ; pour un <strong>pack UGC</strong> → Jade facture en direct avec sa <strong>micro-entreprise</strong> (180–350 €/vidéo, pack 3 vidéos 600–900 €).<br/>
+                • <strong>Rôle bénévole :</strong> Jimmy prospecte, négocie et relance gratuitement (0 commission, 0 facturation au nom de Jimmy - conforme art. L7123-11 Code du travail).<br/>
+                • <strong>Comment la marque paie Jade :</strong> pour un <strong>shooting mannequin</strong> → la marque embauche Jade directement en <strong>CDD d’usage</strong> (ou via son agence licenciée) ; pour un <strong>pack UGC</strong> → Jade facture en direct avec sa <strong>micro-entreprise</strong> (180-350 €/vidéo, pack 3 vidéos 600-900 €).<br/>
                 • <strong>Check-list avant signature :</strong> toujours faire écrire <strong>durée</strong> (ex. 6 ou 12 mois) + <strong>territoire</strong> (France / Europe) + <strong>supports</strong> (organique vs Ads payantes). <em>Ne jamais céder « monde illimité tous supports » pour 300 € !</em>
               </div>
             </details>
@@ -876,8 +927,8 @@
           </div>
 
           <div class="mode-switch" role="tablist">
-            <button id="btnModeSelect" type="button" class="mode-btn active">📸 Choisir les photos</button>
-            <button id="btnModePreview" type="button" class="mode-btn">🪪 Aperçu Comp Card</button>
+            <button id="btnModeSelect" type="button" class="mode-btn active">Choisir les photos</button>
+            <button id="btnModePreview" type="button" class="mode-btn">Aperçu Comp Card</button>
           </div>
 
           <div id="ccViewSelect">
@@ -948,7 +999,7 @@
 
         <div class="card no-print">
           <details style="margin-bottom:14px;">
-            <summary style="cursor:pointer; font-size:13px; font-weight:600;">⚙ Options du site public (Nom d’agence &amp; Vidéo Self-Tape 30 s)</summary>
+            <summary style="cursor:pointer; font-size:13px; font-weight:600;">Réglages Options du site public (Nom d’agence &amp; Vidéo Self-Tape 30 s)</summary>
             <div class="form-grid" style="margin-top:12px; margin-bottom:0;">
               <div class="field" style="margin:0;"><label for="inAgencyLabel">Mention agence sur Comp Card</label><input id="inAgencyLabel" type="text" class="input" placeholder="Direct Booking (par défaut)" /></div>
               <div class="field" style="margin:0;"><label for="inSelfTapeUrl">Lien vidéo Self-Tape 30 s (YouTube / Vimeo / .mp4)</label><input id="inSelfTapeUrl" type="url" class="input" placeholder="https://www.youtube.com/watch?v=..." /></div>
@@ -957,11 +1008,11 @@
           <div class="publish-footer">
             <div>
               <strong style="font-size:13px; display:block;">Finaliser ta Comp Card</strong>
-              <span id="publishStatusHint" style="font-size:11px; color:var(--muted);">Synchronisée avec ton site public ✓</span>
+              <span id="publishStatusHint" style="font-size:11px; color:var(--muted);">Synchronisée avec ton site public</span>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button id="btnPrintCustom" type="button" class="btn-outline">🖨️ PDF sur-mesure</button>
-              <button id="btnPublishLive" type="button" class="btn-gold">✨ Publier sur mon site public</button>
+              <button id="btnPrintCustom" type="button" class="btn-outline">PDF sur-mesure</button>
+              <button id="btnPublishLive" type="button" class="btn-gold">Publier sur mon site public</button>
             </div>
           </div>
         </div>
@@ -971,13 +1022,13 @@
       <section id="tab-checklist" class="tab-pane hidden no-print">
         <div id="cardChecklist" class="card">
           <div class="card-head">
-            <div><h3 class="font-serif">Plan d’attaque 4 semaines</h3><p>Coche chaque étape réalisée — synchronisé entre iPhone et PC.</p></div>
+            <div><h3 class="font-serif">Plan d’attaque 4 semaines</h3><p>Coche chaque étape réalisée - synchronisé entre iPhone et PC.</p></div>
             <span id="checkProgressPill" class="tag tag-dark">0 / 8 faits</span>
           </div>
           <div id="checklistBox" class="list-stack"></div>
         </div>
         <div class="card champagne">
-          <div class="card-head"><div><h3 class="font-serif">🎬 Fiche Réalisateur : Séance 30 min chrono (Jimmy &amp; Jade)</h3><p>À ouvrir sur l’iPhone pendant la séance : 0 matériel, lumière fenêtre (10h–16h), mur uni clair, objectif arrière <strong>1×</strong> (jamais 0.5× ni mode Portrait).</p></div></div>
+          <div class="card-head"><div><h3 class="font-serif">Fiche Réalisateur : Séance 30 min chrono (Jimmy &amp; Jade)</h3><p>À ouvrir sur l’iPhone pendant la séance : 0 matériel, lumière fenêtre (10h-16h), mur uni clair, objectif arrière <strong>1×</strong> (jamais 0.5× ni mode Portrait).</p></div></div>
           <div class="list-stack" style="font-size:12.5px; line-height:1.6;">
             <div class="item-row"><strong>00:00 → 08:00 · 2 Polas En pied + Duo visage</strong><p style="margin:0; color:#3B3631;">Débardeur noir/blanc ajusté + jean slim, pieds nus, 0 maquillage, 0 bijou. <strong>Astuce 1m70 :</strong> tiens l’iPhone à hauteur de la taille (~1 m du sol, jamais en plongée !). Fais : 1) En pied face cheveux lâchés · 2) En pied profil 90° cheveux attachés · 3) Visage face neutre + sourire dans la même lumière.</p></div>
             <div class="item-row"><strong>08:00 → 16:00 · 3 Plans Mains &amp; Bijoux (niche Simply Body Parts)</strong><p style="margin:0; color:#3B3631;">Ongles nus/nude impeccables, lin beige près de la fenêtre : 1) <strong>Main gauche seule</strong> (100 % vierge) · 2) <strong>2 mains ensemble</strong> (bagues fines dorées ou flacon neutre) · 3) <strong>Vidéo 10 s</strong> rotation lente dos → paumes.</p></div>
@@ -988,10 +1039,10 @@
         <div class="card">
           <div class="card-head"><div><h3 class="font-serif">Scripts Self-Tape 30 s, Polas &amp; Contrats</h3><p>Tout ce qu’il faut garder sous la main avant un tournage ou une signature.</p></div></div>
           <div class="list-stack" style="font-size:12.5px; line-height:1.65;">
-            <div class="item-row"><strong>🎥 Self-Tape 30 s — Français</strong><p style="margin:0; color:#3B3631;">« Bonjour, je m’appelle Jade Frediani, j’ai 27 ans et je mesure 1m70 pour une taille 34. Je suis basée dans le Sud de la France, dans le Var, et je me déplace très facilement sur Marseille, Nice, Monaco et Paris. Je travaille principalement en publicité, beauté, bijoux et e-commerce. » <em>(Sourire → profil gauche → profil droit → montrer les 2 mains 3 s → « Merci et à très vite ! »)</em></p></div>
-            <div class="item-row"><strong>🎥 Self-Tape 30 s — English</strong><p style="margin:0; color:#3B3631;">“Hi, I’m Jade Frediani, I’m 27 years old, 170 cm — 5'7" — size 34 French / XS. I’m based in the South of France, near Provence and the Riviera, and regularly available in Paris and across Europe for commercial, beauty, jewelry and e-commerce bookings.” <em>(Smile → profiles → hands 3 s → “Thank you, hope to work with you soon!”)</em></p></div>
-            <div class="item-row"><strong>📸 Les 6 Polas (iPhone arrière 1×, fenêtre, zéro filtre)</strong><p style="margin:0; color:#3B3631;">1) Portrait face neutre · 2) Portrait souriant · 3) Profil cheveux attachés · 4) <strong>En pied face</strong> (tête aux pieds) · 5) <strong>En pied profil</strong> · 6) <strong>2 gros plans Mains &amp; Bijoux</strong> sur lin beige.</p></div>
-            <div class="item-row"><strong>🛡️ Règles Contrats &amp; Anti-Arnaques (France)</strong><p style="margin:0; color:#3B3631;">• <strong>0 € à payer</strong> pour entrer en agence (licence DREETS obligatoire). • Privilégier la <strong>non-exclusivité régionale</strong> (ex. 1 agence PACA + 1 Paris + 1 Mains). • Vérifier toujours <strong>durée + territoires + supports</strong> des droits d’image avant de signer.</p></div>
+            <div class="item-row"><strong>Self-Tape 30 s - Français</strong><p style="margin:0; color:#3B3631;">« Bonjour, je m’appelle Jade Frediani, j’ai 27 ans et je mesure 1m70 pour une taille 34. Je suis basée dans le Sud de la France, dans le Var, et je me déplace très facilement sur Marseille, Nice, Monaco et Paris. Je travaille principalement en publicité, beauté, bijoux et e-commerce. » <em>(Sourire → profil gauche → profil droit → montrer les 2 mains 3 s → « Merci et à très vite ! »)</em></p></div>
+            <div class="item-row"><strong>Self-Tape 30 s - English</strong><p style="margin:0; color:#3B3631;">“Hi, I’m Jade Frediani, I’m 27 years old, 170 cm - 5'7" - size 34 French / XS. I’m based in the South of France, near Provence and the Riviera, and regularly available in Paris and across Europe for commercial, beauty, jewelry and e-commerce bookings.” <em>(Smile → profiles → hands 3 s → “Thank you, hope to work with you soon!”)</em></p></div>
+            <div class="item-row"><strong>Les 6 Polas (iPhone arrière 1×, fenêtre, zéro filtre)</strong><p style="margin:0; color:#3B3631;">1) Portrait face neutre · 2) Portrait souriant · 3) Profil cheveux attachés · 4) <strong>En pied face</strong> (tête aux pieds) · 5) <strong>En pied profil</strong> · 6) <strong>2 gros plans Mains &amp; Bijoux</strong> sur lin beige.</p></div>
+            <div class="item-row"><strong>Règles Contrats &amp; Anti-Arnaques (France)</strong><p style="margin:0; color:#3B3631;">• <strong>0 € à payer</strong> pour entrer en agence (licence DREETS obligatoire). • Privilégier la <strong>non-exclusivité régionale</strong> (ex. 1 agence PACA + 1 Paris + 1 Mains). • Vérifier toujours <strong>durée + territoires + supports</strong> des droits d’image avant de signer.</p></div>
           </div>
         </div>
       </section>
@@ -1027,7 +1078,7 @@
             <div><h3 class="font-serif" style="color:#FAF7F2;">Guide, Indépendance &amp; Compte</h3><p>Exporte toutes tes données en JSON, lance la visite guidée complète ou déconnecte-toi.</p></div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button id="btnStartFullTour" type="button" class="btn-gold">✨ Visite guidée complète</button>
+            <button id="btnStartFullTour" type="button" class="btn-gold">Visite guidée complète</button>
             <button id="btnExportJson" type="button" class="btn-outline" style="background:rgba(255,255,255,0.12); color:#FAF7F2; border-color:rgba(255,255,255,0.22);">Sauvegarde JSON</button>
             <label class="btn-outline" style="background:rgba(255,255,255,0.12); color:#FAF7F2; border-color:rgba(255,255,255,0.22);">Restaurer JSON<input id="inImportJson" type="file" accept="application/json" class="hidden" /></label>
             <a href="./compcard.html" target="_blank" rel="noopener" class="btn-outline" style="background:rgba(255,255,255,0.12); color:#FAF7F2; border-color:rgba(255,255,255,0.22);">Comp Card publique ↗</a>
@@ -1046,7 +1097,7 @@
     </nav>
   </div>
 
-  <!-- COMPANION AI « AURA · COACH MANNEQUIN » (100% OFFLINE — HIDDEN WHEN LOGGED OUT!) -->
+  <!-- COMPANION AI « AURA · COACH MANNEQUIN » (100% OFFLINE - HIDDEN WHEN LOGGED OUT!) -->
   <button id="auraFab" type="button" aria-label="Ouvrir Aura, ta coach carrière hors-ligne" class="aura-fab hidden no-print">
     <span class="aura-halo"></span>
     <span class="aura-core">
@@ -1065,7 +1116,7 @@
           <div style="display:flex; align-items:center; gap:6px;"><strong class="font-serif" style="font-size:21px;">Aura · Coach Mannequin</strong><span class="tag tag-ok">100 % hors-ligne</span></div>
           <span id="auraPulse" style="font-size:11px; color:var(--muted);">Connectée à tes chiffres carrière</span>
         </div>
-        <button id="btnCloseAura" type="button" class="btn-outline" style="padding:5px 10px;">✕</button>
+        <button id="btnCloseAura" type="button" class="btn-outline" style="padding:5px 10px;">&times;</button>
       </div>
       <div id="auraMsgs" class="aura-msgs"></div>
       <div class="aura-chips">
@@ -1089,11 +1140,11 @@
   <div id="tourLayer" class="hidden no-print">
     <div id="tourBackdrop"></div>
     <div id="tourRing"></div>
-    <div id="tourBeacon">Regarde ici ✨</div>
+    <div id="tourBeacon">Regarde ici </div>
     <div id="tourCard">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
         <div style="display:flex; gap:6px; align-items:center;"><span id="tourBadge" class="tag tag-warn"></span><span id="tourCounter" style="font-size:11px; color:var(--muted);"></span></div>
-        <button id="btnCloseTour" type="button" class="btn-outline" style="padding:4px 9px;">✕</button>
+        <button id="btnCloseTour" type="button" class="btn-outline" style="padding:4px 9px;">&times;</button>
       </div>
       <div style="display:flex; gap:6px; margin-bottom:10px;">
         <button id="btnTourPage" type="button" class="pill-btn active">Cette page</button>
@@ -1114,8 +1165,8 @@
     <div class="fs-top">
       <div><strong id="fsCounter" style="font-size:13px;">Photo 1 / 21</strong><span id="fsTag" style="font-size:11px; color:#C59B57; margin-left:8px;"></span></div>
       <div style="display:flex; gap:8px;">
-        <button id="btnFsToPreview" type="button" class="btn-outline" style="background:rgba(255,255,255,0.1); color:#FFFFFF; border-color:rgba(255,255,255,0.25); padding:6px 12px; font-size:11px;">🪪 Aperçu carte</button>
-        <button id="btnFsClose" type="button" class="btn-outline" style="background:rgba(255,255,255,0.12); color:#FFFFFF; border-color:transparent; padding:6px 11px;">✕</button>
+        <button id="btnFsToPreview" type="button" class="btn-outline" style="background:rgba(255,255,255,0.1); color:#FFFFFF; border-color:rgba(255,255,255,0.25); padding:6px 12px; font-size:11px;">Aperçu carte</button>
+        <button id="btnFsClose" type="button" class="btn-outline" style="background:rgba(255,255,255,0.12); color:#FFFFFF; border-color:transparent; padding:6px 11px;">&times;</button>
       </div>
     </div>
     <div id="fsSlotRow" class="fs-slot-row"></div>
@@ -1135,7 +1186,7 @@
         </div>
       </div>
       <div class="fs-actions">
-        <button id="btnFsSelect" type="button" class="btn-gold" style="padding:12px 16px; font-size:13px;">✓ Choisir pour Recto</button>
+        <button id="btnFsSelect" type="button" class="btn-gold" style="padding:12px 16px; font-size:13px;">Choisir pour Recto</button>
         <button id="btnFsNextSlot" type="button" class="btn-outline" style="background:rgba(255,255,255,0.12); color:#FFFFFF; border-color:rgba(255,255,255,0.22);">Case suiv. →</button>
       </div>
     </div>
@@ -1146,21 +1197,21 @@
     <div class="modal-box">
       <div class="modal-head">
         <div><strong id="emAgencyTitle" style="font-size:16px; display:block;">Email candidature</strong><span id="emSubtitle" style="font-size:11px; color:var(--muted);">Brouillon sur-mesure modifiable avant Gmail</span></div>
-        <button id="btnCloseEmailModal" type="button" class="btn-outline" style="padding:5px 10px;">✕</button>
+        <button id="btnCloseEmailModal" type="button" class="btn-outline" style="padding:5px 10px;">&times;</button>
       </div>
       <div class="modal-body">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:11px;">
           <span style="font-size:11px; color:var(--muted); font-weight:600;">Version :</span>
           <div id="emTplAgencies" class="pill-group">
-            <button type="button" class="pill-btn active" data-em-tpl="custom">✨ Sur-mesure</button>
+            <button type="button" class="pill-btn active" data-em-tpl="custom">Sur-mesure</button>
             <button type="button" class="pill-btn" data-em-tpl="followup">Relance J+10</button>
             <button type="button" class="pill-btn" data-em-tpl="en">Version EN</button>
           </div>
           <div id="emTplBrands" class="pill-group hidden">
-            <button type="button" class="pill-btn active" data-br-tpl="shoot">📸 Shooting / E-Shop</button>
-            <button type="button" class="pill-btn" data-br-tpl="studio">🎥 Studio / Prod / Casting</button>
-            <button type="button" class="pill-btn" data-br-tpl="hands">💍 Mains &amp; Bijoux</button>
-            <button type="button" class="pill-btn" data-br-tpl="ugc">🎬 Pack UGC</button>
+            <button type="button" class="pill-btn active" data-br-tpl="shoot">Shooting / E-Shop</button>
+            <button type="button" class="pill-btn" data-br-tpl="studio">Studio / Prod / Casting</button>
+            <button type="button" class="pill-btn" data-br-tpl="hands">Mains &amp; Bijoux</button>
+            <button type="button" class="pill-btn" data-br-tpl="ugc">Pack UGC</button>
             <button type="button" class="pill-btn" data-br-tpl="followup">Relance J+7</button>
           </div>
         </div>
@@ -1168,7 +1219,7 @@
         <div class="field"><label for="inEmTo">Destinataire (Email)</label><input id="inEmTo" type="email" class="input" placeholder="casting@agence.fr" /></div>
         <div class="field"><label for="inEmSubject">Objet</label><input id="inEmSubject" type="text" class="input" /></div>
         <div class="field" style="margin-bottom:8px;"><label for="inEmBody">Message</label><textarea id="inEmBody" rows="9" class="input" style="line-height:1.5; resize:vertical;"></textarea></div>
-        <div id="emAttachTip" style="font-size:11px; color:var(--muted); background:var(--stone); padding:9px 11px; border-radius:10px;">📎 <strong>Rappel :</strong> joins ta <strong>Comp Card PDF</strong> + tes <strong>4 Polas JPEG</strong> (&lt; 4 Mo) une fois Gmail ouvert.</div>
+        <div id="emAttachTip" style="font-size:11px; color:var(--muted); background:var(--stone); padding:9px 11px; border-radius:10px;"><strong>Rappel :</strong> joins ta <strong>Comp Card PDF</strong> + tes <strong>4 Polas JPEG</strong> (&lt; 4 Mo) une fois Gmail ouvert.</div>
       </div>
       <div class="modal-foot">
         <button id="btnCopyEmDraft" type="button" class="btn-outline">Copier</button>
@@ -1183,7 +1234,7 @@
   <!-- CONFIRMATION POP-UP BEFORE GMAIL -->
   <div id="confirmSendModal" class="modal-bg hidden no-print" style="z-index:92;" role="dialog" aria-modal="true">
     <div class="modal-box" style="max-width:420px;">
-      <div class="modal-head"><strong style="font-size:16px;">Confirmer l’envoi</strong><button id="btnCloseConfirmSend" type="button" class="btn-outline" style="padding:5px 10px;">✕</button></div>
+      <div class="modal-head"><strong style="font-size:16px;">Confirmer l’envoi</strong><button id="btnCloseConfirmSend" type="button" class="btn-outline" style="padding:5px 10px;">&times;</button></div>
       <div class="modal-body" style="font-size:13px; line-height:1.6;">
         <p id="confirmSendSummary" style="margin:0 0 10px;"></p>
         <p id="confirmSendHint" style="margin:0; font-size:12px; color:var(--muted);">Cela sauvegarde ton mail corrigé, passe le contact en <strong>« Envoyée »</strong> et ouvre ton brouillon dans Gmail.</p>
@@ -1191,7 +1242,7 @@
       <div class="modal-foot" style="justify-content:flex-end;">
         <button id="btnCancelConfirmSend" type="button" class="btn-outline">Annuler</button>
         <button id="btnConfirmOpenMailApp" type="button" class="btn-outline">Mail iPhone</button>
-        <button id="btnConfirmOpenGmail" type="button" class="btn-dark">Oui, ouvrir Gmail ✓</button>
+        <button id="btnConfirmOpenGmail" type="button" class="btn-dark">Oui, ouvrir Gmail</button>
       </div>
     </div>
   </div>
@@ -1199,7 +1250,7 @@
   <!-- PRINTABLE NOTE / FACTURE PDF MODAL -->
   <div id="invoiceModal" class="modal-bg hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <div class="modal-head no-print"><strong style="font-size:16px;">Note / Facture PDF</strong><button id="btnCloseInvoiceModal" type="button" class="btn-outline" style="padding:5px 10px;">✕</button></div>
+      <div class="modal-head no-print"><strong style="font-size:16px;">Note / Facture PDF</strong><button id="btnCloseInvoiceModal" type="button" class="btn-outline" style="padding:5px 10px;">&times;</button></div>
       <div class="modal-body"><div id="invoicePrintSheet" style="background:#FFFFFF; padding:18px; border:1px solid var(--border); border-radius:14px; font-size:12px;"></div></div>
       <div class="modal-foot no-print">
         <span style="font-size:11px; color:var(--muted);">Choisis « Enregistrer en PDF » dans l’impression.</span>
@@ -1211,7 +1262,7 @@
   <!-- PRINTABLE 1-PAGE BILAN PDF MODAL -->
   <div id="bilanModal" class="modal-bg hidden" role="dialog" aria-modal="true">
     <div class="modal-box" style="max-width:680px;">
-      <div class="modal-head no-print"><strong style="font-size:16px;">Bilan Carrière Mannequin · 1 page A4</strong><button id="btnCloseBilanModal" type="button" class="btn-outline" style="padding:5px 10px;">✕</button></div>
+      <div class="modal-head no-print"><strong style="font-size:16px;">Bilan Carrière Mannequin · 1 page A4</strong><button id="btnCloseBilanModal" type="button" class="btn-outline" style="padding:5px 10px;">&times;</button></div>
       <div class="modal-body"><div id="bilanPrintSheet" style="background:#FFFFFF; padding:18px; border:1px solid var(--border); border-radius:14px; font-size:12px;"></div></div>
       <div class="modal-foot no-print">
         <button id="btnCopyBilan" type="button" class="btn-outline">Copier synthèse</button>
@@ -1262,46 +1313,46 @@
       { id: 'ag_sud', name: 'Sud Agence Models', email: 'contact@sudagencemodels.com', city: 'Marseille / PACA', wave: 'paca', url: 'https://sudagencemodels.com/contact', spec: 'SYNAM · Publicité, catalogues & productions Sud de la France', status: 'todo', sentDate: '', notes: '' },
       { id: 'ag_graine', name: 'Une Graine de Mode', email: '', city: 'Nice (06)', wave: 'paca', url: '', spec: 'Prêt-à-porter, lookbooks & créateurs Côte d’Azur (11 rue de Dijon, Nice)', status: 'todo', sentDate: '', notes: '' },
       { id: 'ag_passions', name: 'Passions Productions', email: '', city: 'Marseille (13)', wave: 'paca', url: '', spec: 'Castings publicité TV, digital & audiovisuel PACA (Marseille)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_people', name: 'Agence People (People of Publicity)', email: 'booking@people.fr', city: 'Paris', wave: 'paris', url: 'https://www.people.fr/candidature', spec: 'Référence Pub TV / Print / Digital · 1m70 commercial (tranche 22–30 ans)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_mademoiselle', name: 'Mademoiselle Agency', email: 'info@mademoiselleagency.fr', city: 'Paris (8e)', wave: 'paris', url: 'https://www.mademoiselleagency.fr/become-a-model/', spec: 'Prêt-à-porter, beauté & éditorial — exige 2 photos < 1 Mo (en pied + visage face)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_people', name: 'Agence People (People of Publicity)', email: 'booking@people.fr', city: 'Paris', wave: 'paris', url: 'https://www.people.fr/candidature', spec: 'Référence Pub TV / Print / Digital · 1m70 commercial (tranche 22-30 ans)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_mademoiselle', name: 'Mademoiselle Agency', email: 'info@mademoiselleagency.fr', city: 'Paris (8e)', wave: 'paris', url: 'https://www.mademoiselleagency.fr/become-a-model/', spec: 'Prêt-à-porter, beauté & éditorial - exige 2 photos < 1 Mo (en pied + visage face)', status: 'todo', sentDate: '', notes: '' },
       { id: 'ag_metro', name: 'Metropolitan Models (Commercial)', email: 'contact@metropolitanmodels.com', city: 'Paris', wave: 'paris', url: 'https://www.metropolitanmodels.com/become/', spec: 'SYNAM · Viser explicitement le pôle Commercial / Beauté / Advertising', status: 'todo', sentDate: '', notes: '' },
       { id: 'ag_crystal', name: 'Crystal Models', email: 'info@crystal-models.com', city: 'Paris', wave: 'paris', url: 'https://www.crystal-models.com/contact', spec: 'SYNAM · Mode commerciale, beauté, bijoux & bridal (depuis 1984)', status: 'todo', sentDate: '', notes: '' },
       { id: 'ag_vip', name: 'VIP Models', email: '', city: 'Paris / Lyon / Toulouse', wave: 'paris', url: 'https://www.vipmodels.fr/fr/candidature/', spec: 'SYNAM · Commercial, e-commerce, catalogues & fitting 34 FR (formulaire site)', status: 'todo', sentDate: '', notes: '' },
       { id: 'ag_apparence', name: 'Apparence Agency', email: 'casting@apparence.fr', city: 'Paris / Lyon / Bordeaux', wave: 'paris', url: 'https://www.apparence.fr', spec: 'SYNAM · Commercial, beauté & e-shop national (email direct vérifié)', status: 'todo', sentDate: '', notes: '' },
       { id: 'ag_wanted', name: 'Wanted Models', email: 'candidats3@wantedmodels.com', city: 'Paris (3e)', wave: 'paris', url: 'https://wantedmodels.com/apply', spec: 'Profils expressifs, éditorial & commercial hors critères podium', status: 'todo', sentDate: '', notes: '' },
       { id: 'ag_karin', name: 'Karin Models (Beauté / Visage)', email: 'info@karinmodelsparis.com', city: 'Paris', wave: 'paris', url: 'https://www.karinmodelsparis.com', spec: 'SYNAM · Cibler Beauté/Skincare (demande 2 portraits + 2 en pied sans maquillage)', status: 'todo', sentDate: '', notes: '' },
-      { id: 'ag_lilim', name: 'Lili M Agency', email: '', city: 'Nantes / National', wave: 'paris', url: 'https://www.lilim.fr/participez-au-prochain-casting/', spec: 'SYNAM · E-commerce & catalogues nationaux (formulaire JPG 50 Ko–3 Mo)', status: 'todo', sentDate: '', notes: '' },
+      { id: 'ag_lilim', name: 'Lili M Agency', email: '', city: 'Nantes / National', wave: 'paris', url: 'https://www.lilim.fr/participez-au-prochain-casting/', spec: 'SYNAM · E-commerce & catalogues nationaux (formulaire JPG 50 Ko-3 Mo)', status: 'todo', sentDate: '', notes: '' },
       { id: 'ag_bodyparts', name: 'Simply Body Parts', email: 'casting@simplybodyparts.com', city: 'Paris / Europe', wave: 'hands', url: 'https://www.simplybodyparts.com', spec: 'Niche Mannequin Mains, Joaillerie, Parfums & Luxe (0 critère de taille)', status: 'todo', sentDate: '', notes: '' },
       { id: 'ag_castprod', name: 'Castprod & Neocasting', email: '', city: 'France (en ligne)', wave: 'platforms', url: 'https://www.castprod.com', spec: 'Plateformes gratuites de castings pub & silhouettes vérifiés (réponse directe)', status: 'todo', sentDate: '', notes: '' }
     ];
 
     const DEFAULT_BRANDS = [
-      { id: 'br_posidonie', name: 'Posidonie', email: 'hello@posidonie.io', city: 'Toulon (83 · 10 min)', cat: 'paca', angle: 'shoot', url: 'https://www.posidonie.io', spec: 'Maillots de bain écoresponsables basés à Toulon — 0 frais de déplacement, fit Calzedonia', hook: 'Jade réside à La Garde à 10 minutes de votre atelier toulonnais : zéro frais de déplacement pour vos shootings maillots & lookbooks bord de mer.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_amvintage', name: 'American Vintage', email: 'customerservice@am-vintage.com', city: 'Signes (83 · 25 min)', cat: 'paca', angle: 'shoot', url: 'https://www.americanvintage-store.com', spec: 'Siège mondial dans le Var (Signes) — e-shop, fitting 34 FR & campagnes solaires', hook: 'Basée dans le Var à 25 minutes de votre siège de Signes, Jade correspond parfaitement à votre univers naturel et à vos besoins e-shop / fitting taille 34 FR.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_gas', name: 'Gas Bijoux', email: 'service@gasbijoux.fr', city: 'Marseille (13)', cat: 'paca', angle: 'hands', url: 'https://gasbijoux.com', spec: 'Maison emblématique de haute fantaisie solaire marseillaise — visage + mains bijoux', hook: 'Basée dans le Var (véhiculée sur Marseille sans frais), Jade allie un visage méditerranéen solaire (réf. Cluse, L’Oréal Paris) et des mains impeccables pour vos gros plans bijoux.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_beliza', name: 'Beliza Swimwear', email: 'contact@beliza.fr', city: 'Marseille / Aix (13)', cat: 'paca', angle: 'shoot', url: 'https://www.beliza.fr', spec: 'Maillots de bain haut de gamme Provence — shootings Riviera & lookbooks été', hook: 'Basée dans le Var et véhiculée sur Marseille/Aix/Côte d’Azur, Jade a déjà shooté pour Calzedonia et incarne naturellement l’allure solaire Riviera (1m70 · 34 FR).', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_sessun', name: 'Sessùn', email: 'hello@sessun.com', city: 'Marseille (13)', cat: 'paca', angle: 'shoot', url: 'https://www.sessun.com', spec: 'Prêt-à-porter marseillais & collection Mariage (Sessùn Oui) — e-shop + bridal', hook: 'Basée à moins d’une heure de votre siège marseillais, Jade combine e-shop taille 34 FR et solide expérience Bridal (Vanessa Sposi Paris) idéale pour Sessùn & Sessùn Oui.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_cortese', name: 'Mélissa Cortese Joaillerie', email: 'contact@melissacortese-joaillerie.com', city: 'Marseille (13)', cat: 'paca', angle: 'hands', url: 'https://melissacortese-joaillerie.com', spec: 'Joaillerie sur-mesure à Marseille — gros plans mains & bagues lumière naturelle', hook: 'Proche de votre atelier marseillais, Jade est à la fois mannequin (Cluse) et prothésiste ongulaire : ses mains et ongles sont en permanence prêts pour des macro-plans joaillerie.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_louyetu', name: 'LÕU.YETU', email: 'bonjour@louyetu.fr', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://www.louyetu.fr', spec: 'Bijoux dorés à l’or fin 18k — très fort besoin shootings mains, portraits & UGC', hook: 'Jade a déjà posé pour Cluse et est experte en soin des ongles naturels : elle réunit le portrait lumineux et les gros plans mains parfaits pour mettre en valeur vos accumulations dorées.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_zag', name: 'ZAG Bijoux', email: 'sandra@zagbijoux.fr', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://www.zagbijoux.fr', spec: 'Bijoux acier doré — contact presse/commercial direct vérifié (sandra@)', hook: 'Avec son univers solaire méditerranéen (Cluse, Calzedonia) et ses mains parfaitement soignées (prothésiste ongulaire), Jade serait une ambassadrice idéale pour vos prochains visuels bijoux et contenus UGC.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_bangleup', name: 'Bangle Up', email: 'marketing@bangle-up.com', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://www.bangle-up.com', spec: 'Joncs & bijoux émaillés français — contact marketing direct vérifié', hook: 'Votre esthétique solaire et colorée résonne à 100 % avec l’univers de Jade (Var/Paris, réf. Cluse & L’Oréal Paris) — idéale pour vos shootings poignets/mains et packs UGC.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_amaya', name: 'L’Atelier d’Amaya', email: 'contact@latelierdamaya.com', city: 'Bordeaux / France', cat: 'jewelry', angle: 'hands', url: 'https://atelier-amaya.com', spec: 'Bijoux plaqué or & argent — fort volume close-up mains, bagues & bracelets', hook: 'Mannequin bijoux/beauté (Cluse) et spécialiste des ongles naturels, Jade possède une main gauche 100 % vierge et une gestuelle très élégante pour sublimer vos créations en photo comme en vidéo.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_louisedamas', name: 'Louise Damas', email: 'bonjour@louisedamas.fr', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://louisedamas.fr', spec: 'Bijoux faits main à Paris — esthétique douce, lumineuse et intemporelle', hook: 'La douceur éditoriale de Jade (yeux verts, lumière naturelle, campagnes Vanessa Sposi Paris & Cluse) s’accorde particulièrement bien avec l’univers délicat de vos collections.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_aglaia', name: 'Aglaia Paris', email: 'hello@aglaiaco.com', city: 'Paris / France', cat: 'jewelry', angle: 'ugc', url: 'https://aglaiaco.com', spec: 'Bijoux or fin 24k — shootings bijoux & vidéos courtes produits', hook: 'Entre ses campagnes bijoux (Cluse) et sa maîtrise professionnelle des ongles/mains, Jade produit aussi des vidéos UGC haut de gamme en lumière naturelle du Sud pour sublimer vos pièces.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_manucurist', name: 'Manucurist', email: 'affiliation@manucurist.com', city: 'Paris / France', cat: 'beauty', angle: 'hands', url: 'https://www.manucurist.com', spec: 'MATCH ULTIME · Vernis & soins ongles green — Jade est mannequin + prothésiste ongulaire !', hook: 'Jade réunit exactement deux profils rares en un : mannequin beauté confirmée (L’Oréal Paris, Cluse) ET prothésiste ongulaire professionnelle — parfaite pour vos shootings mains, tutoriels application et vidéos UGC.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_typology', name: 'Typology', email: 'pr@typology.com', city: 'Paris / France', cat: 'beauty', angle: 'ugc', url: 'https://www.typology.com', spec: 'Skincare minimaliste DNVB — contact PR vérifié, close-up peau naturelle', hook: 'Déjà choisie par L’Oréal Paris pour sa qualité de peau et son regard vert naturel, Jade réalise des visuels close-up sans filtre et des vidéos UGC skincare très épurées dans l’esprit Typology.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_respire', name: 'Respire', email: 'hello@respire.co', city: 'Paris / France', cat: 'beauty', angle: 'ugc', url: 'https://respire.co', spec: 'Soins naturels visage & corps — très actif en campagnes solaires et UGC', hook: 'Basée dans le Var au soleil toute l’année (réf. L’Oréal Paris, Calzedonia), Jade propose un profil naturel, lumineux et ultra crédible pour vos campagnes beauté ou packs vidéos UGC.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_madprovence', name: 'Mademoiselle Provence', email: 'helene@ppcgroupe.com', city: 'Provence (13/83)', cat: 'beauty', angle: 'shoot', url: 'https://mademoiselle-provence.com', spec: 'Cosmétiques bio provençaux — contact marketing/com direct vérifié (helene@)', hook: 'Basée en Provence (Var) et déjà égérie beauté (L’Oréal Paris), Jade incarne authentiquement la féminité provençale lumineuse — disponible sur place sans frais pour vos shoots et contenus digitaux.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_posidonie', name: 'Posidonie', email: 'hello@posidonie.io', city: 'Toulon (83 · 10 min)', cat: 'paca', angle: 'shoot', url: 'https://www.posidonie.io', spec: 'Maillots de bain écoresponsables basés à Toulon - 0 frais de déplacement, fit Calzedonia', hook: 'Jade réside à La Garde à 10 minutes de votre atelier toulonnais : zéro frais de déplacement pour vos shootings maillots & lookbooks bord de mer.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_amvintage', name: 'American Vintage', email: 'customerservice@am-vintage.com', city: 'Signes (83 · 25 min)', cat: 'paca', angle: 'shoot', url: 'https://www.americanvintage-store.com', spec: 'Siège mondial dans le Var (Signes) - e-shop, fitting 34 FR & campagnes solaires', hook: 'Basée dans le Var à 25 minutes de votre siège de Signes, Jade correspond parfaitement à votre univers naturel et à vos besoins e-shop / fitting taille 34 FR.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_gas', name: 'Gas Bijoux', email: 'service@gasbijoux.fr', city: 'Marseille (13)', cat: 'paca', angle: 'hands', url: 'https://gasbijoux.com', spec: 'Maison emblématique de haute fantaisie solaire marseillaise - visage + mains bijoux', hook: 'Basée dans le Var (véhiculée sur Marseille sans frais), Jade allie un visage méditerranéen solaire (réf. Cluse, L’Oréal Paris) et des mains impeccables pour vos gros plans bijoux.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_beliza', name: 'Beliza Swimwear', email: 'contact@beliza.fr', city: 'Marseille / Aix (13)', cat: 'paca', angle: 'shoot', url: 'https://www.beliza.fr', spec: 'Maillots de bain haut de gamme Provence - shootings Riviera & lookbooks été', hook: 'Basée dans le Var et véhiculée sur Marseille/Aix/Côte d’Azur, Jade a déjà shooté pour Calzedonia et incarne naturellement l’allure solaire Riviera (1m70 · 34 FR).', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_sessun', name: 'Sessùn', email: 'hello@sessun.com', city: 'Marseille (13)', cat: 'paca', angle: 'shoot', url: 'https://www.sessun.com', spec: 'Prêt-à-porter marseillais & collection Mariage (Sessùn Oui) - e-shop + bridal', hook: 'Basée à moins d’une heure de votre siège marseillais, Jade combine e-shop taille 34 FR et solide expérience Bridal (Vanessa Sposi Paris) idéale pour Sessùn & Sessùn Oui.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_cortese', name: 'Mélissa Cortese Joaillerie', email: 'contact@melissacortese-joaillerie.com', city: 'Marseille (13)', cat: 'paca', angle: 'hands', url: 'https://melissacortese-joaillerie.com', spec: 'Joaillerie sur-mesure à Marseille - gros plans mains & bagues lumière naturelle', hook: 'Proche de votre atelier marseillais, Jade est à la fois mannequin (Cluse) et prothésiste ongulaire : ses mains et ongles sont en permanence prêts pour des macro-plans joaillerie.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_louyetu', name: 'LÕU.YETU', email: 'bonjour@louyetu.fr', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://www.louyetu.fr', spec: 'Bijoux dorés à l’or fin 18k - très fort besoin shootings mains, portraits & UGC', hook: 'Jade a déjà posé pour Cluse et est experte en soin des ongles naturels : elle réunit le portrait lumineux et les gros plans mains parfaits pour mettre en valeur vos accumulations dorées.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_zag', name: 'ZAG Bijoux', email: 'sandra@zagbijoux.fr', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://www.zagbijoux.fr', spec: 'Bijoux acier doré - contact presse/commercial direct vérifié (sandra@)', hook: 'Avec son univers solaire méditerranéen (Cluse, Calzedonia) et ses mains parfaitement soignées (prothésiste ongulaire), Jade serait une ambassadrice idéale pour vos prochains visuels bijoux et contenus UGC.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_bangleup', name: 'Bangle Up', email: 'marketing@bangle-up.com', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://www.bangle-up.com', spec: 'Joncs & bijoux émaillés français - contact marketing direct vérifié', hook: 'Votre esthétique solaire et colorée résonne à 100 % avec l’univers de Jade (Var/Paris, réf. Cluse & L’Oréal Paris) - idéale pour vos shootings poignets/mains et packs UGC.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_amaya', name: 'L’Atelier d’Amaya', email: 'contact@latelierdamaya.com', city: 'Bordeaux / France', cat: 'jewelry', angle: 'hands', url: 'https://atelier-amaya.com', spec: 'Bijoux plaqué or & argent - fort volume close-up mains, bagues & bracelets', hook: 'Mannequin bijoux/beauté (Cluse) et spécialiste des ongles naturels, Jade possède une main gauche 100 % vierge et une gestuelle très élégante pour sublimer vos créations en photo comme en vidéo.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_louisedamas', name: 'Louise Damas', email: 'bonjour@louisedamas.fr', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://louisedamas.fr', spec: 'Bijoux faits main à Paris - esthétique douce, lumineuse et intemporelle', hook: 'La douceur éditoriale de Jade (yeux verts, lumière naturelle, campagnes Vanessa Sposi Paris & Cluse) s’accorde particulièrement bien avec l’univers délicat de vos collections.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_aglaia', name: 'Aglaia Paris', email: 'hello@aglaiaco.com', city: 'Paris / France', cat: 'jewelry', angle: 'ugc', url: 'https://aglaiaco.com', spec: 'Bijoux or fin 24k - shootings bijoux & vidéos courtes produits', hook: 'Entre ses campagnes bijoux (Cluse) et sa maîtrise professionnelle des ongles/mains, Jade produit aussi des vidéos UGC haut de gamme en lumière naturelle du Sud pour sublimer vos pièces.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_manucurist', name: 'Manucurist', email: 'affiliation@manucurist.com', city: 'Paris / France', cat: 'beauty', angle: 'hands', url: 'https://www.manucurist.com', spec: 'MATCH ULTIME · Vernis & soins ongles green - Jade est mannequin + prothésiste ongulaire !', hook: 'Jade réunit exactement deux profils rares en un : mannequin beauté confirmée (L’Oréal Paris, Cluse) ET prothésiste ongulaire professionnelle - parfaite pour vos shootings mains, tutoriels application et vidéos UGC.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_typology', name: 'Typology', email: 'pr@typology.com', city: 'Paris / France', cat: 'beauty', angle: 'ugc', url: 'https://www.typology.com', spec: 'Skincare minimaliste DNVB - contact PR vérifié, close-up peau naturelle', hook: 'Déjà choisie par L’Oréal Paris pour sa qualité de peau et son regard vert naturel, Jade réalise des visuels close-up sans filtre et des vidéos UGC skincare très épurées dans l’esprit Typology.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_respire', name: 'Respire', email: 'hello@respire.co', city: 'Paris / France', cat: 'beauty', angle: 'ugc', url: 'https://respire.co', spec: 'Soins naturels visage & corps - très actif en campagnes solaires et UGC', hook: 'Basée dans le Var au soleil toute l’année (réf. L’Oréal Paris, Calzedonia), Jade propose un profil naturel, lumineux et ultra crédible pour vos campagnes beauté ou packs vidéos UGC.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_madprovence', name: 'Mademoiselle Provence', email: 'helene@ppcgroupe.com', city: 'Provence (13/83)', cat: 'beauty', angle: 'shoot', url: 'https://mademoiselle-provence.com', spec: 'Cosmétiques bio provençaux - contact marketing/com direct vérifié (helene@)', hook: 'Basée en Provence (Var) et déjà égérie beauté (L’Oréal Paris), Jade incarne authentiquement la féminité provençale lumineuse - disponible sur place sans frais pour vos shoots et contenus digitaux.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_camille', name: 'Camille Casting (Marseille)', email: 'contact@camillecasting.com', city: 'Marseille / PACA', cat: 'studio', angle: 'studio', url: 'https://www.camillecasting.com', spec: 'Directrice de casting pub & cinéma référence PACA (Camille de Latour)', hook: 'Basée dans le Var et véhiculée sur toute la région PACA (0 frais de déplacement Marseille/Nice/Cannes), Jade (27 ans · 1m70 · 34 FR · L’Oréal Paris, Cluse) souhaiterait figurer dans votre fichier castings pub & beauté.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_proddusud', name: 'La Prod du Sud', email: 'atlas@laproddusud.com', city: 'Marseille / PACA', cat: 'studio', angle: 'studio', url: 'https://www.laproddusud.com', spec: 'Production exécutive pub TV, digital & mode incontournable en PACA', hook: 'Résidant dans le Var à moins d’une heure de Marseille (véhiculée, mobile toute PACA), Jade est prête à tourner rapidement sur vos productions publicitaires, beauté et lifestyle.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_noushka', name: 'Noushka Studio', email: 'hola@noushkastudio.com', city: 'Marseille / Toulon / Cannes', cat: 'studio', angle: 'studio', url: 'https://noushkastudio.com', spec: 'Studio photo pub B2B spécialisé mode, swimwear, cosmétiques & bijoux PACA', hook: 'Votre spécialité mode/swimwear/cosmétiques/bijoux en PACA correspond au millimètre au portfolio de Jade (L’Oréal Paris, Cluse, Calzedonia) — basée dans le Var sans frais de déplacement.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_noushka', name: 'Noushka Studio', email: 'hola@noushkastudio.com', city: 'Marseille / Toulon / Cannes', cat: 'studio', angle: 'studio', url: 'https://noushkastudio.com', spec: 'Studio photo pub B2B spécialisé mode, swimwear, cosmétiques & bijoux PACA', hook: 'Votre spécialité mode/swimwear/cosmétiques/bijoux en PACA correspond au millimètre au portfolio de Jade (L’Oréal Paris, Cluse, Calzedonia) - basée dans le Var sans frais de déplacement.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_pertusato', name: 'Pertusatofilms', email: 'contact@pertusatofilms.com', city: 'Aix / Marseille (13)', cat: 'studio', angle: 'studio', url: 'https://www.pertusatofilms.com', spec: 'Agence photo & vidéo e-commerce avec mannequins portés en PACA', hook: 'Basée dans le Var (véhiculée Aix/Marseille sans frais), Jade (1m70 · 34 FR très stable) est immédiatement disponible pour vos shootings e-commerce portés photo & vidéo.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_nokoprod', name: 'NO K.O Production', email: 'contact@nokoprod.com', city: 'Marseille & Toulon (83/13)', cat: 'studio', angle: 'studio', url: 'https://nokoprod.com', spec: 'Société de production films publicitaires implantée à Toulon & Marseille', hook: 'Basée à La Garde juste à côté de Toulon (zéro frais Var & Marseille), Jade (27 ans · à l’aise face caméra · L’Oréal Paris) serait ravie d’intégrer votre vivier talents pour vos prochains spots pub.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_laphotoprod', name: 'LA photo prod', email: '', city: 'Aix / Marseille / Toulon', cat: 'studio', angle: 'studio', url: 'https://www.laphotoprod.com', spec: 'Photographie pro mode, e-commerce & campagnes pub PACA (formulaire site)', hook: 'Basée dans le Var à proximité immédiate de Toulon/Aix/Marseille, Jade (1m70 · taille 34 FR) intervient sur des shootings mode, e-shop et campagnes beauté.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_adastra', name: 'Adastra Films', email: 'info@adastra-films.com', city: 'Cannes (06)', cat: 'studio', angle: 'studio', url: 'https://adastra-films.com', spec: 'Maison de production films & brand content Côte d’Azur (Cannes)', hook: 'Basée dans le Var et véhiculée sur Cannes/Nice/Monaco, Jade (bilingue FR/EN, réf. L’Oréal Paris & Cluse) serait honorée d’être dans vos fichiers pour vos tournages brand content & pub.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_castinggp', name: 'Casting Gérard Philipe', email: 'contact@castinggp.fr', city: 'Nice (06) / Paris', cat: 'studio', angle: 'studio', url: 'https://www.castinggp.fr', spec: 'Agence de casting pub TV, cinéma & digital implantée Nice & Paris', hook: 'Basée dans le Var (disponible sans frais sur Nice/Côte d’Azur et régulièrement sur Paris), Jade joue naturellement la tranche 22–30 ans en pub TV, beauté et digital.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_castinggp', name: 'Casting Gérard Philipe', email: 'contact@castinggp.fr', city: 'Nice (06) / Paris', cat: 'studio', angle: 'studio', url: 'https://www.castinggp.fr', spec: 'Agence de casting pub TV, cinéma & digital implantée Nice & Paris', hook: 'Basée dans le Var (disponible sans frais sur Nice/Côte d’Azur et régulièrement sur Paris), Jade joue naturellement la tranche 22-30 ans en pub TV, beauté et digital.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_sequencesud', name: 'Séquence Sud', email: 'casting@sequencesud.com', city: 'Marseille / Paris', cat: 'studio', angle: 'studio', url: 'https://sequencesud.com', spec: 'Castings publicité & TV basés entre Marseille et Paris', hook: 'Basée dans le Var entre Marseille et Nice et mobile Paris, Jade (27 ans · L’Oréal Paris, Cluse, Calzedonia) souhaite rejoindre votre fichier castings pub & silhouettes.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_astor', name: 'Jacques-Emmanuel Astor (Casting)', email: 'jakem.casting@gmail.com', city: 'PACA / Paris', cat: 'studio', angle: 'studio', url: 'https://www.lareplique.org', spec: 'Directeur de casting indépendant pub & fiction (PACA / Paris · La Réplique)', hook: 'Basée dans le Var et mobile PACA/Paris, Jade (27 ans, tranche 22–30 ans, profil commercial/beauté éprouvé) aimerait intégrer votre fichier pour vos prochains castings publicitaires.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_astor', name: 'Jacques-Emmanuel Astor (Casting)', email: 'jakem.casting@gmail.com', city: 'PACA / Paris', cat: 'studio', angle: 'studio', url: 'https://www.lareplique.org', spec: 'Directeur de casting indépendant pub & fiction (PACA / Paris · La Réplique)', hook: 'Basée dans le Var et mobile PACA/Paris, Jade (27 ans, tranche 22-30 ans, profil commercial/beauté éprouvé) aimerait intégrer votre fichier pour vos prochains castings publicitaires.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_shootime', name: 'Shootime', email: 'hello@shootime.co', city: 'Paris', cat: 'studio', angle: 'studio', url: 'https://shootime.co', spec: 'Studio créatif e-commerce Paris : photos portées mannequins, vidéos & UGC', hook: 'Votre format hybride e-shop porté + vidéos UGC colle à 100 % au profil de Jade (1m70 · 34 FR · réf. L’Oréal Paris, Calzedonia, Cluse · mobile Paris et shootings lumière naturelle dans le Sud).', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_edostudio', name: 'E-Do Studio', email: 'thomas@e-do.studio', city: 'Saint-Ouen / Paris', cat: 'studio', angle: 'studio', url: 'https://e-do.studio', spec: 'Studio 240 m² plateau Live prêt-à-porter porté e-commerce Paris (thomas@)', hook: 'Habituée au rythme e-shop en taille 34 FR très stable (1m70 · 80-64-83 · pointure 39), Jade monte régulièrement sur Paris et serait ravie d’être référencée dans votre vivier mannequins plateau Live.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_eshopstudio', name: 'E-Shop Studio', email: 'contact@eshopstudio.com', city: 'Paris', cat: 'studio', angle: 'studio', url: 'https://www.eshopstudio.com', spec: 'Studio photo spécialisé prêt-à-porter porté & e-commerce Paris', hook: 'Avec une taille 34 FR standardisée (170 cm · 80-64-83) et des références solides (Calzedonia, Soera, Cluse), Jade serait une recrue fiable et rapide pour vos journées e-shop à Paris.', status: 'todo', sentDate: '', notes: '' },
@@ -1310,13 +1361,13 @@
 
     const DEFAULT_CHECKLIST = [
       { id: 'chk_polas', label: 'Prendre les 2 Polas manquants « en pied » (face + profil devant un mur neutre)', done: false },
-      { id: 'chk_hands', label: 'Prendre 2–3 gros plans Mains & Bijoux impeccables (lumière naturelle, lin beige)', done: false },
+      { id: 'chk_hands', label: 'Prendre 2-3 gros plans Mains & Bijoux impeccables (lumière naturelle, lin beige)', done: false },
       { id: 'chk_tape', label: 'Filmer la Self-Tape 30 secondes (FR + EN) et coller le lien dans Comp Card', done: false },
       { id: 'chk_insta', label: 'Mettre à jour @jade.frediani (bio pro + email + 1 seul lien portfolio + 5 Highlights)', done: false },
       { id: 'chk_domain', label: 'Réserver jadefrediani.fr (ou .com) à ~6 €/an et le brancher sur le portfolio', done: false },
-      { id: 'chk_wave1', label: 'Envoyer Vague 1 — Agences PACA (Hourra, Enjoy, Sud Agence, Une Graine de Mode)', done: false },
-      { id: 'chk_wave2', label: 'Envoyer Vague 2 — Agences Paris Commercial & Beauté (People, Mademoiselle, VIP, Apparence…)', done: false },
-      { id: 'chk_wave3', label: 'Envoyer Vague 3 — Niche Mains & Joaillerie (Simply Body Parts) + s’inscrire sur Castprod', done: false }
+      { id: 'chk_wave1', label: 'Envoyer Vague 1 - Agences PACA (Hourra, Enjoy, Sud Agence, Une Graine de Mode)', done: false },
+      { id: 'chk_wave2', label: 'Envoyer Vague 2 - Agences Paris Commercial & Beauté (People, Mademoiselle, VIP, Apparence…)', done: false },
+      { id: 'chk_wave3', label: 'Envoyer Vague 3 - Niche Mains & Joaillerie (Simply Body Parts) + s’inscrire sur Castprod', done: false }
     ];
 
     function makeDefaultState() {
@@ -1348,6 +1399,9 @@
     let lastPublishedSig = '';
     let activeTab = 'today', todaySub = 'agenda', outreachSub = 'agencies', ccMode = 'select';
     let activeSlot = 0, activeCarCat = 'all', activeAgencyFilter = 'all', activeBrandFilter = 'all', activeJobFilter = 'all', activeExpFilter = 'all';
+    let jobViewMode = 'cal', jobCalYear = new Date().getFullYear(), jobCalMonth = new Date().getMonth(), jobSelectedDay = '';
+    const KPI_PREF_KEY = 'jf_studio_hide_kpis';
+    let kpisHidden = localStorage.getItem(KPI_PREF_KEY) === '1';
     let fsVisibleList = [], fsIndex = 0, editingAgencyId = null, editingContactKind = 'agency';
     let undoSnap = null, toastTimer = null, auraMessages = [], currentBilanText = '';
 
@@ -1355,16 +1409,16 @@
     const SLOT_FULL = ['Recto', 'Verso 1', 'Verso 2', 'Verso 3', 'Verso 4'];
     const IMG_IDS = ['imgFront', 'imgB1', 'imgB2', 'imgB3', 'imgB4'];
     const CAR_CATS = [{ id: 'all', label: 'Tout' }, { id: 'beauty', label: 'Beauté' }, { id: 'eshop', label: 'E-Shop' }, { id: 'bridal', label: 'Bridal' }, { id: 'jewelry', label: 'Bijoux' }, { id: 'polas', label: 'Polas' }];
-    const STATUS_MAP = { todo: { label: 'À envoyer', cls: 'tag-stone' }, sent: { label: 'Envoyée', cls: 'tag-warn' }, followup: { label: 'Relancée', cls: 'tag-warn' }, meeting: { label: 'Test / RDV', cls: 'tag-dark' }, signed: { label: 'Signée ✓', cls: 'tag-ok' }, rejected: { label: 'Refus', cls: 'tag-stone' } };
-    const BRAND_STATUS_MAP = { todo: { label: 'À démarcher', cls: 'tag-stone' }, sent: { label: 'Contactée', cls: 'tag-warn' }, followup: { label: 'Relancée', cls: 'tag-warn' }, nego: { label: 'Devis / Négo', cls: 'tag-dark' }, booked: { label: 'Bookée ✓', cls: 'tag-ok' }, rejected: { label: 'Non retenu', cls: 'tag-stone' } };
-    const BRAND_ANGLE_LBL = { shoot: '📸 Shooting', studio: '🎥 Studio / Prod', hands: '💍 Mains & Bijoux', ugc: '🎬 UGC' };
+    const STATUS_MAP = { todo: { label: 'À envoyer', cls: 'tag-stone' }, sent: { label: 'Envoyée', cls: 'tag-warn' }, followup: { label: 'Relancée', cls: 'tag-warn' }, meeting: { label: 'Test / RDV', cls: 'tag-dark' }, signed: { label: 'Signée', cls: 'tag-ok' }, rejected: { label: 'Refus', cls: 'tag-stone' } };
+    const BRAND_STATUS_MAP = { todo: { label: 'À démarcher', cls: 'tag-stone' }, sent: { label: 'Contactée', cls: 'tag-warn' }, followup: { label: 'Relancée', cls: 'tag-warn' }, nego: { label: 'Devis / Négo', cls: 'tag-dark' }, booked: { label: 'Bookée', cls: 'tag-ok' }, rejected: { label: 'Non retenu', cls: 'tag-stone' } };
+    const BRAND_ANGLE_LBL = { shoot: 'Shooting', studio: 'Studio / Prod', hands: 'Mains & Bijoux', ugc: 'UGC' };
 
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     const todayIso = () => new Date().toISOString().slice(0, 10);
     const fmtEur = (n) => (n < 0 ? '−' : '') + Math.round(Math.abs(Number(n || 0))).toLocaleString('fr-FR') + ' €';
     const fmtDec = (n) => (n < 0 ? '−' : '') + Math.abs(Number(n || 0)).toFixed(2).replace('.', ',') + ' €';
-    const fmtFrDate = (iso) => iso ? iso.split('-').reverse().join('/') : '—';
+    const fmtFrDate = (iso) => iso ? iso.split('-').reverse().join('/') : '-';
     const daysSince = (iso) => iso ? Math.max(0, Math.round((new Date(todayIso()) - new Date(iso)) / 86400000)) : 0;
     const compSig = (cc) => JSON.stringify([cc.slotPhotos, cc.slotCrops, cc.agencyLabel || '', cc.lang || 'en', cc.selfTapeUrl || '']);
 
@@ -1382,7 +1436,7 @@
       state = ensureStateShape(JSON.parse(undoSnap));
       undoSnap = null;
       saveWorkspaceCloud(); renderAll();
-      showToast('Suppression annulée ✓');
+      showToast('Suppression annulée');
     });
 
     function copyText(txt, msg) {
@@ -1461,7 +1515,7 @@
             updated_at: new Date().toISOString(), updated_by: sbUser.id
           }, { onConflict: 'profile_id' });
           if (error) throw error;
-          setSyncState('Synchronisé ✓', false);
+          setSyncState('Synchronisé', false);
         } catch (err) {
           setSyncState('Erreur synchro', true);
         }
@@ -1516,13 +1570,13 @@
       const ics = [
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JF Studio//Mannequin//FR', 'BEGIN:VEVENT',
         `UID:${job.id}@jadefrediani`, `DTSTART:${dt}T${tm}`, `DTEND:${dt}T${endTm}`,
-        `SUMMARY:${job.status === 'casting' ? 'Casting' : 'Shooting'} — ${job.client}`,
+        `SUMMARY:${job.status === 'casting' ? 'Casting' : 'Shooting'} - ${job.client}`,
         `LOCATION:${job.location || ''}`,
-        `DESCRIPTION:Cachet ${job.fee || 0}€ + Droits ${job.rights || 0}€ — ${job.notes || ''}`,
+        `DESCRIPTION:Cachet ${job.fee || 0}€ + Droits ${job.rights || 0}€ - ${job.notes || ''}`,
         'END:VEVENT', 'END:VCALENDAR'
       ].join('\r\n');
       downloadBlob(`jf-rdv-${job.date || 'casting'}.ics`, ics, 'text/calendar;charset=utf-8');
-      showToast('Événement .ics prêt pour ton Calendrier iPhone ✓');
+      showToast('Événement .ics prêt pour ton Calendrier iPhone');
     }
 
     function openJobInvoicePdf(job) {
@@ -1533,7 +1587,7 @@
         <div style="display:flex; justify-content:space-between; gap:14px; padding-bottom:14px; border-bottom:1px solid #E6DFD6; margin-bottom:14px;">
           <div>
             <div class="font-serif" style="font-size:24px; font-weight:500;">Jade Frediani</div>
-            <div style="color:#6C655D;">${isUgc ? 'Création de contenu UGC &amp; Visuels' : 'Mannequin Professionnel — Récapitulatif Mission'}</div>
+            <div style="color:#6C655D;">${isUgc ? 'Création de contenu UGC &amp; Visuels' : 'Mannequin Professionnel - Récapitulatif Mission'}</div>
             <div style="color:#6C655D;">${esc(state.bizAddress || 'La Garde (83130), Var')} · contact.jadefrediani@gmail.com</div>
             ${state.bizSiret ? `<div class="tabular" style="color:#6C655D;">SIRET : ${esc(state.bizSiret)}</div>` : ''}
           </div>
@@ -1556,7 +1610,7 @@
         </table>
         <div style="text-align:right; font-size:15px; font-weight:700; margin-bottom:14px;" class="tabular">Total mission : ${fmtDec(tot + Number(job.expenses || 0))}</div>
         <div style="font-size:11px; color:#6C655D; border-top:1px solid #E6DFD6; padding-top:10px;">
-          ${isUgc ? 'TVA non applicable, article 293 B du CGI. Paiement par virement bancaire sous 30 jours.' : 'Document interne de suivi (en France, le cachet mannequin fait l’objet d’un bulletin de paie émis par l’agence / la production — Code du travail L7123-2).'}
+          ${isUgc ? 'TVA non applicable, article 293 B du CGI. Paiement par virement bancaire sous 30 jours.' : 'Document interne de suivi (en France, le cachet mannequin fait l’objet d’un bulletin de paie émis par l’agence / la production - Code du travail L7123-2).'}
         </div>`;
       document.getElementById('invoiceModal').classList.remove('hidden');
     }
@@ -1604,9 +1658,9 @@
           <tr><td style="padding:6px 0;">En attente de règlement (jobs confirmés non payés)</td><td style="text-align:right; color:#945A18;"><strong>${fmtDec(pendingPay)}</strong></td></tr>
         </table>
         ${targetSummaryHtml}
-        <div style="font-size:10px; color:#6C655D; border-top:1px solid #E6DFD6; padding-top:8px;">Synthèse privée générée depuis JF Studio — Jade Frediani.</div>`;
+        <div style="font-size:10px; color:#6C655D; border-top:1px solid #E6DFD6; padding-top:8px;">Synthèse privée générée depuis JF Studio - Jade Frediani.</div>`;
 
-      currentBilanText = `Bilan Carrière Mannequin — Jade Frediani (${b.label})\n- Mannequin salarié : ${fmtDec(modFee)} brut + ${fmtDec(modRights)} droits d’image\n- UGC Micro : ${fmtDec(ugcTot)} (URSSAF ${state.ugcUrssafRate}% = ${fmtDec(ugcUrssaf)})\n- Frais à charge : ${fmtDec(totExpOut)}${totExpReimb > 0 ? ` (dont ${fmtDec(totExpReimb)} remboursés à part)` : ''}\n- Net estimé : ${fmtEur(netReal)} | En attente de paiement : ${fmtDec(pendingPay)}`;
+      currentBilanText = `Bilan Carrière Mannequin - Jade Frediani (${b.label})\n- Mannequin salarié : ${fmtDec(modFee)} brut + ${fmtDec(modRights)} droits d’image\n- UGC Micro : ${fmtDec(ugcTot)} (URSSAF ${state.ugcUrssafRate}% = ${fmtDec(ugcUrssaf)})\n- Frais à charge : ${fmtDec(totExpOut)}${totExpReimb > 0 ? ` (dont ${fmtDec(totExpReimb)} remboursés à part)` : ''}\n- Net estimé : ${fmtEur(netReal)} | En attente de paiement : ${fmtDec(pendingPay)}`;
       document.getElementById('bilanModal').classList.remove('hidden');
     }
 
@@ -1615,32 +1669,32 @@
       const bookUrl = new URL('./index.html', window.location.href).href;
       const statsFr = '170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret (poignet ext., facilement masquable) · Permis B, véhiculée.';
       const byId = {
-        ag_hourra: { subject: 'Candidature Mannequin Commercial PACA (Marseille / Nice) — Jade Frediani (27 ans · 1m70)', body: `Bonjour l’équipe Hourra Models,\n\nBasée dans le Var (véhiculée, disponible sans frais de déplacement sur Marseille, Aix, Toulon, Nice, Cannes et Monaco), je vous soumets ma candidature pour votre board Commercial / Publicité (print & TV).\n\nJ’ai 27 ans et un profil commercial & beauté déjà éprouvé sur des campagnes de marques (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris).\n\nMensurations : ${statsFr}\n• Portfolio & Polas naturels : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas lumière naturelle.\n\nJe suis disponible très rapidement pour passer vous rencontrer à Marseille ou Nice.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_enjoy: { subject: 'Candidature Commercial Riviera & Division Détails/Mains — Jade Frediani (27 ans · 1m70)', body: `Bonjour l’équipe Enjoy Models (Nice / Marseille),\n\nRésidant dans le Var et véhiculée sur toute la région PACA (Nice, Monaco, Cannes, Marseille) ainsi qu’à Paris, je souhaiterais intégrer votre board Commercial / Lifestyle, ainsi que votre division Détails / Mains.\n\nEn plus de mes shootings mode, beauté et campagnes (L’Oréal Paris, Cluse, Calzedonia), je suis également prothésiste ongulaire — mes mains et mes ongles sont donc en permanence impeccables pour les tournages cosmétiques et joaillerie.\n\nMensurations : ${statsFr}\n• Book & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas naturels.\n\nJe serais ravie de vous rencontrer lors d’un prochain passage à Nice ou Marseille.\n\nBelle journée,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_sud: { subject: 'Candidature Mannequin Publicité & Catalogues Sud — Jade Frediani (27 ans · Var / Marseille)', body: `Bonjour l’équipe Sud Agence Models,\n\nBasée dans le Var à moins d’une heure de Marseille (Permis B, véhiculée), je vous propose mon profil pour vos castings publicitaires, catalogues et tournages dans le Sud de la France.\n\nJe joue naturellement une tranche d’âge 22–30 ans, à l’aise aussi bien en photo (beauté, prêt-à-porter, hôtellerie/tourisme, bridal) qu’en vidéo face caméra (L’Oréal Paris, Cluse, Calzedonia).\n\nMensurations : ${statsFr}\n• Book complet & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas récents.\n\nAu plaisir d’échanger ou de vous rencontrer à Marseille,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_graine: { subject: 'Candidature Lookbooks & Campagnes Côte d’Azur — Jade Frediani (1m70 · Taille 34)', body: `Bonjour l’équipe Une Graine de Mode,\n\nBasée dans le Var et régulièrement présente sur Nice et la Côte d’Azur (véhiculée), je vous transmets mon book pour vos prochains lookbooks, campagnes prêt-à-porter, bijoux et shootings créateurs.\n\nMon profil beauté / resort / bridal correspond particulièrement bien aux marques méditerranéennes et aux maisons de robes de mariée (Vanessa Sposi Paris, Cluse, Soera).\n\nMensurations : ${statsFr}\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas naturels.\n\nJe suis disponible sur Nice dès que vous le souhaitez pour une rencontre.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_passions: { subject: 'Candidature Castings Pub TV & Audiovisuel PACA — Jade Frediani (27 ans · Tranche 22–30 ans)', body: `Bonjour l’équipe Passions Productions,\n\nBasée dans le Var et véhiculée sur Marseille et toute la région PACA, je vous adresse ma candidature pour vos prochains castings publicitaires (TV, digital, print) et silhouettes.\n\nHabituée à la caméra (campagnes beauté L’Oréal Paris et contenus vidéo face caméra) avec une tranche de jeu naturelle 22–30 ans, je peux vous envoyer un self-tape dédié en moins de 24 h sur demande.\n\nMensurations : ${statsFr}\n• Portfolio, Polas & vidéo : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas naturels.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_people: { subject: 'Candidature Board Publicité (TV / Print / Digital) — Jade Frediani (27 ans · 1m70)', body: `Bonjour l’équipe de l’Agence People,\n\nJe vous soumets mon profil pour vos castings Publicité (TV, digital, affichage et beauté). J’ai 27 ans (tranche de jeu 22–30 ans), un profil solaire et expressif, et une solide aisance face caméra (campagne L’Oréal Paris, Cluse, Calzedonia).\n\nBasée en Provence, je monte très régulièrement sur Paris (TGV direct) et suis mobile sur toute la France et l’Europe.\n\nMensurations : ${statsFr}\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF + mes Polas lumière du jour (self-tape FR/EN disponible immédiatement).\n\nJe serais ravie de passer un test lors de mon prochain passage à Paris.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_mademoiselle: { subject: 'Candidature Mannequin — Jade Frediani · 27 ans · 170 cm · France', body: `Bonjour l’équipe Mademoiselle Agency,\n\nConformément aux indications de votre site, je vous transmets ma candidature accompagnée de mes 2 photos naturelles (< 1 Mo : 1 en pied + 1 gros plan visage de face sans maquillage) :\n\n• Nom & Prénom : Jade Frediani\n• Âge : 27 ans\n• Résidence : Var (Provence), régulièrement disponible à Paris\n• Taille : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret poignet extérieur (facilement masquable)\n• Références : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris\n• Book complet & Comp Card : ${bookUrl}\n• Instagram : @jade.frediani\n\nJe serais honorée de pouvoir vous rencontrer à Paris.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_metro: { subject: 'Candidature Pôle Commercial / Beauté — Jade Frediani (27 ans · 170 cm · 34 FR)', body: `Bonjour l’équipe Metropolitan Models,\n\nJe m’adresse spécifiquement à votre département Commercial / Beauté / Advertising. Âgée de 27 ans (1m70 · confection 34 FR très stable · yeux verts), j’ai un profil particulièrement adapté aux campagnes skincare, maquillage, joaillerie et prêt-à-porter (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris).\n\nBasée dans le Sud de la France, je suis mobile toute l’année sur Paris et en Europe.\n\nMensurations : ${statsFr}\n• Portfolio & Polas naturels : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas sans retouche.\n\nJe reste à votre disposition pour un rendez-vous à Paris ou un self-tape dédié.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_crystal: { subject: 'Candidature Beauté, Joaillerie & Commercial — Jade Frediani (27 ans · 1m70)', body: `Bonjour l’équipe Crystal Models,\n\nJe vous soumets ma candidature pour vos boards Beauté, Commercial et Bridal. Mon profil (27 ans, yeux verts, peau lumineuse, taille 34 FR) s’illustre particulièrement en close-up beauté, bijoux, robes de mariée et campagnes lifestyle (L’Oréal Paris, Cluse, Vanessa Sposi Paris, Calzedonia).\n\nBasée en Provence et régulièrement à Paris, je me déplace sur toute la France et l’Europe.\n\nMensurations : ${statsFr}\n• Book & Digitals : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF + mes 4 Polas naturels (face, profil, buste, en pied).\n\nAu plaisir de vous rencontrer à Paris,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_vip: { subject: 'Candidature E-Commerce, Catalogues & Fitting 34 FR — Jade Frediani (170 cm)', body: `Bonjour l’équipe VIP Models,\n\nJe vous propose mon profil pour vos castings E-Commerce, Catalogues prêt-à-porter et Fitting / Showroom. Mes mensurations (170 cm · 80-64-83 · confection 34 FR · pointure 39) sont parfaitement stables et très recherchées pour les shootings e-shop et campagnes commerciales.\n\nBasée dans le Sud-Est (mobile sur Paris, Lyon, Toulouse et toute la France), j’ai déjà travaillé avec des marques nationales et internationales (L’Oréal Paris, Calzedonia, Cluse, Soera).\n\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF (orientation E-Shop) + Polas naturels.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_apparence: { subject: 'Candidature Commercial, Beauté & E-Shop — Jade Frediani (27 ans · 170 cm · 34 FR)', body: `Bonjour l’équipe Apparence Agency,\n\nJe vous adresse ma candidature pour vos pôles Commercial, Beauté et E-Commerce (Paris / Lyon / Bordeaux / National). Âgée de 27 ans, je suis habituée aux rythmes soutenus des shootings e-shop et aux campagnes beauté/bijoux (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris).\n\nMensurations : ${statsFr}\n• Portfolio complet & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF + mes Polas lumière naturelle.\n\nJe suis mobile partout en France et disponible pour un échange ou un essai.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_wanted: { subject: 'Candidature Profil Expressif / Éditorial & Commercial — Jade Frediani (27 ans · 170 cm)', body: `Bonjour l’équipe Wanted Models,\n\nJ’apprécie particulièrement la singularité et la modernité des profils que vous représentez loin des codes podium figés. Je vous soumets ma candidature (27 ans, 1m70, taille 34, yeux verts intenses, forte expressivité photo & vidéo) pour vos projets éditoriaux, beauté et campagnes commerciales.\n\nBasée en Provence et régulièrement à Paris, j’ai déjà collaboré avec L’Oréal Paris, Cluse, Calzedonia et Vanessa Sposi Paris.\n\nMensurations : ${statsFr}\n• Book & Digitals : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas sans retouche.\n\nAu plaisir de vous rencontrer rue Saint-Claude lors de mon prochain passage à Paris,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_karin: { subject: 'Candidature Pôle Beauté / Close-Up & Skincare — Jade Frediani (27 ans · Yeux verts)', body: `Bonjour l’équipe Karin Models Paris,\n\nBien que mesurant 170 cm, je me permets de vous soumettre ma candidature spécifiquement pour votre département Beauté / Skincare / Joaillerie & Commercial, où l’harmonie du visage, la qualité de peau et le regard priment (déjà choisie par L’Oréal Paris et Cluse).\n\nComme indiqué sur votre site, vous trouverez ci-joint 2 portraits + 2 photos en pied en lumière naturelle sans maquillage :\n\n• Âge : 27 ans · Taille : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret poignet ext. (facilement masquable)\n• Portfolio complet : ${bookUrl}\n• Instagram : @jade.frediani\n\nMerci pour votre attention,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_lilim: { subject: 'Candidature Catalogues & E-Commerce National — Jade Frediani (170 cm · 34 FR)', body: `Bonjour l’équipe Lili M,\n\nJe vous adresse ma candidature pour vos shootings E-Commerce, prêt-à-porter et catalogues nationaux. Ma silhouette 1m70 / taille 34 FR (80-64-83, pointure 39) correspond exactement aux standards e-shop et fitting des marques grand public et premium.\n\nBasée dans le Var, je me déplace facilement sur toute la France (Paris, Grand Ouest, Sud).\n\n• Références : L’Oréal Paris, Calzedonia, Cluse, Soera\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : 1 portrait + 1 photo en pied JPG récents + Comp Card PDF.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
-        ag_bodyparts: { subject: 'Hand & Jewelry Model Application (Paris / French Riviera) — Jade Frediani', body: `Hello Simply Body Parts Team,\n\nI am Jade Frediani (27), a professional commercial/beauty model and nail technician based in the South of France (Riviera / Provence) and regularly available in Paris, Milan & across Europe. I would love to apply for your Hands, Jewelry & Beauty Details board.\n\nBecause I work professionally in natural nail care, my hands, cuticles and nails are consistently camera-ready for luxury jewelry, watches, perfume bottles and close-up skincare shoots (note for full transparency: 1 small permanent geometric tattoo on my outer right wrist; left hand is 100% clear and the wrist mark is easily concealed when required).\n\n• Online Portfolio (Jewelry & Hands tab): ${bookUrl}\n• Selected credits: L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris\n• Attached: close-up natural hand photos + Beauty/Jewelry Comp Card PDF.\n\nI can send any custom hand test photos or short movement video upon request.\n\nBest regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12` },
-        ag_castprod: { subject: 'Candidature Casting Pub / Mannequin — Jade Frediani (27 ans · 1m70 · PACA & Paris)', body: `Bonjour,\n\nSuite à votre annonce de casting, je vous soumets ma candidature :\n\n• Jade Frediani — 27 ans (tranche de jeu 22–30 ans)\n• Mensurations : ${statsFr}\n• Expériences : campagnes L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris, e-shop, bijoux & bridal\n• Mobilité : Var / Marseille / Nice / Monaco (véhiculée) + Paris\n• Portfolio, Polas & Comp Card PDF : ${bookUrl}\n• Instagram : @jade.frediani\n• Disponible pour envoyer un self-tape dédié dès aujourd’hui.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` }
+        ag_hourra: { subject: 'Candidature Mannequin Commercial PACA (Marseille / Nice) - Jade Frediani (27 ans · 1m70)', body: `Bonjour l’équipe Hourra Models,\n\nBasée dans le Var (véhiculée, disponible sans frais de déplacement sur Marseille, Aix, Toulon, Nice, Cannes et Monaco), je vous soumets ma candidature pour votre board Commercial / Publicité (print & TV).\n\nJ’ai 27 ans et un profil commercial & beauté déjà éprouvé sur des campagnes de marques (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris).\n\nMensurations : ${statsFr}\n• Portfolio & Polas naturels : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas lumière naturelle.\n\nJe suis disponible très rapidement pour passer vous rencontrer à Marseille ou Nice.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_enjoy: { subject: 'Candidature Commercial Riviera & Division Détails/Mains - Jade Frediani (27 ans · 1m70)', body: `Bonjour l’équipe Enjoy Models (Nice / Marseille),\n\nRésidant dans le Var et véhiculée sur toute la région PACA (Nice, Monaco, Cannes, Marseille) ainsi qu’à Paris, je souhaiterais intégrer votre board Commercial / Lifestyle, ainsi que votre division Détails / Mains.\n\nEn plus de mes shootings mode, beauté et campagnes (L’Oréal Paris, Cluse, Calzedonia), je suis également prothésiste ongulaire - mes mains et mes ongles sont donc en permanence impeccables pour les tournages cosmétiques et joaillerie.\n\nMensurations : ${statsFr}\n• Book & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas naturels.\n\nJe serais ravie de vous rencontrer lors d’un prochain passage à Nice ou Marseille.\n\nBelle journée,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_sud: { subject: 'Candidature Mannequin Publicité & Catalogues Sud - Jade Frediani (27 ans · Var / Marseille)', body: `Bonjour l’équipe Sud Agence Models,\n\nBasée dans le Var à moins d’une heure de Marseille (Permis B, véhiculée), je vous propose mon profil pour vos castings publicitaires, catalogues et tournages dans le Sud de la France.\n\nJe joue naturellement une tranche d’âge 22-30 ans, à l’aise aussi bien en photo (beauté, prêt-à-porter, hôtellerie/tourisme, bridal) qu’en vidéo face caméra (L’Oréal Paris, Cluse, Calzedonia).\n\nMensurations : ${statsFr}\n• Book complet & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas récents.\n\nAu plaisir d’échanger ou de vous rencontrer à Marseille,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_graine: { subject: 'Candidature Lookbooks & Campagnes Côte d’Azur - Jade Frediani (1m70 · Taille 34)', body: `Bonjour l’équipe Une Graine de Mode,\n\nBasée dans le Var et régulièrement présente sur Nice et la Côte d’Azur (véhiculée), je vous transmets mon book pour vos prochains lookbooks, campagnes prêt-à-porter, bijoux et shootings créateurs.\n\nMon profil beauté / resort / bridal correspond particulièrement bien aux marques méditerranéennes et aux maisons de robes de mariée (Vanessa Sposi Paris, Cluse, Soera).\n\nMensurations : ${statsFr}\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas naturels.\n\nJe suis disponible sur Nice dès que vous le souhaitez pour une rencontre.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_passions: { subject: 'Candidature Castings Pub TV & Audiovisuel PACA - Jade Frediani (27 ans · Tranche 22-30 ans)', body: `Bonjour l’équipe Passions Productions,\n\nBasée dans le Var et véhiculée sur Marseille et toute la région PACA, je vous adresse ma candidature pour vos prochains castings publicitaires (TV, digital, print) et silhouettes.\n\nHabituée à la caméra (campagnes beauté L’Oréal Paris et contenus vidéo face caméra) avec une tranche de jeu naturelle 22-30 ans, je peux vous envoyer un self-tape dédié en moins de 24 h sur demande.\n\nMensurations : ${statsFr}\n• Portfolio, Polas & vidéo : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas naturels.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_people: { subject: 'Candidature Board Publicité (TV / Print / Digital) - Jade Frediani (27 ans · 1m70)', body: `Bonjour l’équipe de l’Agence People,\n\nJe vous soumets mon profil pour vos castings Publicité (TV, digital, affichage et beauté). J’ai 27 ans (tranche de jeu 22-30 ans), un profil solaire et expressif, et une solide aisance face caméra (campagne L’Oréal Paris, Cluse, Calzedonia).\n\nBasée en Provence, je monte très régulièrement sur Paris (TGV direct) et suis mobile sur toute la France et l’Europe.\n\nMensurations : ${statsFr}\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF + mes Polas lumière du jour (self-tape FR/EN disponible immédiatement).\n\nJe serais ravie de passer un test lors de mon prochain passage à Paris.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_mademoiselle: { subject: 'Candidature Mannequin - Jade Frediani · 27 ans · 170 cm · France', body: `Bonjour l’équipe Mademoiselle Agency,\n\nConformément aux indications de votre site, je vous transmets ma candidature accompagnée de mes 2 photos naturelles (< 1 Mo : 1 en pied + 1 gros plan visage de face sans maquillage) :\n\n• Nom & Prénom : Jade Frediani\n• Âge : 27 ans\n• Résidence : Var (Provence), régulièrement disponible à Paris\n• Taille : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret poignet extérieur (facilement masquable)\n• Références : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris\n• Book complet & Comp Card : ${bookUrl}\n• Instagram : @jade.frediani\n\nJe serais honorée de pouvoir vous rencontrer à Paris.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_metro: { subject: 'Candidature Pôle Commercial / Beauté - Jade Frediani (27 ans · 170 cm · 34 FR)', body: `Bonjour l’équipe Metropolitan Models,\n\nJe m’adresse spécifiquement à votre département Commercial / Beauté / Advertising. Âgée de 27 ans (1m70 · confection 34 FR très stable · yeux verts), j’ai un profil particulièrement adapté aux campagnes skincare, maquillage, joaillerie et prêt-à-porter (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris).\n\nBasée dans le Sud de la France, je suis mobile toute l’année sur Paris et en Europe.\n\nMensurations : ${statsFr}\n• Portfolio & Polas naturels : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas sans retouche.\n\nJe reste à votre disposition pour un rendez-vous à Paris ou un self-tape dédié.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_crystal: { subject: 'Candidature Beauté, Joaillerie & Commercial - Jade Frediani (27 ans · 1m70)', body: `Bonjour l’équipe Crystal Models,\n\nJe vous soumets ma candidature pour vos boards Beauté, Commercial et Bridal. Mon profil (27 ans, yeux verts, peau lumineuse, taille 34 FR) s’illustre particulièrement en close-up beauté, bijoux, robes de mariée et campagnes lifestyle (L’Oréal Paris, Cluse, Vanessa Sposi Paris, Calzedonia).\n\nBasée en Provence et régulièrement à Paris, je me déplace sur toute la France et l’Europe.\n\nMensurations : ${statsFr}\n• Book & Digitals : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF + mes 4 Polas naturels (face, profil, buste, en pied).\n\nAu plaisir de vous rencontrer à Paris,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_vip: { subject: 'Candidature E-Commerce, Catalogues & Fitting 34 FR - Jade Frediani (170 cm)', body: `Bonjour l’équipe VIP Models,\n\nJe vous propose mon profil pour vos castings E-Commerce, Catalogues prêt-à-porter et Fitting / Showroom. Mes mensurations (170 cm · 80-64-83 · confection 34 FR · pointure 39) sont parfaitement stables et très recherchées pour les shootings e-shop et campagnes commerciales.\n\nBasée dans le Sud-Est (mobile sur Paris, Lyon, Toulouse et toute la France), j’ai déjà travaillé avec des marques nationales et internationales (L’Oréal Paris, Calzedonia, Cluse, Soera).\n\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF (orientation E-Shop) + Polas naturels.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_apparence: { subject: 'Candidature Commercial, Beauté & E-Shop - Jade Frediani (27 ans · 170 cm · 34 FR)', body: `Bonjour l’équipe Apparence Agency,\n\nJe vous adresse ma candidature pour vos pôles Commercial, Beauté et E-Commerce (Paris / Lyon / Bordeaux / National). Âgée de 27 ans, je suis habituée aux rythmes soutenus des shootings e-shop et aux campagnes beauté/bijoux (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris).\n\nMensurations : ${statsFr}\n• Portfolio complet & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF + mes Polas lumière naturelle.\n\nJe suis mobile partout en France et disponible pour un échange ou un essai.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_wanted: { subject: 'Candidature Profil Expressif / Éditorial & Commercial - Jade Frediani (27 ans · 170 cm)', body: `Bonjour l’équipe Wanted Models,\n\nJ’apprécie particulièrement la singularité et la modernité des profils que vous représentez loin des codes podium figés. Je vous soumets ma candidature (27 ans, 1m70, taille 34, yeux verts intenses, forte expressivité photo & vidéo) pour vos projets éditoriaux, beauté et campagnes commerciales.\n\nBasée en Provence et régulièrement à Paris, j’ai déjà collaboré avec L’Oréal Paris, Cluse, Calzedonia et Vanessa Sposi Paris.\n\nMensurations : ${statsFr}\n• Book & Digitals : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : Comp Card PDF + Polas sans retouche.\n\nAu plaisir de vous rencontrer rue Saint-Claude lors de mon prochain passage à Paris,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_karin: { subject: 'Candidature Pôle Beauté / Close-Up & Skincare - Jade Frediani (27 ans · Yeux verts)', body: `Bonjour l’équipe Karin Models Paris,\n\nBien que mesurant 170 cm, je me permets de vous soumettre ma candidature spécifiquement pour votre département Beauté / Skincare / Joaillerie & Commercial, où l’harmonie du visage, la qualité de peau et le regard priment (déjà choisie par L’Oréal Paris et Cluse).\n\nComme indiqué sur votre site, vous trouverez ci-joint 2 portraits + 2 photos en pied en lumière naturelle sans maquillage :\n\n• Âge : 27 ans · Taille : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · 1 petit tatouage discret poignet ext. (facilement masquable)\n• Portfolio complet : ${bookUrl}\n• Instagram : @jade.frediani\n\nMerci pour votre attention,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_lilim: { subject: 'Candidature Catalogues & E-Commerce National - Jade Frediani (170 cm · 34 FR)', body: `Bonjour l’équipe Lili M,\n\nJe vous adresse ma candidature pour vos shootings E-Commerce, prêt-à-porter et catalogues nationaux. Ma silhouette 1m70 / taille 34 FR (80-64-83, pointure 39) correspond exactement aux standards e-shop et fitting des marques grand public et premium.\n\nBasée dans le Var, je me déplace facilement sur toute la France (Paris, Grand Ouest, Sud).\n\n• Références : L’Oréal Paris, Calzedonia, Cluse, Soera\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : 1 portrait + 1 photo en pied JPG récents + Comp Card PDF.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` },
+        ag_bodyparts: { subject: 'Hand & Jewelry Model Application (Paris / French Riviera) - Jade Frediani', body: `Hello Simply Body Parts Team,\n\nI am Jade Frediani (27), a professional commercial/beauty model and nail technician based in the South of France (Riviera / Provence) and regularly available in Paris, Milan & across Europe. I would love to apply for your Hands, Jewelry & Beauty Details board.\n\nBecause I work professionally in natural nail care, my hands, cuticles and nails are consistently camera-ready for luxury jewelry, watches, perfume bottles and close-up skincare shoots (note for full transparency: 1 small permanent geometric tattoo on my outer right wrist; left hand is 100% clear and the wrist mark is easily concealed when required).\n\n• Online Portfolio (Jewelry & Hands tab): ${bookUrl}\n• Selected credits: L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris\n• Attached: close-up natural hand photos + Beauty/Jewelry Comp Card PDF.\n\nI can send any custom hand test photos or short movement video upon request.\n\nBest regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12` },
+        ag_castprod: { subject: 'Candidature Casting Pub / Mannequin - Jade Frediani (27 ans · 1m70 · PACA & Paris)', body: `Bonjour,\n\nSuite à votre annonce de casting, je vous soumets ma candidature :\n\n• Jade Frediani - 27 ans (tranche de jeu 22-30 ans)\n• Mensurations : ${statsFr}\n• Expériences : campagnes L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris, e-shop, bijoux & bridal\n• Mobilité : Var / Marseille / Nice / Monaco (véhiculée) + Paris\n• Portfolio, Polas & Comp Card PDF : ${bookUrl}\n• Instagram : @jade.frediani\n• Disponible pour envoyer un self-tape dédié dès aujourd’hui.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` }
       };
       if (byId[ag.id]) return byId[ag.id];
-      return { subject: `Candidature Mannequin Commercial / Beauté — Jade Frediani (170 cm · 34)`, body: `Bonjour l’équipe ${ag.name},\n\nJe m’appelle Jade Frediani (27 ans), mannequin commercial, beauté, e-shop et bijoux basée en Provence et mobile sur Paris, Nice, Marseille et en Europe.\n\nMensurations : ${statsFr}\nRéférences récentes : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas naturels récents.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` };
+      return { subject: `Candidature Mannequin Commercial / Beauté - Jade Frediani (170 cm · 34)`, body: `Bonjour l’équipe ${ag.name},\n\nJe m’appelle Jade Frediani (27 ans), mannequin commercial, beauté, e-shop et bijoux basée en Provence et mobile sur Paris, Nice, Marseille et en Europe.\n\nMensurations : ${statsFr}\nRéférences récentes : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Portfolio & Polas : ${bookUrl}\n• Instagram : @jade.frediani\n• Ci-joint : ma Comp Card PDF et mes Polas naturels récents.\n\nBien cordialement,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` };
     }
 
     function getDraftTemplate(ag, tpl) {
       const bookUrl = new URL('./index.html', window.location.href).href;
       if (tpl === 'custom') return getBespokeAgencyDraft(ag);
-      if (tpl === 'followup') return { subject: `Relance candidature Mannequin — Jade Frediani (170 cm · 34)`, body: `Bonjour l’équipe ${ag.name},\n\nJe me permets une courte relance suite à ma candidature envoyée récemment pour votre board Commercial / Beauté.\n\nMon book & mes Polas restent accessibles en 1 clic ici : ${bookUrl}\nJe suis régulièrement disponible sur Paris et en région PACA si vous souhaitez convenir d’un test ou d’un entretien.\n\nBelle journée,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` };
-      return { subject: `Model Submission (Commercial / Beauty / E-Shop) — Jade Frediani (170 cm / 5'7")`, body: `Dear ${ag.name} Team,\n\nMy name is Jade Frediani (27), a Commercial, Beauty, Bridal & E-Commerce model based in South of France (Provence / Riviera) and regularly available in Paris & across Europe.\n\nStats: 170 cm (5'7") · 80-64-83 (31"-25"-33") · Dress 34 FR / XS · Shoes 39 EU / 8 US · Green eyes · Light brown hair · 1 small outer-wrist tattoo (easily concealed).\nSelected credits: L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Online Portfolio & Digitals: ${bookUrl}\n• Instagram: @jade.frediani\n• Attached: Comp Card (PDF) & recent unretouched digitals.\n\nWarm regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12` };
+      if (tpl === 'followup') return { subject: `Relance candidature Mannequin - Jade Frediani (170 cm · 34)`, body: `Bonjour l’équipe ${ag.name},\n\nJe me permets une courte relance suite à ma candidature envoyée récemment pour votre board Commercial / Beauté.\n\nMon book & mes Polas restent accessibles en 1 clic ici : ${bookUrl}\nJe suis régulièrement disponible sur Paris et en région PACA si vous souhaitez convenir d’un test ou d’un entretien.\n\nBelle journée,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12` };
+      return { subject: `Model Submission (Commercial / Beauty / E-Shop) - Jade Frediani (170 cm / 5'7")`, body: `Dear ${ag.name} Team,\n\nMy name is Jade Frediani (27), a Commercial, Beauty, Bridal & E-Commerce model based in South of France (Provence / Riviera) and regularly available in Paris & across Europe.\n\nStats: 170 cm (5'7") · 80-64-83 (31"-25"-33") · Dress 34 FR / XS · Shoes 39 EU / 8 US · Green eyes · Light brown hair · 1 small outer-wrist tattoo (easily concealed).\nSelected credits: L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Online Portfolio & Digitals: ${bookUrl}\n• Instagram: @jade.frediani\n• Attached: Comp Card (PDF) & recent unretouched digitals.\n\nWarm regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12` };
     }
 
     function getBrandDraft(br, angle) {
@@ -1650,30 +1704,30 @@
       if (angle === 'followup') {
         return {
           subject: `Relance · Proposition shooting / visuels Jade Frediani × ${br.name}`,
-          body: `Bonjour l’équipe ${br.name},\n\nJe me permets une courte relance suite à mon message de la semaine dernière concernant Jade Frediani (mannequin commercial, beauté & bijoux — réf. L’Oréal Paris, Cluse, Calzedonia).\n\nSon book et sa Comp Card restent visibles en 1 clic ici : ${bookUrl}\nSi vous préparez vos prochains shootings e-shop, bijoux ou vidéos UGC, je reste disponible pour vous transmettre ses disponibilités ou une proposition adaptée.\n\nBelle journée,\nJimmy Frediani — Gestion planning & booking de Jade Frediani\ncontact.jadefrediani@gmail.com · @jade.frediani`
+          body: `Bonjour l’équipe ${br.name},\n\nJe me permets une courte relance suite à mon message de la semaine dernière concernant Jade Frediani (mannequin commercial, beauté & bijoux - réf. L’Oréal Paris, Cluse, Calzedonia).\n\nSon book et sa Comp Card restent visibles en 1 clic ici : ${bookUrl}\nSi vous préparez vos prochains shootings e-shop, bijoux ou vidéos UGC, je reste disponible pour vous transmettre ses disponibilités ou une proposition adaptée.\n\nBelle journée,\nJimmy Frediani - Gestion planning & booking de Jade Frediani\ncontact.jadefrediani@gmail.com · @jade.frediani`
         };
       }
       if (angle === 'studio') {
         return {
-          subject: `Fichier Mannequin Commercial / E-Shop (1m70 · 34 FR) pour ${br.name} — Jade Frediani`,
-          body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et j’assure la coordination planning & booking de Jade Frediani (27 ans), mannequin commercial, beauté, bijoux et e-commerce basée dans le Var (véhiculée sur toute la région PACA et régulièrement sur Paris).\n\n${hook}\n\n• Mensurations stables : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · Permis B, véhiculée.\n• Références clients : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris, Soera.\n• Atout bonus : également prothésiste ongulaire (mains & ongles impeccables pour vos gros plans bijoux/beauté).\n• Book complet & Comp Card A5 : ${bookUrl}\n• Comp Card directe : ${cardUrl}\n• Instagram : @jade.frediani\n\nJade travaille directement en CDD d’usage (ou via agence selon votre process de production) et est très réactive pour les demandes de dernière minute. Pouvez-vous l’intégrer à votre fichier casting / mannequins ?\n\nBien cordialement,\nJimmy Frediani — Coordination booking de Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+          subject: `Fichier Mannequin Commercial / E-Shop (1m70 · 34 FR) pour ${br.name} - Jade Frediani`,
+          body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et j’assure la coordination planning & booking de Jade Frediani (27 ans), mannequin commercial, beauté, bijoux et e-commerce basée dans le Var (véhiculée sur toute la région PACA et régulièrement sur Paris).\n\n${hook}\n\n• Mensurations stables : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · Permis B, véhiculée.\n• Références clients : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris, Soera.\n• Atout bonus : également prothésiste ongulaire (mains & ongles impeccables pour vos gros plans bijoux/beauté).\n• Book complet & Comp Card A5 : ${bookUrl}\n• Comp Card directe : ${cardUrl}\n• Instagram : @jade.frediani\n\nJade travaille directement en CDD d’usage (ou via agence selon votre process de production) et est très réactive pour les demandes de dernière minute. Pouvez-vous l’intégrer à votre fichier casting / mannequins ?\n\nBien cordialement,\nJimmy Frediani - Coordination booking de Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
         };
       }
       if (angle === 'hands') {
         return {
-          subject: `Mannequin Mains, Bijoux & Beauté pour ${br.name} — Jade Frediani (Var / Paris)`,
-          body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et je gère le planning et le booking de Jade Frediani (27 ans), mannequin beauté/commercial (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris) et également prothésiste ongulaire professionnelle.\n\n${hook}\n\n• Atout rare : mains, cuticules et ongles naturels irréprochables en permanence (main gauche 100 % vierge, gros plans bijoux, vernis et skincare prêts à tourner).\n• Portfolio (onglet Bijoux & Mains) : ${bookUrl}\n• Comp Card A5 : ${cardUrl}\n• Instagram : @jade.frediani\n\nPour vos shootings, le contrat se fait directement avec Jade (CDD d’usage mannequin ou via agence), ou en pack vidéos UGC facturé directement par sa micro-entreprise. Seriez-vous ouverts à recevoir ses disponibilités pour vos prochains shootings ?\n\nBien cordialement,\nJimmy Frediani — Booking & coordination pour Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+          subject: `Mannequin Mains, Bijoux & Beauté pour ${br.name} - Jade Frediani (Var / Paris)`,
+          body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et je gère le planning et le booking de Jade Frediani (27 ans), mannequin beauté/commercial (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris) et également prothésiste ongulaire professionnelle.\n\n${hook}\n\n• Atout rare : mains, cuticules et ongles naturels irréprochables en permanence (main gauche 100 % vierge, gros plans bijoux, vernis et skincare prêts à tourner).\n• Portfolio (onglet Bijoux & Mains) : ${bookUrl}\n• Comp Card A5 : ${cardUrl}\n• Instagram : @jade.frediani\n\nPour vos shootings, le contrat se fait directement avec Jade (CDD d’usage mannequin ou via agence), ou en pack vidéos UGC facturé directement par sa micro-entreprise. Seriez-vous ouverts à recevoir ses disponibilités pour vos prochains shootings ?\n\nBien cordialement,\nJimmy Frediani - Booking & coordination pour Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
         };
       }
       if (angle === 'ugc') {
         return {
-          subject: `Proposition Pack Vidéos UGC & Visuels solaires pour ${br.name} — Jade Frediani`,
-          body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et j’assure la coordination booking de Jade Frediani (27 ans — mannequin beauté & créatrice de contenus UGC basée dans le Var, déjà choisie par L’Oréal Paris, Cluse et Calzedonia).\n\n${hook}\n\nNous proposons aux marques un format simple et très qualitatif tourné en lumière naturelle méditerranéenne :\n• Pack Découverte (1 vidéo 9:16 montée + 3 photos lifestyle/produit) ou Pack Campagne (3 vidéos UGC avec hooks variés : démonstration, unboxing, face caméra).\n• Facturation simple et directe par la micro-entreprise de Jade (TVA non applicable, art. 293 B CGI) avec cession de droits adaptée à vos besoins (organique ou Ads 3 mois).\n\n• Portfolio & aperçu visuel : ${bookUrl}\n• Instagram : @jade.frediani\n\nSouhaitez-vous que je vous envoie nos idées de concepts sur-mesure pour ${br.name} ?\n\nBelle journée,\nJimmy Frediani — Coordination booking de Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+          subject: `Proposition Pack Vidéos UGC & Visuels solaires pour ${br.name} - Jade Frediani`,
+          body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et j’assure la coordination booking de Jade Frediani (27 ans - mannequin beauté & créatrice de contenus UGC basée dans le Var, déjà choisie par L’Oréal Paris, Cluse et Calzedonia).\n\n${hook}\n\nNous proposons aux marques un format simple et très qualitatif tourné en lumière naturelle méditerranéenne :\n• Pack Découverte (1 vidéo 9:16 montée + 3 photos lifestyle/produit) ou Pack Campagne (3 vidéos UGC avec hooks variés : démonstration, unboxing, face caméra).\n• Facturation simple et directe par la micro-entreprise de Jade (TVA non applicable, art. 293 B CGI) avec cession de droits adaptée à vos besoins (organique ou Ads 3 mois).\n\n• Portfolio & aperçu visuel : ${bookUrl}\n• Instagram : @jade.frediani\n\nSouhaitez-vous que je vous envoie nos idées de concepts sur-mesure pour ${br.name} ?\n\nBelle journée,\nJimmy Frediani - Coordination booking de Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
         };
       }
       return {
-        subject: `Proposition Mannequin Commercial / E-Shop (1m70 · 34 FR) pour ${br.name} — Jade Frediani`,
-        body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et je gère le planning et le booking de Jade Frediani (27 ans), mannequin commercial, beauté, e-commerce et bridal basée en Provence (Var) et régulièrement à Paris.\n\n${hook}\n\n• Mensurations : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair.\n• Références récentes : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris, Soera.\n• Portfolio complet & Polas : ${bookUrl}\n• Comp Card A5 : ${cardUrl}\n• Instagram : @jade.frediani\n\nJade est disponible très rapidement pour vos prochains shootings e-shop, campagnes ou lookbooks (embauche directe en CDD d’usage ou via agence selon votre process). Puis-je vous faire parvenir ses prochaines disponibilités ?\n\nBien cordialement,\nJimmy Frediani — Gestion planning & booking de Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        subject: `Proposition Mannequin Commercial / E-Shop (1m70 · 34 FR) pour ${br.name} - Jade Frediani`,
+        body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et je gère le planning et le booking de Jade Frediani (27 ans), mannequin commercial, beauté, e-commerce et bridal basée en Provence (Var) et régulièrement à Paris.\n\n${hook}\n\n• Mensurations : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair.\n• Références récentes : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris, Soera.\n• Portfolio complet & Polas : ${bookUrl}\n• Comp Card A5 : ${cardUrl}\n• Instagram : @jade.frediani\n\nJade est disponible très rapidement pour vos prochains shootings e-shop, campagnes ou lookbooks (embauche directe en CDD d’usage ou via agence selon votre process). Puis-je vous faire parvenir ses prochaines disponibilités ?\n\nBien cordialement,\nJimmy Frediani - Gestion planning & booking de Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
       };
     }
 
@@ -1687,13 +1741,13 @@
       document.getElementById('emSubtitle').textContent = 'Voix Jade (à envoyer depuis contact.jadefrediani@gmail.com)';
       document.getElementById('emTplAgencies').classList.remove('hidden');
       document.getElementById('emTplBrands').classList.add('hidden');
-      document.getElementById('emAttachTip').innerHTML = '📎 <strong>Rappel :</strong> joins ta <strong>Comp Card PDF</strong> + tes <strong>4 Polas JPEG</strong> (&lt; 4 Mo) une fois Gmail ouvert.';
+      document.getElementById('emAttachTip').innerHTML = '<strong>Rappel :</strong> joins ta <strong>Comp Card PDF</strong> + tes <strong>4 Polas JPEG</strong> (&lt; 4 Mo) une fois Gmail ouvert.';
       document.getElementById('inEmTo').value = ag.email || '';
       document.getElementById('inEmSubject').value = (!forceTpl && ag.draftSubject) ? ag.draftSubject : baseDraft.subject;
       document.getElementById('inEmBody').value = (!forceTpl && ag.draftBody) ? ag.draftBody : baseDraft.body;
       const banner = document.getElementById('emWebFormBanner');
-      if (!ag.email && ag.url) { banner.innerHTML = `💡 <strong>Formulaire officiel :</strong> <a href="${esc(ag.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">ouvrir la page candidature ${esc(ag.name)} ↗</a> (ou ajoute un email ci-dessous).`; banner.classList.remove('hidden'); }
-      else if (ag.email && ag.url) { banner.innerHTML = `✨ <strong>Double canal :</strong> email direct (<strong>${esc(ag.email)}</strong>) + formulaire officiel (<a href="${esc(ag.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">ouvrir ↗</a>).`; banner.classList.remove('hidden'); }
+      if (!ag.email && ag.url) { banner.innerHTML = `<strong>Formulaire officiel :</strong> <a href="${esc(ag.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">ouvrir la page candidature ${esc(ag.name)} ↗</a> (ou ajoute un email ci-dessous).`; banner.classList.remove('hidden'); }
+      else if (ag.email && ag.url) { banner.innerHTML = `<strong>Double canal :</strong> email direct (<strong>${esc(ag.email)}</strong>) + formulaire officiel (<a href="${esc(ag.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">ouvrir ↗</a>).`; banner.classList.remove('hidden'); }
       else banner.classList.add('hidden');
       document.querySelectorAll('[data-em-tpl]').forEach((b) => b.classList.toggle('active', b.dataset.emTpl === defaultTpl));
       document.getElementById('emailModal').classList.remove('hidden');
@@ -1707,15 +1761,15 @@
       const defaultTpl = forceTpl || (br.status === 'sent' ? 'followup' : (br.angle || 'shoot'));
       const baseDraft = getBrandDraft(br, defaultTpl);
       document.getElementById('emAgencyTitle').textContent = `Démarchage · ${br.name}`;
-      document.getElementById('emSubtitle').textContent = 'Voix Jimmy (Booking Manager bénévole) — modifiable avant Gmail';
+      document.getElementById('emSubtitle').textContent = 'Voix Jimmy (Booking Manager bénévole) - modifiable avant Gmail';
       document.getElementById('emTplAgencies').classList.add('hidden');
       document.getElementById('emTplBrands').classList.remove('hidden');
-      document.getElementById('emAttachTip').innerHTML = '📎 <strong>Rappel Booking Jimmy :</strong> les liens Portfolio &amp; Comp Card sont déjà dans le mail. Si la marque répond positif, Jade signe et encaisse en direct (CDD d’usage mannequin ou Micro-entreprise UGC).';
+      document.getElementById('emAttachTip').innerHTML = '<strong>Rappel Booking Jimmy :</strong> les liens Portfolio &amp; Comp Card sont déjà dans le mail. Si la marque répond positif, Jade signe et encaisse en direct (CDD d’usage mannequin ou Micro-entreprise UGC).';
       document.getElementById('inEmTo').value = br.email || '';
       document.getElementById('inEmSubject').value = (!forceTpl && br.draftSubject) ? br.draftSubject : baseDraft.subject;
       document.getElementById('inEmBody').value = (!forceTpl && br.draftBody) ? br.draftBody : baseDraft.body;
       const banner = document.getElementById('emWebFormBanner');
-      if (br.url) { banner.innerHTML = `🌐 <strong>Site marque :</strong> <a href="${esc(br.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">${esc(br.url)} ↗</a>${br.email ? ` · Contact vérifié : <strong>${esc(br.email)}</strong>` : ''}`; banner.classList.remove('hidden'); }
+      if (br.url) { banner.innerHTML = `<strong>Site marque :</strong> <a href="${esc(br.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">${esc(br.url)} ↗</a>${br.email ? ` · Contact vérifié : <strong>${esc(br.email)}</strong>` : ''}`; banner.classList.remove('hidden'); }
       else banner.classList.add('hidden');
       document.querySelectorAll('[data-br-tpl]').forEach((b) => b.classList.toggle('active', b.dataset.brTpl === defaultTpl));
       document.getElementById('emailModal').classList.remove('hidden');
@@ -1723,10 +1777,10 @@
     }
 
     function openUnpaidRelanceGmail(job) {
-      const su = `Suivi règlement mission du ${fmtFrDate(job.date)} — Jade Frediani`;
+      const su = `Suivi règlement mission du ${fmtFrDate(job.date)} - Jade Frediani`;
       const body = `Bonjour,\n\nJe me permets de revenir vers vous concernant le règlement de ma mission du ${fmtFrDate(job.date)} (${job.client}, montant ${fmtEur(Number(job.fee || 0) + Number(job.rights || 0))}).\n\nPourriez-vous me confirmer la date estimée de virement / bulletin de paie ?\n\nMerci beaucoup par avance,\nJade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`;
       window.open(`https://mail.google.com/mail/?view=cm&fs=1&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener');
-      showToast('Email de relance paiement ouvert dans Gmail ✓');
+      showToast('Email de relance paiement ouvert dans Gmail');
     }
 
     // ==================== RENDER ENGINE ====================
@@ -1739,10 +1793,13 @@
       document.getElementById('btnOpenSettings').classList.toggle('active', activeTab === 'settings');
       document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${activeTab}`));
 
-      // Show top KPIs on mobile only on Home ('today'), always on desktop
+      // Show/Hide KPIs according to user preference & mobile tab
       const kpiEl = document.getElementById('topKpiSection');
-      if (window.innerWidth < 640 && activeTab !== 'today') kpiEl.classList.add('hidden');
-      else kpiEl.classList.remove('hidden');
+      const kpiBar = document.getElementById('kpiToolbar');
+      const hideOnMobileTab = (window.innerWidth < 640 && activeTab !== 'today');
+      kpiBar.classList.toggle('hidden', hideOnMobileTab);
+      kpiEl.classList.toggle('hidden', hideOnMobileTab || kpisHidden);
+      document.getElementById('btnToggleKpis').textContent = kpisHidden ? 'Afficher les indicateurs' : 'Masquer les indicateurs';
 
       // Populate Top 4 KPIs
       const pctGoal = Math.min(100, Math.round((m.monthRev / Math.max(1, m.goal)) * 100));
@@ -1752,7 +1809,7 @@
       document.getElementById('kpiAgencies').textContent = `${m.sentCnt} / ${m.ags.length}`;
       document.getElementById('kpiAgenciesSub').textContent = `${m.signedCnt} signée${m.signedCnt > 1 ? 's' : ''} · ${m.brandSentCnt}/${m.brands.length} marques`;
       document.getElementById('kpiCastings').textContent = String(m.activeCastings.length);
-      document.getElementById('kpiCastingsSub').textContent = m.unpaidOver30.length > 0 ? `⚠️ ${m.unpaidOver30.length} impayé > 30 j` : `${m.jobs.length} missions totales`;
+      document.getElementById('kpiCastingsSub').textContent = m.unpaidOver30.length > 0 ? `${m.unpaidOver30.length} impayé > 30 j` : `${m.jobs.length} missions totales`;
       document.getElementById('kpiGoScore').textContent = `${m.goCount} / 4`;
       document.getElementById('kpiGoSub').textContent = m.goCount === 4 ? 'Prête transition !' : 'Objectif Liberté';
 
@@ -1764,8 +1821,8 @@
       document.getElementById('dTabAgencies').textContent = totalRelOutreach > 0 ? `Agences & Marques (${totalRelOutreach})` : 'Agences & Marques';
       document.getElementById('btnOutreachAgencies').classList.toggle('active', outreachSub === 'agencies');
       document.getElementById('btnOutreachBrands').classList.toggle('active', outreachSub === 'brands');
-      document.getElementById('btnOutreachAgencies').textContent = `🏛️ Agences (${m.sentCnt}/${m.ags.length})`;
-      document.getElementById('btnOutreachBrands').textContent = `✨ Marques & Studios · Jimmy (${m.brandSentCnt}/${m.brands.length})`;
+      document.getElementById('btnOutreachAgencies').textContent = `Agences (${m.sentCnt}/${m.ags.length})`;
+      document.getElementById('btnOutreachBrands').textContent = `Marques & Studios · Jimmy (${m.brandSentCnt}/${m.brands.length})`;
       document.getElementById('paneAgenciesList').classList.toggle('hidden', outreachSub !== 'agencies');
       document.getElementById('paneBrandsList').classList.toggle('hidden', outreachSub !== 'brands');
       document.getElementById('paneAujAgenda').classList.toggle('hidden', todaySub !== 'agenda');
@@ -1786,21 +1843,88 @@
     }
 
     function renderAgenda(m) {
-      const filters = [{ id: 'all', label: `Tout (${m.jobs.length})` }, { id: 'upcoming', label: 'À venir' }, { id: 'model', label: 'Mannequin' }, { id: 'ugc', label: 'UGC' }];
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const addD = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+      const isCal = jobViewMode === 'cal';
+      document.getElementById('btnJobViewCal').classList.toggle('active', isCal);
+      document.getElementById('btnJobViewList').classList.toggle('active', !isCal);
+      document.getElementById('jobCalWrap').classList.toggle('hidden', !isCal);
+      document.getElementById('jobListControls').classList.toggle('hidden', isCal);
+
+      const filters = [
+        { id: 'all', label: `Tout (${m.jobs.length})` },
+        { id: 'week', label: '7 jours' },
+        { id: 'month', label: 'Ce mois' },
+        { id: '3months', label: '3 mois' },
+        { id: 'custom', label: 'Personnalisée' },
+        { id: 'model', label: 'Mannequin' },
+        { id: 'ugc', label: 'UGC' }
+      ];
       document.getElementById('jobFilters').innerHTML = filters.map((f) => `<button type="button" class="pill-btn ${activeJobFilter === f.id ? 'active' : ''}" data-jf="${f.id}">${f.label}</button>`).join('');
-      document.querySelectorAll('[data-jf]').forEach((b) => b.addEventListener('click', () => { activeJobFilter = b.dataset.jf; renderAgenda(getCareerMetrics()); }));
+      document.querySelectorAll('[data-jf]').forEach((b) => b.addEventListener('click', () => {
+        activeJobFilter = b.dataset.jf;
+        if (activeJobFilter === 'custom' && !document.getElementById('inJobFrom').value) {
+          document.getElementById('inJobFrom').value = todayIso();
+          document.getElementById('inJobTo').value = addD(60);
+        }
+        renderAgenda(getCareerMetrics());
+      }));
+      document.getElementById('jobCustomRange').classList.toggle('hidden', activeJobFilter !== 'custom');
 
       const today = todayIso();
-      const list = [...m.jobs].filter((j) => {
-        if (activeJobFilter === 'upcoming') return (j.date || '') >= today;
-        if (activeJobFilter === 'model') return j.type !== 'ugc';
-        if (activeJobFilter === 'ugc') return j.type === 'ugc';
-        return true;
-      }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      let list = [];
+      if (isCal) {
+        const byDate = new Map();
+        m.jobs.forEach((j) => { if (!j.date) return; if (!byDate.has(j.date)) byDate.set(j.date, []); byDate.get(j.date).push(j); });
+        const firstDay = new Date(jobCalYear, jobCalMonth, 1);
+        const monthLbl = firstDay.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+        document.getElementById('jobCalTitle').textContent = monthLbl;
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(jobCalYear, jobCalMonth + 1, 0).getDate();
+        const prevDays = new Date(jobCalYear, jobCalMonth, 0).getDate();
+        const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+        let html = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map((d) => `<div class="cal-dow">${d}</div>`).join('');
+        for (let i = 0; i < totalCells; i++) {
+          let y = jobCalYear, mo = jobCalMonth, d = 1, other = false;
+          if (i < startOffset) { d = prevDays - startOffset + i + 1; mo = jobCalMonth - 1; if (mo < 0) { mo = 11; y--; } other = true; }
+          else if (i >= startOffset + daysInMonth) { d = i - startOffset - daysInMonth + 1; mo = jobCalMonth + 1; if (mo > 11) { mo = 0; y++; } other = true; }
+          else d = i - startOffset + 1;
+          const iso = `${y}-${pad2(mo + 1)}-${pad2(d)}`;
+          const dayJobs = byDate.get(iso) || [];
+          const hasM = dayJobs.some((x) => x.type !== 'ugc');
+          const hasU = dayJobs.some((x) => x.type === 'ugc');
+          const cls = ['cal-cell', other ? 'other-m' : '', iso === today ? 'is-today' : '', iso === jobSelectedDay ? 'is-selected' : ''].filter(Boolean).join(' ');
+          html += `<button type="button" class="${cls}" data-jcal-day="${iso}"><span class="cal-num tabular">${d}</span><div class="cal-dots">${hasM ? '<span class="cal-dot-m"></span>' : ''}${hasU ? '<span class="cal-dot-u"></span>' : ''}${dayJobs.length ? `<span class="cal-cnt">${dayJobs.length}</span>` : ''}</div></button>`;
+        }
+        document.getElementById('jobCalGrid').innerHTML = html;
+        document.querySelectorAll('[data-jcal-day]').forEach((b) => b.addEventListener('click', () => {
+          jobSelectedDay = jobSelectedDay === b.dataset.jcalDay ? '' : b.dataset.jcalDay;
+          if (jobSelectedDay) document.getElementById('inJobDate').value = jobSelectedDay;
+          renderAgenda(getCareerMetrics());
+        }));
+        const ym = `${jobCalYear}-${pad2(jobCalMonth + 1)}`;
+        list = [...m.jobs].filter((j) => jobSelectedDay ? j.date === jobSelectedDay : String(j.date || '').startsWith(ym)).sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+        document.getElementById('jobCalSelLbl').textContent = jobSelectedDay ? `Missions du ${fmtFrDate(jobSelectedDay)} (${list.length})` : `Missions de ${monthLbl} (${list.length})`;
+        document.getElementById('btnJobCalAllMonth').classList.toggle('hidden', !jobSelectedDay);
+      } else {
+        list = [...m.jobs].filter((j) => {
+          const dt = j.date || '';
+          if (activeJobFilter === 'week') return dt >= today && dt <= addD(7);
+          if (activeJobFilter === 'month') { const ym = today.slice(0, 7); return dt.startsWith(ym); }
+          if (activeJobFilter === '3months') return dt >= today && dt <= addD(92);
+          if (activeJobFilter === 'custom') {
+            const f = document.getElementById('inJobFrom').value || '0000-01-01', t = document.getElementById('inJobTo').value || '9999-12-31';
+            return dt >= f && dt <= t;
+          }
+          if (activeJobFilter === 'model') return j.type !== 'ugc';
+          if (activeJobFilter === 'ugc') return j.type === 'ugc';
+          return true;
+        }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      }
 
       document.getElementById('jobsCountHint').textContent = `${list.length} mission${list.length > 1 ? 's' : ''}`;
       const typeLbl = { model_agency: 'Mannequin Agence', model_direct: 'Mannequin CDD', ugc: 'UGC Micro' };
-      const jStLbl = { casting: ['Casting', 'tag-stone'], option: ['Option', 'tag-warn'], confirmed: ['Confirmé', 'tag-dark'], paid: ['Payé ✓', 'tag-ok'] };
+      const jStLbl = { casting: ['Casting', 'tag-stone'], option: ['Option', 'tag-warn'], confirmed: ['Confirmé', 'tag-dark'], paid: ['Payé', 'tag-ok'] };
 
       document.getElementById('jobsList').innerHTML = list.length === 0
         ? '<div class="item-row" style="text-align:center;color:var(--muted);font-size:12px;">Aucun casting ou tournage enregistré. Clique sur <strong>+ Casting / Job</strong> dès ta première piste !</div>'
@@ -1819,9 +1943,9 @@
                     <strong style="font-size:14px;">${esc(j.client)}</strong>
                     <span class="tag ${sCls}">${sTxt}</span>
                     <span class="tag tag-stone">${typeLbl[j.type] || j.type}</span>
-                    ${linkedOut > 0 ? `<span class="tag tag-warn">🚂 Frais −${fmtEur(linkedOut)} · Net ~${fmtEur(estNetJob)}</span>` : ''}
+                    ${linkedOut > 0 ? `<span class="tag tag-warn">Frais −${fmtEur(linkedOut)} · Net ~${fmtEur(estNetJob)}</span>` : ''}
                     ${linkedReimb > 0 ? `<span class="tag tag-ok">Frais remb. ${fmtEur(linkedReimb)}</span>` : ''}
-                    ${overdue ? `<span class="tag tag-err">⚠️ Impayé J+${daysSince(j.date)}</span>` : ''}
+                    ${overdue ? `<span class="tag tag-err">Impayé J+${daysSince(j.date)}</span>` : ''}
                   </div>
                   <div style="font-size:12px; color:var(--muted); margin-top:4px;">
                     ${esc(fmtFrDate(j.date))}${j.time ? ` à ${esc(j.time)}` : ''}${j.location ? ` · ${esc(j.location)}` : ''} · Cachet <strong>${fmtEur(j.fee)}</strong>${Number(j.rights) ? ` + Droits <strong>${fmtEur(j.rights)}</strong>` : ''}${Number(j.expenses) ? ` · Indemnité ${fmtEur(j.expenses)}` : ''}${j.notes ? ` · ${esc(j.notes)}` : ''}
@@ -1833,12 +1957,12 @@
                     <option value="casting" ${j.status === 'casting' ? 'selected' : ''}>Casting</option>
                     <option value="option" ${j.status === 'option' ? 'selected' : ''}>Option</option>
                     <option value="confirmed" ${j.status === 'confirmed' ? 'selected' : ''}>Confirmé</option>
-                    <option value="paid" ${j.status === 'paid' ? 'selected' : ''}>Payé ✓</option>
+                    <option value="paid" ${j.status === 'paid' ? 'selected' : ''}>Payé</option>
                   </select>
                   <button type="button" data-job-addexp="${j.id}" class="btn-outline" style="padding:5px 9px; font-size:11px;" title="Assigner un frais de déplacement à cette mission">+ Frais</button>
-                  <button type="button" data-job-ics="${j.id}" class="btn-outline" style="padding:5px 9px; font-size:11px;" title="Ajouter au Calendrier iPhone">📅 .ics</button>
+                  <button type="button" data-job-ics="${j.id}" class="btn-outline" style="padding:5px 9px; font-size:11px;" title="Ajouter au Calendrier iPhone">.ics</button>
                   <button type="button" data-job-pdf="${j.id}" class="btn-outline" style="padding:5px 9px; font-size:11px;">PDF</button>
-                  <button type="button" data-job-del="${j.id}" class="btn-danger" style="padding:5px 9px; font-size:11px;">✕</button>
+                  <button type="button" data-job-del="${j.id}" class="btn-danger" style="padding:5px 9px; font-size:11px;">&times;</button>
                 </div>
               </div>
             </div>`;
@@ -1852,7 +1976,7 @@
         document.getElementById('expForm').classList.remove('hidden');
         if (!document.getElementById('inExpDate').value) document.getElementById('inExpDate').value = j.date || todayIso();
         document.getElementById('cardExpenses').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast(`Frais pré-lié à « ${j.client} » ✓`);
+        showToast(`Frais pré-lié à « ${j.client} »`);
       }));
       document.querySelectorAll('[data-job-ics]').forEach((b) => b.addEventListener('click', () => { const j = state.jobs.find((x) => x.id === b.dataset.jobIcs); if (j) exportJobIcs(j); }));
       document.querySelectorAll('[data-job-pdf]').forEach((b) => b.addEventListener('click', () => { const j = state.jobs.find((x) => x.id === b.dataset.jobPdf); if (j) openJobInvoicePdf(j); }));
@@ -1872,13 +1996,13 @@
       const safeOpt = (val, lbl) => `<option value="${esc(val)}">${esc(lbl)}</option>`;
       let html = safeOpt('none||', 'Général (non rattaché)');
       if ((state.jobs || []).length) {
-        html += `<optgroup label="🎯 Missions & Castings">${state.jobs.map((j) => safeOpt(`job|${j.id}|${j.client} (${fmtFrDate(j.date)})`, `${j.client} — ${fmtFrDate(j.date)}`)).join('')}</optgroup>`;
+        html += `<optgroup label="Missions & Castings">${state.jobs.map((j) => safeOpt(`job|${j.id}|${j.client} (${fmtFrDate(j.date)})`, `${j.client} - ${fmtFrDate(j.date)}`)).join('')}</optgroup>`;
       }
       if ((state.agencies || []).length) {
-        html += `<optgroup label="🏛️ Agences">${state.agencies.map((a) => safeOpt(`agency|${a.id}|${a.name}`, a.name)).join('')}</optgroup>`;
+        html += `<optgroup label="Agences">${state.agencies.map((a) => safeOpt(`agency|${a.id}|${a.name}`, a.name)).join('')}</optgroup>`;
       }
       if ((state.brands || []).length) {
-        html += `<optgroup label="✨ Marques & Studios">${state.brands.map((b) => safeOpt(`brand|${b.id}|${b.name}`, b.name)).join('')}</optgroup>`;
+        html += `<optgroup label="Marques & Studios">${state.brands.map((b) => safeOpt(`brand|${b.id}|${b.name}`, b.name)).join('')}</optgroup>`;
       }
       sel.innerHTML = html;
       if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
@@ -1911,8 +2035,8 @@
         { id: 'all', label: `Tous (${m.exps.length})` },
         { id: 'out', label: 'À ma charge' },
         { id: 'reimb', label: 'Remboursés' },
-        { id: 'job', label: '🎯 Missions' },
-        { id: 'org', label: '🏛️ Agences / Marques' }
+        { id: 'job', label: 'Missions' },
+        { id: 'org', label: 'Agences / Marques' }
       ];
       document.getElementById('expFilters').innerHTML = expF.map((f) => `<button type="button" class="pill-btn ${activeExpFilter === f.id ? 'active' : ''}" data-ef="${f.id}">${f.label}</button>`).join('');
       document.querySelectorAll('[data-ef]').forEach((btn) => btn.addEventListener('click', () => { activeExpFilter = btn.dataset.ef; renderFinances(getCareerMetrics()); }));
@@ -1932,8 +2056,8 @@
       const entBox = document.getElementById('expEntitySummary');
       if (entArr.length) {
         entBox.classList.remove('hidden');
-        entBox.innerHTML = `<strong style="display:block; margin-bottom:5px;">📊 Cumul des frais par mission / agence / marque :</strong><div style="display:flex; flex-wrap:wrap; gap:6px;">${entArr.slice(0, 8).map((x) => {
-          const ico = x.type === 'job' ? '🎯' : (x.type === 'agency' ? '🏛️' : '✨');
+        entBox.innerHTML = `<strong style="display:block; margin-bottom:5px;">Cumul des frais par mission / agence / marque :</strong><div style="display:flex; flex-wrap:wrap; gap:6px;">${entArr.slice(0, 8).map((x) => {
+          const ico = x.type === 'job' ? '' : (x.type === 'agency' ? '' : '');
           return `<span class="tag tag-stone" style="background:#FFFFFF; border:1px solid var(--border);">${ico} ${esc(x.label)} : <strong>${fmtEur(x.out)}</strong>${x.reimb ? ` (+${fmtEur(x.reimb)} remb.)` : ''}</span>`;
         }).join('')}</div>`;
       } else entBox.classList.add('hidden');
@@ -1950,14 +2074,14 @@
         ? '<div class="item-row" style="text-align:center;color:var(--muted);font-size:12px;">Aucun frais enregistré dans ce filtre (TGV, essence, hôtel, coiffure…).</div>'
         : sortedExp.slice(0, 40).map((e) => {
             const linkBadge = (e.linkType && e.linkType !== 'none' && e.linkLabel)
-              ? `<span class="tag ${e.linkType === 'job' ? 'tag-dark' : 'tag-warn'}">${e.linkType === 'job' ? '🎯' : (e.linkType === 'agency' ? '🏛️' : '✨')} ${esc(e.linkLabel)}</span>`
+              ? `<span class="tag ${e.linkType === 'job' ? 'tag-dark' : 'tag-warn'}">${e.linkType === 'job' ? '' : (e.linkType === 'agency' ? '' : '')} ${esc(e.linkLabel)}</span>`
               : '<span class="tag tag-stone">Général</span>';
-            return `<div class="item-row"><div class="item-top"><div style="min-width:0; flex:1;"><div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;"><strong>${esc(e.label)}</strong><span class="tag tag-stone">${esc(e.category)}</span>${linkBadge}<span class="tag ${e.reimbursed ? 'tag-ok' : 'tag-stone'}">${e.reimbursed ? '✓ Remboursé' : 'À charge'}</span></div><div style="font-size:11px; color:var(--muted); margin-top:3px;">${esc(fmtFrDate(e.date))}</div></div><div style="display:flex; align-items:center; gap:6px;"><strong class="tabular">${fmtDec(e.amount)}</strong><button type="button" data-toggle-reimb="${e.id}" class="btn-outline" style="padding:4px 8px; font-size:11px;" title="Basculer Remboursé / À ma charge">${e.reimbursed ? 'À charge' : 'Remb. ✓'}</button><button type="button" data-del-exp="${e.id}" class="btn-danger" style="padding:4px 9px; font-size:11px;">✕</button></div></div></div>`;
+            return `<div class="item-row"><div class="item-top"><div style="min-width:0; flex:1;"><div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;"><strong>${esc(e.label)}</strong><span class="tag tag-stone">${esc(e.category)}</span>${linkBadge}<span class="tag ${e.reimbursed ? 'tag-ok' : 'tag-stone'}">${e.reimbursed ? 'Remboursé' : 'À charge'}</span></div><div style="font-size:11px; color:var(--muted); margin-top:3px;">${esc(fmtFrDate(e.date))}</div></div><div style="display:flex; align-items:center; gap:6px;"><strong class="tabular">${fmtDec(e.amount)}</strong><button type="button" data-toggle-reimb="${e.id}" class="btn-outline" style="padding:4px 8px; font-size:11px;" title="Basculer Remboursé / À ma charge">${e.reimbursed ? 'À charge' : 'Remb.'}</button><button type="button" data-del-exp="${e.id}" class="btn-danger" style="padding:4px 9px; font-size:11px;">&times;</button></div></div></div>`;
           }).join('');
 
       document.querySelectorAll('[data-toggle-reimb]').forEach((btn) => btn.addEventListener('click', () => {
         const exp = state.expenses.find((x) => x.id === btn.dataset.toggleReimb);
-        if (exp) { exp.reimbursed = !exp.reimbursed; saveWorkspaceCloud(); renderAll(); showToast(exp.reimbursed ? 'Marqué remboursé ✓' : 'Remis à ta charge'); }
+        if (exp) { exp.reimbursed = !exp.reimbursed; saveWorkspaceCloud(); renderAll(); showToast(exp.reimbursed ? 'Marqué remboursé' : 'Remis à ta charge'); }
       }));
       document.querySelectorAll('[data-del-exp]').forEach((btn) => btn.addEventListener('click', () => {
         const snap = JSON.stringify(state);
@@ -1970,45 +2094,45 @@
     function renderRelances(m) {
       const blocks = [];
       if (m.unpaidOver30.length > 0) {
-        blocks.push('<div style="font-size:12px; font-weight:700; color:var(--err);">💸 Cachets / Factures impayés (&gt; 30 jours)</div>');
+        blocks.push('<div style="font-size:12px; font-weight:700; color:var(--err);">Cachets / Factures impayés (&gt; 30 jours)</div>');
         m.unpaidOver30.forEach((j) => {
-          blocks.push(`<div class="item-row alert"><div class="item-top"><div><strong>${esc(j.client)}</strong> <span class="tag tag-err">J+${daysSince(j.date)}</span><div style="font-size:12px; color:var(--muted); margin-top:3px;">Mission du ${esc(fmtFrDate(j.date))} · <strong>${fmtEur(Number(j.fee || 0) + Number(j.rights || 0))}</strong></div></div><div style="display:flex; flex-wrap:wrap; gap:6px;"><button type="button" data-rel-pay="${j.id}" class="btn-dark" style="padding:6px 12px; font-size:11px;">✉️ Relancer paiement</button><button type="button" data-mark-paid="${j.id}" class="btn-ok" style="padding:6px 12px; font-size:11px;">Payé ✓</button></div></div></div>`);
+          blocks.push(`<div class="item-row alert"><div class="item-top"><div><strong>${esc(j.client)}</strong> <span class="tag tag-err">J+${daysSince(j.date)}</span><div style="font-size:12px; color:var(--muted); margin-top:3px;">Mission du ${esc(fmtFrDate(j.date))} · <strong>${fmtEur(Number(j.fee || 0) + Number(j.rights || 0))}</strong></div></div><div style="display:flex; flex-wrap:wrap; gap:6px;"><button type="button" data-rel-pay="${j.id}" class="btn-dark" style="padding:6px 12px; font-size:11px;">Relancer paiement</button><button type="button" data-mark-paid="${j.id}" class="btn-ok" style="padding:6px 12px; font-size:11px;">Payé</button></div></div></div>`);
         });
       }
       if (m.dueFollowups.length > 0) {
-        blocks.push('<div style="font-size:12px; font-weight:700; color:var(--warn); margin-top:6px;">📩 Agences à relancer (J+10 sans retour · voix Jade)</div>');
+        blocks.push('<div style="font-size:12px; font-weight:700; color:var(--warn); margin-top:6px;">Agences à relancer (J+10 sans retour · voix Jade)</div>');
         m.dueFollowups.forEach((a) => {
-          blocks.push(`<div class="item-row alert"><div class="item-top"><div><strong>${esc(a.name)}</strong> <span class="tag tag-warn">Envoyé le ${esc(fmtFrDate(a.sentDate))} (J+${daysSince(a.sentDate)})</span><div style="font-size:12px; color:var(--muted); margin-top:3px;">${esc(a.city)}</div></div><button type="button" data-rel-ag="${a.id}" class="btn-dark" style="padding:6px 12px; font-size:11px;">✉️ Relancer (Gmail)</button></div></div>`);
+          blocks.push(`<div class="item-row alert"><div class="item-top"><div><strong>${esc(a.name)}</strong> <span class="tag tag-warn">Envoyé le ${esc(fmtFrDate(a.sentDate))} (J+${daysSince(a.sentDate)})</span><div style="font-size:12px; color:var(--muted); margin-top:3px;">${esc(a.city)}</div></div><button type="button" data-rel-ag="${a.id}" class="btn-dark" style="padding:6px 12px; font-size:11px;">Relancer (Gmail)</button></div></div>`);
         });
       }
       if (m.dueBrandFollowups.length > 0) {
-        blocks.push('<div style="font-size:12px; font-weight:700; color:var(--accent); margin-top:6px;">✨ Marques &amp; UGC à relancer (J+7 sans retour · voix Jimmy)</div>');
+        blocks.push('<div style="font-size:12px; font-weight:700; color:var(--accent); margin-top:6px;">Marques &amp; UGC à relancer (J+7 sans retour · voix Jimmy)</div>');
         m.dueBrandFollowups.forEach((b) => {
-          blocks.push(`<div class="item-row alert"><div class="item-top"><div><strong>${esc(b.name)}</strong> <span class="tag tag-warn">Contactée le ${esc(fmtFrDate(b.sentDate))} (J+${daysSince(b.sentDate)})</span><div style="font-size:12px; color:var(--muted); margin-top:3px;">${esc(b.city)}</div></div><button type="button" data-rel-br="${b.id}" class="btn-dark" style="padding:6px 12px; font-size:11px;">✉️ Relancer (voix Jimmy)</button></div></div>`);
+          blocks.push(`<div class="item-row alert"><div class="item-top"><div><strong>${esc(b.name)}</strong> <span class="tag tag-warn">Contactée le ${esc(fmtFrDate(b.sentDate))} (J+${daysSince(b.sentDate)})</span><div style="font-size:12px; color:var(--muted); margin-top:3px;">${esc(b.city)}</div></div><button type="button" data-rel-br="${b.id}" class="btn-dark" style="padding:6px 12px; font-size:11px;">Relancer (voix Jimmy)</button></div></div>`);
         });
       }
-      document.getElementById('relancesBody').innerHTML = blocks.length ? blocks.join('') : '<div class="item-row" style="text-align:center; color:var(--ok); background:var(--ok-bg); border-color:#C3DFCF; font-size:13px;">✓ Aucune relance en retard ni impayé &gt; 30 jours ! Tout est sous contrôle.</div>';
+      document.getElementById('relancesBody').innerHTML = blocks.length ? blocks.join('') : '<div class="item-row" style="text-align:center; color:var(--ok); background:var(--ok-bg); border-color:#C3DFCF; font-size:13px;">Aucune relance en retard ni impayé &gt; 30 jours ! Tout est sous contrôle.</div>';
       document.querySelectorAll('[data-rel-ag]').forEach((b) => b.addEventListener('click', () => openAgencyEmailModal(b.dataset.relAg, 'followup')));
       document.querySelectorAll('[data-rel-br]').forEach((b) => b.addEventListener('click', () => openBrandEmailModal(b.dataset.relBr, 'followup')));
       document.querySelectorAll('[data-rel-pay]').forEach((b) => b.addEventListener('click', () => { const j = state.jobs.find((x) => x.id === b.dataset.relPay); if (j) openUnpaidRelanceGmail(j); }));
-      document.querySelectorAll('[data-mark-paid]').forEach((b) => b.addEventListener('click', () => { const j = state.jobs.find((x) => x.id === b.dataset.markPaid); if (j) { j.status = 'paid'; saveWorkspaceCloud(); renderAll(); showToast(`${j.client} marquée Payée ✓`); } }));
+      document.querySelectorAll('[data-mark-paid]').forEach((b) => b.addEventListener('click', () => { const j = state.jobs.find((x) => x.id === b.dataset.markPaid); if (j) { j.status = 'paid'; saveWorkspaceCloud(); renderAll(); showToast(`${j.client} marquée Payée`); } }));
     }
 
     function renderFeuxAndSim(m) {
       const ban = document.getElementById('goBanner');
       if (m.goCount === 4) {
         ban.className = 'card champagne';
-        ban.innerHTML = `<span class="tag tag-ok">4 / 4 Feux verts · Objectif atteint ✨</span><h3 class="font-serif" style="margin:8px 0 6px; font-size:26px;">Tu es prête à passer 100 % sur ta carrière mannequin !</h3><p style="margin:0; font-size:12px; color:#52463A;">Kit complet, agences signées, revenus mensuels validés et matelas de sécurité réunis : tu peux réduire ou arrêter les ongles sans stress.</p>`;
+        ban.innerHTML = `<span class="tag tag-ok">4 / 4 Feux verts · Objectif atteint </span><h3 class="font-serif" style="margin:8px 0 6px; font-size:26px;">Tu es prête à passer 100 % sur ta carrière mannequin !</h3><p style="margin:0; font-size:12px; color:#52463A;">Kit complet, agences signées, revenus mensuels validés et matelas de sécurité réunis : tu peux réduire ou arrêter les ongles sans stress.</p>`;
       } else {
         ban.className = 'card velvet';
         ban.innerHTML = `<span class="tag" style="background:rgba(255,255,255,0.14); color:#F4DFB8;">${m.goCount} / 4 Feux verts · Phase de décollage</span><h3 class="font-serif" style="margin:8px 0 6px; font-size:25px; color:#FAF7F2;">Garde les ongles 2 j/sem comme <em style="color:#E8CFA1;">filet liberté</em> pendant la percée.</h3><p style="margin:0; font-size:12px; color:#D7C7B2;">Dès que les 4 jauges passent au vert, tu bascules sereinement sans jamais accepter de jobs sous-payés par urgence.</p>`;
       }
 
       const gauges = [
-        { title: '1. Kit Pro complet (Polas + Self-Tape + Insta)', ok: m.g1, val: m.g1 ? 'Prêt ✓' : 'À finir', target: '3 étapes clés', pct: m.g1 ? 100 : Math.round((['chk_polas','chk_tape','chk_insta'].filter((id) => (state.checklist.find((c) => c.id === id) || {}).done).length / 3) * 100), tip: 'Indispensable avant d’envoyer la vague Paris.' },
+        { title: '1. Kit Pro complet (Polas + Self-Tape + Insta)', ok: m.g1, val: m.g1 ? 'Prêt' : 'À finir', target: '3 étapes clés', pct: m.g1 ? 100 : Math.round((['chk_polas','chk_tape','chk_insta'].filter((id) => (state.checklist.find((c) => c.id === id) || {}).done).length / 3) * 100), tip: 'Indispensable avant d’envoyer la vague Paris.' },
         { title: '2. Agences licenciées signées', ok: m.g2, val: `${m.signedCnt} signée${m.signedCnt > 1 ? 's' : ''}`, target: '≥ 2 agences', pct: Math.min(100, Math.round((m.signedCnt / 2) * 100)), tip: 'Idéal : 1 agence PACA + 1 Paris Commercial ou Mains (non-exclusif).' },
         { title: '3. Revenus mensuels Mannequin + UGC', ok: m.g3, val: fmtEur(m.monthRev), target: `≥ ${fmtEur(m.goal)}`, pct: Math.min(100, Math.round((m.monthRev / Math.max(1, m.goal)) * 100)), tip: '3 à 4 jours de shootings + 2 vidéos UGC suffisent.' },
-        { title: '4. Matelas de sécurité (TGV / imprévus)', ok: m.g4, val: fmtEur(m.cash), target: '≥ 4 000 €', pct: Math.min(100, Math.round((m.cash / 4000) * 100)), tip: 'Modifiable dans ⚙ Réglages. Évite tout stress financier.' }
+        { title: '4. Matelas de sécurité (TGV / imprévus)', ok: m.g4, val: fmtEur(m.cash), target: '≥ 4 000 €', pct: Math.min(100, Math.round((m.cash / 4000) * 100)), tip: 'Modifiable dans Réglages. Évite tout stress financier.' }
       ];
       document.getElementById('goGrid').innerHTML = gauges.map((g) => `<div class="card" style="margin:0;"><div style="display:flex; justify-content:space-between; gap:8px; font-size:12px;"><strong>${g.title}</strong><span class="tag ${g.ok ? 'tag-ok' : 'tag-stone'}">${g.ok ? 'Validé' : 'En cours'}</span></div><div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:8px;"><strong class="tabular" style="font-size:22px; color:${g.ok ? 'var(--ok)' : 'var(--ink)'};">${g.val}</strong><span style="font-size:11px; color:var(--muted);">Cible : ${g.target}</span></div><div class="prog-bar"><div class="prog-fill ${g.ok ? 'ok' : ''}" style="width:${g.pct}%;"></div></div><p style="margin:8px 0 0; font-size:11px; color:var(--muted);">${g.tip}</p></div>`).join('');
 
@@ -2058,15 +2182,15 @@
                     <span class="tag tag-stone">${esc(a.city)}</span>
                     <span class="tag ${st.cls}">${st.label}</span>
                     ${a.draftBody ? '<span class="tag tag-ok">Modifié</span>' : ''}
-                    ${needRel ? `<span class="tag tag-warn">⏰ J+${daysSince(a.sentDate)}</span>` : ''}
+                    ${needRel ? `<span class="tag tag-warn">J+${daysSince(a.sentDate)}</span>` : ''}
                   </div>
                   <div style="font-size:12px; color:var(--muted); margin-top:4px;">${esc(a.spec)}${a.email ? ` · <strong>${esc(a.email)}</strong>` : ''}${a.sentDate ? ` · Envoyé le ${esc(fmtFrDate(a.sentDate))}` : ''}</div>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
                   <select data-ag-status="${a.id}" class="input" style="width:auto; padding:6px 10px; font-size:11px; font-weight:600;">${Object.entries(STATUS_MAP).map(([k, v]) => `<option value="${k}" ${a.status === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
-                  <button type="button" data-ag-compose="${a.id}" class="btn-dark" style="padding:7px 12px; font-size:11px;">✉️ Préparer &amp; envoyer</button>
+                  <button type="button" data-ag-compose="${a.id}" class="btn-dark" style="padding:7px 12px; font-size:11px;">Préparer &amp; envoyer</button>
                   ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 10px; font-size:11px;">Site ↗</a>` : ''}
-                  <button type="button" data-ag-del="${a.id}" class="btn-danger" style="padding:6px 9px; font-size:11px;">✕</button>
+                  <button type="button" data-ag-del="${a.id}" class="btn-danger" style="padding:6px 9px; font-size:11px;">&times;</button>
                 </div>
               </div>
               <input type="text" data-ag-note="${a.id}" value="${esc(a.notes || '')}" placeholder="Notes (booker, retour, date test…)" class="input" style="padding:7px 11px; font-size:11px; background:#FFFFFF;" />
@@ -2088,7 +2212,7 @@
     function renderBrands(m) {
       const filters = [
         { id: 'all', label: `Tous (${m.brands.length})` },
-        { id: 'studio', label: `🎥 Studios & Prods (${m.brands.filter((b) => b.cat === 'studio').length})` },
+        { id: 'studio', label: `Studios & Prods (${m.brands.filter((b) => b.cat === 'studio').length})` },
         { id: 'paca', label: 'Var & PACA (0 frais)' },
         { id: 'jewelry', label: 'Bijoux & Mains' },
         { id: 'beauty', label: 'Beauté & Ongles' },
@@ -2114,17 +2238,17 @@
                     <strong style="font-size:14px;">${esc(b.name)}</strong>
                     <span class="tag tag-stone">${esc(b.city)}</span>
                     <span class="tag ${st.cls}">${st.label}</span>
-                    <span class="tag tag-stone">${BRAND_ANGLE_LBL[b.angle] || '📸 Shooting'}</span>
+                    <span class="tag tag-stone">${BRAND_ANGLE_LBL[b.angle] || 'Shooting'}</span>
                     ${b.draftBody ? '<span class="tag tag-ok">Modifié</span>' : ''}
-                    ${needRel ? `<span class="tag tag-warn">⏰ J+${daysSince(b.sentDate)}</span>` : ''}
+                    ${needRel ? `<span class="tag tag-warn">J+${daysSince(b.sentDate)}</span>` : ''}
                   </div>
                   <div style="font-size:12px; color:var(--muted); margin-top:4px;">${esc(b.spec)}${b.email ? ` · <strong>${esc(b.email)}</strong>` : ''}${b.sentDate ? ` · Contactée le ${esc(fmtFrDate(b.sentDate))}` : ''}</div>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
                   <select data-br-status="${b.id}" class="input" style="width:auto; padding:6px 10px; font-size:11px; font-weight:600;">${Object.entries(BRAND_STATUS_MAP).map(([k, v]) => `<option value="${k}" ${b.status === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
-                  <button type="button" data-br-compose="${b.id}" class="btn-dark" style="padding:7px 12px; font-size:11px;">✉️ Mail (voix Jimmy)</button>
+                  <button type="button" data-br-compose="${b.id}" class="btn-dark" style="padding:7px 12px; font-size:11px;">Mail (voix Jimmy)</button>
                   ${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 10px; font-size:11px;">Site ↗</a>` : ''}
-                  <button type="button" data-br-del="${b.id}" class="btn-danger" style="padding:6px 9px; font-size:11px;">✕</button>
+                  <button type="button" data-br-del="${b.id}" class="btn-danger" style="padding:6px 9px; font-size:11px;">&times;</button>
                 </div>
               </div>
               <input type="text" data-br-note="${b.id}" value="${esc(b.notes || '')}" placeholder="Notes booking (contact marketing, tarif proposé, droits d’image…)" class="input" style="padding:7px 11px; font-size:11px; background:#FFFFFF;" />
@@ -2150,7 +2274,7 @@
     function updateDirtyIndicator() {
       const dirty = lastPublishedSig && compSig(state.compCard) !== lastPublishedSig;
       const hint = document.getElementById('publishStatusHint');
-      hint.innerHTML = dirty ? '<span class="dirty-badge">● Modifications prêtes à publier</span>' : 'Identique à ta Comp Card officielle en ligne ✓';
+      hint.innerHTML = dirty ? '<span class="dirty-badge">● Modifications prêtes à publier</span>' : 'Identique à ta Comp Card officielle en ligne';
     }
 
     function renderCompCard() {
@@ -2226,11 +2350,11 @@
       document.getElementById('fsCounter').textContent = `Photo ${fsIndex + 1} / ${fsVisibleList.length}`;
       document.getElementById('fsTag').textContent = `${p.tag}${p.hd ? ' · 4K impression' : ''}`;
       document.getElementById('fsImg').src = p.src;
-      document.getElementById('fsSlotRow').innerHTML = SLOT_SHORT.map((lbl, idx) => `<button type="button" class="fs-slot-btn ${idx === activeSlot ? 'active' : ''}" data-fs-slot="${idx}">${lbl}${cc.slotPhotos[idx] === p.id ? ' ✓' : ''}</button>`).join('');
+      document.getElementById('fsSlotRow').innerHTML = SLOT_SHORT.map((lbl, idx) => `<button type="button" class="fs-slot-btn ${idx === activeSlot ? 'active' : ''}" data-fs-slot="${idx}">${lbl}${cc.slotPhotos[idx] === p.id ? '' : ''}</button>`).join('');
       document.querySelectorAll('[data-fs-slot]').forEach((b) => b.addEventListener('click', () => { activeSlot = Number(b.dataset.fsSlot); renderFullScreenPicker(); renderCompCard(); }));
       const curCrop = cc.slotCrops[activeSlot] || 'center 22%';
       document.querySelectorAll('[data-fs-crop]').forEach((b) => { const on = b.dataset.fsCrop === curCrop; b.style.background = on ? '#C59B57' : 'transparent'; b.style.color = on ? '#111111' : '#EAE4DC'; });
-      document.getElementById('btnFsSelect').textContent = cc.slotPhotos[activeSlot] === p.id ? `✓ Déjà choisie pour ${SLOT_FULL[activeSlot]}` : `✓ Choisir pour ${SLOT_FULL[activeSlot]}`;
+      document.getElementById('btnFsSelect').textContent = cc.slotPhotos[activeSlot] === p.id ? `Déjà choisie pour ${SLOT_FULL[activeSlot]}` : `Choisir pour ${SLOT_FULL[activeSlot]}`;
     }
 
     // ==================== VISUAL SPOTLIGHT GUIDED TOUR ====================
@@ -2247,7 +2371,7 @@
         { tab: 'agencies', outreach: 'brands', sel: '#cardBrands', title: '30 marques, studios photo & prods (Booking Jimmy)', body: 'Démarchage direct de 16 marques + 14 studios photo e-shop, boîtes de prod pub et directeurs de casting PACA/Paris à la voix de Jimmy (0 besoin des Polas !) + rappel auto J+7.', tip: 'Jimmy prospecte et négocie gratuitement ; Jade signe et encaisse toujours en direct.' }
       ],
       compcard: [
-        { tab: 'compcard', sel: '#cardCompStudio', title: 'Comp Card Plein Écran & Publication Live', body: 'Bascule en 1 tap entre Choisir les photos (bande 1 ligne Recto/V1–V4 + plein écran avec swipe) et Aperçu Comp Card, puis publie en bas sur ton site public.', tip: 'Tes visiteurs ne voient que la version finie sur compcard.html, jamais l’atelier.' }
+        { tab: 'compcard', sel: '#cardCompStudio', title: 'Comp Card Plein Écran & Publication Live', body: 'Bascule en 1 tap entre Choisir les photos (bande 1 ligne Recto/V1-V4 + plein écran avec swipe) et Aperçu Comp Card, puis publie en bas sur ton site public.', tip: 'Tes visiteurs ne voient que la version finie sur compcard.html, jamais l’atelier.' }
       ],
       checklist: [
         { tab: 'checklist', sel: '#cardChecklist', title: 'Plan 4 semaines, Scripts Self-Tape & Contrats', body: 'Coche tes étapes clés (2 Polas en pied, Self-Tape 30 s, bio Insta) et garde tes scripts FR/EN + règles contrats sous les yeux.', tip: 'Dès que les 3 bases sont cochées, ton Feu vert #1 passe au vert !' }
@@ -2292,7 +2416,7 @@
       document.getElementById('btnTourPage').classList.toggle('active', tourMode === 'page');
       document.getElementById('btnTourFull').classList.toggle('active', tourMode === 'full');
       document.getElementById('btnTourPrev').style.visibility = tourIdx === 0 ? 'hidden' : 'visible';
-      document.getElementById('btnTourNext').textContent = tourIdx === tourQueue.length - 1 ? 'Terminer ✓' : 'Suivant →';
+      document.getElementById('btnTourNext').textContent = tourIdx === tourQueue.length - 1 ? 'Terminer' : 'Suivant →';
       const el = document.querySelector(st.sel);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       requestAnimationFrame(positionTour); setTimeout(positionTour, 320);
@@ -2320,17 +2444,17 @@
       if (has(['jimmy', 'manager', 'marque', 'demarch', 'booking', 'negoc'])) {
         return {
           title: 'Mode Booking Manager Bénévole (Jimmy) · 16 Marques',
-          html: `<ul><li><strong>Agences licenciées (16) :</strong> toujours envoyées au nom de Jade (<code>contact.jadefrediani@gmail.com</code>).</li><li><strong>Marques directes &amp; UGC (16) :</strong> dans <em>Agences &amp; Marques → Marques &amp; UGC · Jimmy</em>, Jimmy démarre la discussion en tant que gestionnaire booking bénévole (0 commission) — commence par <strong>Posidonie (Toulon)</strong>, <strong>American Vintage (Signes)</strong>, <strong>Gas Bijoux</strong> et <strong>Manucurist</strong> !</li><li><strong>Signature &amp; droits :</strong> Jade signe et encaisse toujours en direct (CDD d’usage mannequin ou Micro UGC) avec durée + territoire + supports écrits noir sur blanc.</li></ul>`
+          html: `<ul><li><strong>Agences licenciées (16) :</strong> toujours envoyées au nom de Jade (<code>contact.jadefrediani@gmail.com</code>).</li><li><strong>Marques directes &amp; UGC (16) :</strong> dans <em>Agences &amp; Marques → Marques &amp; UGC · Jimmy</em>, Jimmy démarre la discussion en tant que gestionnaire booking bénévole (0 commission) - commence par <strong>Posidonie (Toulon)</strong>, <strong>American Vintage (Signes)</strong>, <strong>Gas Bijoux</strong> et <strong>Manucurist</strong> !</li><li><strong>Signature &amp; droits :</strong> Jade signe et encaisse toujours en direct (CDD d’usage mannequin ou Micro UGC) avec durée + territoire + supports écrits noir sur blanc.</li></ul>`
         };
       }
       if (has(['1m70', '170', 'taille', 'percer', 'strategie', 'marche', 'segment'])) {
         return {
           title: 'Comment gagner sa vie à 1m70 / taille 34 en France',
-          html: `<p>Oublie la haute couture / podium (qui bloque sous 1m75) et domine les <strong>4 créneaux les plus rentables à 1m70</strong> :</p><ul><li><strong>Publicité Commerciale (TV / Print / Digital) :</strong> Hourra, Enjoy, Sud Agence (PACA sans frais) + Agence People, Mademoiselle, Crystal (Paris).</li><li><strong>Beauté / Skincare / Bijoux :</strong> tes yeux verts + L’Oréal Paris + Cluse sont des preuves majeures.</li><li><strong>E-Commerce &amp; Fitting 34 FR :</strong> VIP Models, Apparence, Lili M (jobs récurrents à 350–600 €/jour).</li><li><strong>Mannequin Mains (ta niche secrète) :</strong> Simply Body Parts (500–1 500 €/jour, 0 critère taille, ton métier d’onglerie est un énorme atout).</li></ul>`
+          html: `<p>Oublie la haute couture / podium (qui bloque sous 1m75) et domine les <strong>4 créneaux les plus rentables à 1m70</strong> :</p><ul><li><strong>Publicité Commerciale (TV / Print / Digital) :</strong> Hourra, Enjoy, Sud Agence (PACA sans frais) + Agence People, Mademoiselle, Crystal (Paris).</li><li><strong>Beauté / Skincare / Bijoux :</strong> tes yeux verts + L’Oréal Paris + Cluse sont des preuves majeures.</li><li><strong>E-Commerce &amp; Fitting 34 FR :</strong> VIP Models, Apparence, Lili M (jobs récurrents à 350-600 €/jour).</li><li><strong>Mannequin Mains (ta niche secrète) :</strong> Simply Body Parts (500-1 500 €/jour, 0 critère taille, ton métier d’onglerie est un énorme atout).</li></ul>`
         };
       }
       if (has(['relanc', 'impay', 'attente', 'agence'])) {
-        const listRel = m.dueFollowups.length ? m.dueFollowups.map((a) => `<li><strong>${esc(a.name)}</strong> (envoyé J+${daysSince(a.sentDate)})</li>`).join('') : '<li>Aucune agence en attente de relance J+10 aujourd’hui ✓</li>';
+        const listRel = m.dueFollowups.length ? m.dueFollowups.map((a) => `<li><strong>${esc(a.name)}</strong> (envoyé J+${daysSince(a.sentDate)})</li>`).join('') : '<li>Aucune agence en attente de relance J+10 aujourd’hui</li>';
         return { title: 'Suivi relances & impayés', html: `<ul>${listRel}</ul><p><strong>Règle pro :</strong> 1 seule relance courte et polie à J+10 (jamais de harcèlement), et toujours relancer un cachet non versé à J+30 dans <em>Aujourd’hui → Relances</em>.</p>` };
       }
       if (has(['fiscal', 'salarie', 'micro', 'urssaf', 'droit', 'contrat', 'exclus', 'arnaque', 'dreets'])) {
@@ -2342,7 +2466,7 @@
       if (has(['tarif', 'prix', 'combien', 'cachet', 'ugc', 'gagner'])) {
         return {
           title: 'Repères tarifs France 2026 (Commercial, Mains & UGC)',
-          html: `<ul><li><strong>E-Shop / Catalogue / Fitting :</strong> 350 – 650 € brut/jour.</li><li><strong>Campagne Pub / Beauté (Print/Digital) :</strong> 500 – 1 500 €+ (cachet + droits d’image selon durée &amp; territoires).</li><li><strong>Mannequin Mains luxe / joaillerie :</strong> 500 – 1 500 €+/jour.</li><li><strong>À-côté UGC (Micro) :</strong> 180 – 350 € par vidéo (packs 3 vidéos = 600 – 900 €).</li></ul>`
+          html: `<ul><li><strong>E-Shop / Catalogue / Fitting :</strong> 350 - 650 € brut/jour.</li><li><strong>Campagne Pub / Beauté (Print/Digital) :</strong> 500 - 1 500 €+ (cachet + droits d’image selon durée &amp; territoires).</li><li><strong>Mannequin Mains luxe / joaillerie :</strong> 500 - 1 500 €+/jour.</li><li><strong>À-côté UGC (Micro) :</strong> 180 - 350 € par vidéo (packs 3 vidéos = 600 - 900 €).</li></ul>`
         };
       }
       if (has(['ongle', 'quitter', 'arret', 'reduir', 'transition', 'liberte'])) {
@@ -2353,7 +2477,7 @@
       }
       return {
         title: 'Polas, Self-Tape 30 s & Tatouage poignet',
-        html: `<ul><li><strong>Les 2 Polas qui manquent :</strong> en pied de face + en pied de profil devant un mur neutre (iPhone 1×, lumière fenêtre, débardeur noir + jean, 0 filtre).</li><li><strong>Self-Tape 30 s :</strong> ton script FR &amp; EN est prêt dans <em>Checklist</em> — mets la vidéo en « Non répertoriée » sur YouTube et colle le lien dans <em>Comp Card → Options</em>.</li><li><strong>Tatouage poignet extérieur :</strong> déjà déclaré honnêtement dans tous tes brouillons ; pour les castings Mains, ta main gauche est 100 % vierge et un anti-cernes waterproof le masque en 10 s si demandé !</li></ul>`
+        html: `<ul><li><strong>Les 2 Polas qui manquent :</strong> en pied de face + en pied de profil devant un mur neutre (iPhone 1×, lumière fenêtre, débardeur noir + jean, 0 filtre).</li><li><strong>Self-Tape 30 s :</strong> ton script FR &amp; EN est prêt dans <em>Checklist</em> - mets la vidéo en « Non répertoriée » sur YouTube et colle le lien dans <em>Comp Card → Options</em>.</li><li><strong>Tatouage poignet extérieur :</strong> déjà déclaré honnêtement dans tous tes brouillons ; pour les castings Mains, ta main gauche est 100 % vierge et un anti-cernes waterproof le masque en 10 s si demandé !</li></ul>`
       };
     }
 
@@ -2361,7 +2485,7 @@
       const box = document.getElementById('auraMsgs');
       box.innerHTML = auraMessages.map((msg) => msg.role === 'user'
         ? `<div style="align-self:flex-end; max-width:84%; background:var(--ink); color:#FFFFFF; padding:9px 13px; border-radius:16px 16px 4px 16px;">${esc(msg.text)}</div>`
-        : `<div style="align-self:flex-start; max-width:92%; background:#FFFFFF; border:1px solid var(--border); padding:11px 13px; border-radius:16px 16px 16px 4px; line-height:1.55;"><strong style="display:block; margin-bottom:4px;">${esc(msg.title || 'Aura ✨')}</strong>${msg.html}</div>`
+        : `<div style="align-self:flex-start; max-width:92%; background:#FFFFFF; border:1px solid var(--border); padding:11px 13px; border-radius:16px 16px 16px 4px; line-height:1.55;"><strong style="display:block; margin-bottom:4px;">${esc(msg.title || 'Aura ')}</strong>${msg.html}</div>`
       ).join('');
       box.scrollTop = box.scrollHeight;
     }
@@ -2439,12 +2563,12 @@
             .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'model_workspaces', filter: `profile_id=eq.${PROFILE_ID}` }, (payload) => {
               if (payload.new && payload.new.data && sbUser && payload.new.updated_by !== sbUser.id) {
                 isApplyingRemote = true; state = ensureStateShape(payload.new.data); renderAll(); isApplyingRemote = false;
-                showToast('Mis à jour depuis l’autre appareil ✓');
+                showToast('Mis à jour depuis l’autre appareil');
               }
             }).subscribe();
         } catch (_) {}
       } catch (err) {
-        // Do NOT signOut on transient network/render hiccups — keep session intact and show clear message
+        // Do NOT signOut on transient network/render hiccups - keep session intact and show clear message
         sbUser = null;
         const box = document.getElementById('authErr');
         box.textContent = 'Erreur temporaire de chargement : ' + (err && err.message ? err.message : 'réessaie ou rafraîchis la page.');
@@ -2472,7 +2596,7 @@
     document.getElementById('auraFab').addEventListener('click', () => {
       if (auraMessages.length === 0) {
         const m = getCareerMetrics();
-        auraMessages.push({ role: 'aura', title: 'Coucou Jade, je suis Aura ✨', html: `<p>Ta coach carrière mannequin, disponible <strong>100 % hors-ligne</strong> (même dans le TGV !).</p><p>Tu es à <strong>${m.goCount}/4 Feux verts</strong> et <strong>${m.sentCnt}/16 agences</strong>. Choisis un raccourci ou pose-moi n’importe quelle question !</p>` });
+        auraMessages.push({ role: 'aura', title: 'Coucou Jade, je suis Aura ', html: `<p>Ta coach carrière mannequin, disponible <strong>100 % hors-ligne</strong> (même dans le TGV !).</p><p>Tu es à <strong>${m.goCount}/4 Feux verts</strong> et <strong>${m.sentCnt}/16 agences</strong>. Choisis un raccourci ou pose-moi n’importe quelle question !</p>` });
       }
       renderAuraMsgs();
       document.getElementById('auraDrawerBg').classList.remove('hidden');
@@ -2482,19 +2606,31 @@
     document.querySelectorAll('[data-aura-q]').forEach((b) => b.addEventListener('click', () => askAura(b.dataset.auraQ)));
     document.getElementById('auraForm').addEventListener('submit', (e) => { e.preventDefault(); const inp = document.getElementById('inAuraQ'); if (inp.value.trim()) { askAura(inp.value.trim()); inp.value = ''; } });
 
-    // Agenda, Finances, Simulator
-    document.getElementById('btnToggleAddJob').addEventListener('click', () => { const f = document.getElementById('addJobForm'); f.classList.toggle('hidden'); if (!document.getElementById('inJobDate').value) document.getElementById('inJobDate').value = todayIso(); });
+    // Agenda, Calendar, KPI Toggle, Finances, Simulator
+    document.getElementById('btnToggleKpis').addEventListener('click', () => {
+      kpisHidden = !kpisHidden;
+      try { localStorage.setItem(KPI_PREF_KEY, kpisHidden ? '1' : '0'); } catch (_) {}
+      renderAll();
+    });
+    document.getElementById('btnJobViewCal').addEventListener('click', () => { jobViewMode = 'cal'; renderAgenda(getCareerMetrics()); });
+    document.getElementById('btnJobViewList').addEventListener('click', () => { jobViewMode = 'list'; renderAgenda(getCareerMetrics()); });
+    document.getElementById('btnJobCalPrev').addEventListener('click', () => { jobCalMonth--; if (jobCalMonth < 0) { jobCalMonth = 11; jobCalYear--; } jobSelectedDay = ''; renderAgenda(getCareerMetrics()); });
+    document.getElementById('btnJobCalNext').addEventListener('click', () => { jobCalMonth++; if (jobCalMonth > 11) { jobCalMonth = 0; jobCalYear++; } jobSelectedDay = ''; renderAgenda(getCareerMetrics()); });
+    document.getElementById('btnJobCalToday').addEventListener('click', () => { jobCalYear = new Date().getFullYear(); jobCalMonth = new Date().getMonth(); jobSelectedDay = todayIso(); renderAgenda(getCareerMetrics()); });
+    document.getElementById('btnJobCalAllMonth').addEventListener('click', () => { jobSelectedDay = ''; renderAgenda(getCareerMetrics()); });
+    ['inJobFrom', 'inJobTo'].forEach((id) => document.getElementById(id).addEventListener('change', () => renderAgenda(getCareerMetrics())));
+    document.getElementById('btnToggleAddJob').addEventListener('click', () => { const f = document.getElementById('addJobForm'); f.classList.toggle('hidden'); if (!document.getElementById('inJobDate').value) document.getElementById('inJobDate').value = jobSelectedDay || todayIso(); });
     document.getElementById('btnCancelJob').addEventListener('click', () => document.getElementById('addJobForm').classList.add('hidden'));
     document.getElementById('addJobForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const client = document.getElementById('inJobClient').value.trim(); if (!client) return;
       state.jobs.unshift({ id: 'j_' + Date.now(), client, date: document.getElementById('inJobDate').value || todayIso(), time: document.getElementById('inJobTime').value || '09:30', location: document.getElementById('inJobLoc').value.trim(), type: document.getElementById('inJobType').value, status: document.getElementById('inJobStatus').value, fee: Math.max(0, Number(document.getElementById('inJobFee').value) || 0), rights: Math.max(0, Number(document.getElementById('inJobRights').value) || 0), expenses: Math.max(0, Number(document.getElementById('inJobExpenses').value) || 0), notes: document.getElementById('inJobNotes').value.trim() });
-      e.target.reset(); document.getElementById('addJobForm').classList.add('hidden'); saveWorkspaceCloud(); renderAll(); showToast(`Mission « ${client} » ajoutée ✓`);
+      e.target.reset(); document.getElementById('addJobForm').classList.add('hidden'); saveWorkspaceCloud(); renderAll(); showToast(`Mission « ${client} » ajoutée`);
     });
     document.getElementById('selFinPeriod').addEventListener('change', () => renderFinances(getCareerMetrics()));
     document.getElementById('btnOpenBilanPdf').addEventListener('click', openBilanPdf);
     document.getElementById('btnCloseBilanModal').addEventListener('click', () => document.getElementById('bilanModal').classList.add('hidden'));
-    document.getElementById('btnCopyBilan').addEventListener('click', () => copyText(currentBilanText, 'Synthèse du bilan copiée ✓'));
+    document.getElementById('btnCopyBilan').addEventListener('click', () => copyText(currentBilanText, 'Synthèse du bilan copiée'));
     document.getElementById('btnPrintBilan').addEventListener('click', () => printTarget('printing-bilan'));
     document.getElementById('btnCloseInvoiceModal').addEventListener('click', () => document.getElementById('invoiceModal').classList.add('hidden'));
     document.getElementById('btnPrintInvoice').addEventListener('click', () => printTarget('printing-invoice'));
@@ -2509,14 +2645,14 @@
       const reimbursed = document.getElementById('inExpReimb').value === '1';
       state.expenses.unshift({ id: 'e_' + Date.now(), date: document.getElementById('inExpDate').value || todayIso(), label, category: document.getElementById('inExpCat').value, amount, linkType, linkId, linkLabel, reimbursed });
       e.target.reset(); document.getElementById('expForm').classList.add('hidden'); saveWorkspaceCloud(); renderAll();
-      showToast(linkLabel ? `Frais rattaché à « ${linkLabel} » ✓` : 'Frais enregistré ✓');
+      showToast(linkLabel ? `Frais rattaché à « ${linkLabel} »` : 'Frais enregistré');
     });
     document.getElementById('btnExportComptaCsv').addEventListener('click', () => {
       const safe = (s) => String(s || '').replace(/;/g, ',');
       const r1 = (state.jobs || []).map((j) => `RECETTE;${safe(j.date)};${safe(j.client)};${safe(j.type)};${safe(j.status)};${Number(j.fee || 0) + Number(j.rights || 0)};${safe(j.client)};Client;${safe(j.notes)}`);
       const r2 = (state.expenses || []).map((e) => `FRAIS;${safe(e.date)};${safe(e.label)};${safe(e.category)};${e.reimbursed ? 'Rembourse' : 'A_ma_charge'};-${Number(e.amount || 0)};${safe(e.linkLabel || 'General')};${safe(e.linkType || 'none')};`);
       downloadBlob('jf-studio-pack-comptable.csv', '\uFEFFType;Date;Libelle;Categorie;Statut;Montant_EUR;Rattachement;Origine;Notes\n' + [...r1, ...r2].join('\n'), 'text/csv;charset=utf-8');
-      showToast('Pack comptable CSV téléchargé ✓');
+      showToast('Pack comptable CSV téléchargé');
     });
     ['simNailsDays', 'simShootDays', 'simAvgFee', 'simUgcCount'].forEach((id) => document.getElementById(id).addEventListener('input', renderTransitionSimulator));
 
@@ -2524,7 +2660,7 @@
     document.getElementById('btnModeSelect').addEventListener('click', () => { ccMode = 'select'; renderCompCard(); });
     document.getElementById('btnModePreview').addEventListener('click', () => { ccMode = 'preview'; renderCompCard(); });
     document.querySelectorAll('[data-slot]').forEach((el) => el.addEventListener('click', () => { activeSlot = Number(el.dataset.slot); openFullScreenPicker(ALL_PHOTOS, Math.max(0, ALL_PHOTOS.findIndex((p) => p.id === state.compCard.slotPhotos[activeSlot]))); }));
-    document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => { state.compCard.slotPhotos = [...(PRESETS[b.dataset.preset] || PRESETS.commercial)]; state.compCard.slotCrops = ['center 22%','center 22%','center 22%','center 22%','center 22%']; saveWorkspaceCloud(); renderCompCard(); showToast(`Preset « ${b.textContent} » appliqué ✓`); }));
+    document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => { state.compCard.slotPhotos = [...(PRESETS[b.dataset.preset] || PRESETS.commercial)]; state.compCard.slotCrops = ['center 22%','center 22%','center 22%','center 22%','center 22%']; saveWorkspaceCloud(); renderCompCard(); showToast(`Preset « ${b.textContent} » appliqué`); }));
     document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { state.compCard.lang = b.dataset.lang; saveWorkspaceCloud(); renderCompCard(); }));
     document.getElementById('inAgencyLabel').addEventListener('input', (e) => { state.compCard.agencyLabel = e.target.value; saveWorkspaceCloud(); renderCompCard(); });
     document.getElementById('inSelfTapeUrl').addEventListener('input', (e) => { state.compCard.selfTapeUrl = e.target.value; updateDirtyIndicator(); });
@@ -2543,9 +2679,9 @@
         const { error } = await sbClient.from('model_public_card').upsert({ profile_id: PROFILE_ID, studio_id: STUDIO_ID, slot_photos: state.compCard.slotPhotos, slot_crops: state.compCard.slotCrops, agency_label: state.compCard.agencyLabel, default_lang: state.compCard.lang || 'en', self_tape_url: cleanVideo, updated_at: new Date().toISOString() }, { onConflict: 'profile_id' });
         if (error) throw error;
         lastPublishedSig = compSig(state.compCard); updateDirtyIndicator(); saveWorkspaceCloud();
-        showToast('Comp Card & Portfolio publiés en direct ✨');
+        showToast('Comp Card & Portfolio publiés en direct ');
       } catch (err) { showToast('Erreur publication : ' + (err.message || 'RLS')); }
-      finally { btn.disabled = false; btn.textContent = '✨ Publier sur mon site public'; }
+      finally { btn.disabled = false; btn.textContent = 'Publier sur mon site public'; }
     });
 
     document.getElementById('btnFsClose').addEventListener('click', closeFullScreenPicker);
@@ -2553,7 +2689,7 @@
     document.getElementById('btnFsPrev').addEventListener('click', () => { fsIndex = (fsIndex - 1 + fsVisibleList.length) % fsVisibleList.length; renderFullScreenPicker(); });
     document.getElementById('btnFsNext').addEventListener('click', () => { fsIndex = (fsIndex + 1) % fsVisibleList.length; renderFullScreenPicker(); });
     document.querySelectorAll('[data-fs-crop]').forEach((b) => b.addEventListener('click', () => { state.compCard.slotCrops[activeSlot] = b.dataset.fsCrop; saveWorkspaceCloud(); renderFullScreenPicker(); renderCompCard(); }));
-    document.getElementById('btnFsSelect').addEventListener('click', () => { const p = fsVisibleList[fsIndex]; if (!p) return; state.compCard.slotPhotos[activeSlot] = p.id; saveWorkspaceCloud(); renderFullScreenPicker(); renderCompCard(); showToast(`Photo assignée à ${SLOT_FULL[activeSlot]} ✓`); });
+    document.getElementById('btnFsSelect').addEventListener('click', () => { const p = fsVisibleList[fsIndex]; if (!p) return; state.compCard.slotPhotos[activeSlot] = p.id; saveWorkspaceCloud(); renderFullScreenPicker(); renderCompCard(); showToast(`Photo assignée à ${SLOT_FULL[activeSlot]}`); });
     document.getElementById('btnFsNextSlot').addEventListener('click', () => { activeSlot = (activeSlot + 1) % 5; renderFullScreenPicker(); renderCompCard(); });
     let touchX0 = 0;
     document.getElementById('fsStage').addEventListener('touchstart', (e) => { touchX0 = e.changedTouches[0].clientX; }, { passive: true });
@@ -2564,7 +2700,7 @@
     document.getElementById('btnCloseEmailModal').addEventListener('click', closeEm);
     document.querySelectorAll('[data-em-tpl]').forEach((b) => b.addEventListener('click', () => { const ag = state.agencies.find((x) => x.id === editingAgencyId); if (!ag) return; const d = getDraftTemplate(ag, b.dataset.emTpl); document.getElementById('inEmSubject').value = d.subject; document.getElementById('inEmBody').value = d.body; document.querySelectorAll('[data-em-tpl]').forEach((x) => x.classList.toggle('active', x === b)); }));
     document.querySelectorAll('[data-br-tpl]').forEach((b) => b.addEventListener('click', () => { const br = (state.brands || []).find((x) => x.id === editingAgencyId); if (!br) return; const d = getBrandDraft(br, b.dataset.brTpl); document.getElementById('inEmSubject').value = d.subject; document.getElementById('inEmBody').value = d.body; document.querySelectorAll('[data-br-tpl]').forEach((x) => x.classList.toggle('active', x === b)); }));
-    document.getElementById('btnCopyEmDraft').addEventListener('click', () => copyText(`Objet : ${document.getElementById('inEmSubject').value}\n\n${document.getElementById('inEmBody').value}`, 'Email copié ✓'));
+    document.getElementById('btnCopyEmDraft').addEventListener('click', () => copyText(`Objet : ${document.getElementById('inEmSubject').value}\n\n${document.getElementById('inEmBody').value}`, 'Email copié'));
     function getEditingContact() {
       return editingContactKind === 'brand'
         ? (state.brands || []).find((x) => x.id === editingAgencyId)
@@ -2576,7 +2712,7 @@
       if (markSent) { item.status = item.status === 'sent' ? 'followup' : 'sent'; if (!item.sentDate) item.sentDate = todayIso(); }
       saveWorkspaceCloud(); renderAll(); return item;
     }
-    document.getElementById('btnSaveEmDraft').addEventListener('click', () => { saveEmDraft(false); showToast('Brouillon sauvegardé ✓'); });
+    document.getElementById('btnSaveEmDraft').addEventListener('click', () => { saveEmDraft(false); showToast('Brouillon sauvegardé'); });
     document.getElementById('btnTriggerSendConfirm').addEventListener('click', () => {
       const item = getEditingContact(); if (!item) return;
       const to = document.getElementById('inEmTo').value.trim();
@@ -2593,7 +2729,7 @@
       const item = saveEmDraft(true); if (!item) return;
       if (web) window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(item.email || '')}&su=${encodeURIComponent(item.draftSubject || '')}&body=${encodeURIComponent(item.draftBody || '')}`, '_blank', 'noopener');
       else window.location.href = `mailto:${encodeURIComponent(item.email || '')}?subject=${encodeURIComponent(item.draftSubject || '')}&body=${encodeURIComponent(item.draftBody || '')}`;
-      closeEm(); showToast(`${item.name} passée en « ${editingContactKind === 'brand' ? 'Contactée' : 'Envoyée'} » · Gmail ouvert ✓`);
+      closeEm(); showToast(`${item.name} passée en « ${editingContactKind === 'brand' ? 'Contactée' : 'Envoyée'} » · Gmail ouvert`);
     }
     document.getElementById('btnConfirmOpenGmail').addEventListener('click', () => fireGmail(true));
     document.getElementById('btnConfirmOpenMailApp').addEventListener('click', () => fireGmail(false));
@@ -2606,7 +2742,7 @@
     document.getElementById('addAgencyForm').addEventListener('submit', (e) => {
       e.preventDefault(); const name = document.getElementById('inAgName').value.trim(); if (!name) return;
       state.agencies.unshift({ id: 'ag_' + Date.now(), name, email: document.getElementById('inAgEmail').value.trim(), city: document.getElementById('inAgCity').value.trim() || 'France', wave: document.getElementById('inAgWave').value, url: document.getElementById('inAgUrl').value.trim(), spec: document.getElementById('inAgSpec').value.trim() || 'Agence / Contact', status: 'todo', sentDate: '', notes: '' });
-      e.target.reset(); document.getElementById('addAgencyForm').classList.add('hidden'); saveWorkspaceCloud(); renderAll(); showToast(`${name} ajoutée ✓`);
+      e.target.reset(); document.getElementById('addAgencyForm').classList.add('hidden'); saveWorkspaceCloud(); renderAll(); showToast(`${name} ajoutée`);
     });
     document.getElementById('btnToggleAddBrand').addEventListener('click', () => document.getElementById('addBrandForm').classList.toggle('hidden'));
     document.getElementById('btnCancelBr').addEventListener('click', () => document.getElementById('addBrandForm').classList.add('hidden'));
@@ -2614,7 +2750,7 @@
       e.preventDefault(); const name = document.getElementById('inBrName').value.trim(); if (!name) return;
       const spec = document.getElementById('inBrSpec').value.trim() || 'Marque cible directe / UGC';
       state.brands.unshift({ id: 'br_' + Date.now(), name, email: document.getElementById('inBrEmail').value.trim(), city: document.getElementById('inBrCity').value.trim() || 'France', cat: document.getElementById('inBrCat').value, angle: document.getElementById('inBrAngle').value, url: document.getElementById('inBrUrl').value.trim(), spec, hook: `Basée en Provence et mobile Paris, Jade correspond particulièrement à l’univers de ${name} (${spec}).`, status: 'todo', sentDate: '', notes: '' });
-      e.target.reset(); document.getElementById('addBrandForm').classList.add('hidden'); saveWorkspaceCloud(); renderAll(); showToast(`Marque « ${name} » ajoutée ✓`);
+      e.target.reset(); document.getElementById('addBrandForm').classList.add('hidden'); saveWorkspaceCloud(); renderAll(); showToast(`Marque « ${name} » ajoutée`);
     });
     ['setGoalMonthly', 'setCashReserve', 'setUgcRate', 'setBizSiret', 'setBizAddress'].forEach((id) => document.getElementById(id).addEventListener('change', (e) => {
       if (id === 'setGoalMonthly') state.goalMonthly = Math.max(500, Number(e.target.value) || 2200);
@@ -2622,12 +2758,12 @@
       if (id === 'setUgcRate') state.ugcUrssafRate = Math.min(35, Math.max(5, Number(e.target.value) || 22));
       if (id === 'setBizSiret') state.bizSiret = e.target.value.trim();
       if (id === 'setBizAddress') state.bizAddress = e.target.value.trim();
-      saveWorkspaceCloud(); renderAll(); showToast('Réglage enregistré ✓');
+      saveWorkspaceCloud(); renderAll(); showToast('Réglage enregistré');
     }));
-    document.getElementById('btnExportJson').addEventListener('click', () => { downloadBlob('jf-studio-sauvegarde.json', JSON.stringify(state, null, 2), 'application/json'); showToast('Sauvegarde JSON téléchargée ✓'); });
+    document.getElementById('btnExportJson').addEventListener('click', () => { downloadBlob('jf-studio-sauvegarde.json', JSON.stringify(state, null, 2), 'application/json'); showToast('Sauvegarde JSON téléchargée'); });
     document.getElementById('inImportJson').addEventListener('change', (e) => {
       const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (p && Array.isArray(p.agencies)) { state = ensureStateShape(p); saveWorkspaceCloud(); renderAll(); showToast('Sauvegarde restaurée ✓'); } else showToast('Fichier invalide'); } catch (err) { showToast('Erreur JSON'); } e.target.value = ''; };
+      const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (p && Array.isArray(p.agencies)) { state = ensureStateShape(p); saveWorkspaceCloud(); renderAll(); showToast('Sauvegarde restaurée'); } else showToast('Fichier invalide'); } catch (err) { showToast('Erreur JSON'); } e.target.value = ''; };
       r.readAsText(f);
     });
 
@@ -2746,12 +2882,12 @@
       try {
         const { error } = await sbClient.auth.signInWithOtp({ email, options: { emailRedirectTo: cleanRedirectUrl(), shouldCreateUser: false } });
         if (error) throw error;
-        okBox.textContent = `Lien magique envoyé à ${email} ✓ (vérifie aussi les Spams ; une fois connecté, tu pourras choisir ton mot de passe dans ⚙ Réglages).`;
+        okBox.textContent = `Lien magique envoyé à ${email} (vérifie aussi les Spams ; une fois connecté, tu pourras choisir ton mot de passe dans Réglages).`;
         okBox.classList.remove('hidden');
       } catch (err) {
         errBox.textContent = formatAuthError(err); errBox.classList.remove('hidden');
       } finally {
-        btn.disabled = false; btn.textContent = '✨ Recevoir un lien magique (sans mot de passe)';
+        btn.disabled = false; btn.textContent = 'Recevoir un lien magique (sans mot de passe)';
       }
     });
     document.getElementById('btnForgot').addEventListener('click', async () => {
@@ -2760,7 +2896,7 @@
       if (!email) { errBox.textContent = 'Entre d’abord ton email privé ci-dessus.'; errBox.classList.remove('hidden'); return; }
       const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: cleanRedirectUrl() });
       if (error) { errBox.textContent = formatAuthError(error); errBox.classList.remove('hidden'); }
-      else { okBox.textContent = `Lien de réinitialisation envoyé à ${email} ✓ (clique dessus pour définir ton mot de passe ici).`; okBox.classList.remove('hidden'); }
+      else { okBox.textContent = `Lien de réinitialisation envoyé à ${email} (clique dessus pour définir ton mot de passe ici).`; okBox.classList.remove('hidden'); }
     });
     document.getElementById('recoveryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -2779,7 +2915,7 @@
         document.getElementById('lockLinksRow').classList.remove('hidden');
         e.target.reset();
         const user = (data && data.user) || (await sbClient.auth.getUser()).data.user;
-        if (user) { await bootAuthenticatedWorkspace(user); showToast('Mot de passe enregistré ✓'); }
+        if (user) { await bootAuthenticatedWorkspace(user); showToast('Mot de passe enregistré'); }
       } catch (err) {
         errBox.textContent = formatAuthError(err); errBox.classList.remove('hidden');
       } finally {
@@ -2797,7 +2933,7 @@
         const { error } = await sbClient.auth.updateUser({ password: p1 });
         if (error) throw error;
         e.target.reset();
-        showToast('Nouveau mot de passe enregistré ✓');
+        showToast('Nouveau mot de passe enregistré');
       } catch (err) {
         showToast(formatAuthError(err));
       } finally {
