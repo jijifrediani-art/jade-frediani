@@ -577,7 +577,7 @@
       <!-- Desktop 4-Tab Nav -->
       <nav class="desktop-nav no-print" role="tablist">
         <button type="button" class="dnav-btn active" data-tab="today">Aujourd’hui</button>
-        <button type="button" class="dnav-btn" data-tab="agencies" id="dTabAgencies">Agences</button>
+        <button type="button" class="dnav-btn" data-tab="agencies" id="dTabAgencies">Agences &amp; Marques</button>
         <button type="button" class="dnav-btn" data-tab="compcard">Comp Card &amp; Site</button>
         <button type="button" class="dnav-btn" data-tab="checklist">Checklist &amp; Guide</button>
       </nav>
@@ -757,37 +757,93 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2 : AGENCES (16 SUR-MESURE + GMAIL) ==================== -->
+      <!-- ==================== TAB 2 : AGENCES (JADE) & MARQUES / UGC (BOOKING JIMMY) ==================== -->
       <section id="tab-agencies" class="tab-pane hidden no-print">
-        <div id="cardAgencies" class="card">
-          <div class="card-head">
-            <div>
-              <h3 class="font-serif">Mes 16 Agences Licenciées &amp; Plateformes</h3>
-              <p>Chacune a son <strong>brouillon 100 % sur-mesure</strong>, son email/lien officiel vérifié et un rappel automatique J+10.</p>
+        <div class="mode-switch" role="tablist" style="margin-bottom:14px;">
+          <button id="btnOutreachAgencies" type="button" class="mode-btn active">🏛️ Agences Licenciées (16)</button>
+          <button id="btnOutreachBrands" type="button" class="mode-btn">✨ Marques &amp; UGC · Jimmy (16)</button>
+        </div>
+
+        <div id="paneAgenciesList">
+          <div id="cardAgencies" class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="font-serif">Mes 16 Agences Licenciées &amp; Plateformes</h3>
+                <p>Chacune a son <strong>brouillon 100 % sur-mesure</strong>, son email/lien officiel vérifié et un rappel automatique J+10. <em>(Règle France : toujours envoyer au nom de Jade depuis contact.jadefrediani@gmail.com.)</em></p>
+              </div>
+              <button id="btnToggleAddAgency" type="button" class="btn-dark">+ Ajouter contact</button>
             </div>
-            <button id="btnToggleAddAgency" type="button" class="btn-dark">+ Ajouter contact</button>
+            <form id="addAgencyForm" class="form-grid hidden">
+              <div class="field" style="margin:0;"><label>Nom agence / contact</label><input id="inAgName" required class="input" placeholder="ex. Agence Nice" /></div>
+              <div class="field" style="margin:0;"><label>Email casting (opt.)</label><input id="inAgEmail" type="email" class="input" placeholder="casting@agence.fr" /></div>
+              <div class="field" style="margin:0;"><label>Ville</label><input id="inAgCity" class="input" placeholder="Paris / Nice / Milan" /></div>
+              <div class="field" style="margin:0;"><label>Catégorie</label>
+                <select id="inAgWave" class="input">
+                  <option value="paca">Vague 1 · PACA</option>
+                  <option value="paris">Vague 2 · Paris Commercial</option>
+                  <option value="hands">Vague 3 · Mains &amp; Bijoux</option>
+                  <option value="platforms">Plateforme Casting</option>
+                </select>
+              </div>
+              <div class="field" style="margin:0;"><label>Site web (opt.)</label><input id="inAgUrl" type="url" class="input" placeholder="https://..." /></div>
+              <div class="field" style="margin:0;"><label>Spécialité</label><input id="inAgSpec" class="input" placeholder="Commercial, Beauté..." /></div>
+              <div style="display:flex; align-items:flex-end; gap:8px;">
+                <button type="submit" class="btn-dark" style="flex:1;">Ajouter</button>
+                <button id="btnCancelAg" type="button" class="btn-outline">Annuler</button>
+              </div>
+            </form>
+            <div id="agencyFilters" class="pill-group" style="margin-bottom:14px;"></div>
+            <div id="agenciesList" class="list-stack"></div>
           </div>
-          <form id="addAgencyForm" class="form-grid hidden">
-            <div class="field" style="margin:0;"><label>Nom agence / contact</label><input id="inAgName" required class="input" placeholder="ex. Agence Nice" /></div>
-            <div class="field" style="margin:0;"><label>Email casting (opt.)</label><input id="inAgEmail" type="email" class="input" placeholder="casting@agence.fr" /></div>
-            <div class="field" style="margin:0;"><label>Ville</label><input id="inAgCity" class="input" placeholder="Paris / Nice / Milan" /></div>
-            <div class="field" style="margin:0;"><label>Catégorie</label>
-              <select id="inAgWave" class="input">
-                <option value="paca">Vague 1 · PACA</option>
-                <option value="paris">Vague 2 · Paris Commercial</option>
-                <option value="hands">Vague 3 · Mains &amp; Bijoux</option>
-                <option value="platforms">Plateforme Casting</option>
-              </select>
+        </div>
+
+        <div id="paneBrandsList" class="hidden">
+          <div id="cardBrands" class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="font-serif">Démarchage Marques &amp; UGC · Mode Booking Jimmy</h3>
+                <p>16 marques françaises &amp; provençales vérifiées avec mails rédigés <strong>à la voix de Jimmy (bras droit bénévole)</strong>, 3 angles (Shooting, Mains/Bijoux, Pack UGC) et rappel auto J+7.</p>
+              </div>
+              <button id="btnToggleAddBrand" type="button" class="btn-dark">+ Ajouter marque</button>
             </div>
-            <div class="field" style="margin:0;"><label>Site web (opt.)</label><input id="inAgUrl" type="url" class="input" placeholder="https://..." /></div>
-            <div class="field" style="margin:0;"><label>Spécialité</label><input id="inAgSpec" class="input" placeholder="Commercial, Beauté..." /></div>
-            <div style="display:flex; align-items:flex-end; gap:8px;">
-              <button type="submit" class="btn-dark" style="flex:1;">Ajouter</button>
-              <button id="btnCancelAg" type="button" class="btn-outline">Annuler</button>
-            </div>
-          </form>
-          <div id="agencyFilters" class="pill-group" style="margin-bottom:14px;"></div>
-          <div id="agenciesList" class="list-stack"></div>
+
+            <details style="margin-bottom:14px; background:#FDF7EB; border:1px solid #E5CFA8; border-radius:12px; padding:10px 13px; font-size:12px; color:#523D1C;">
+              <summary style="cursor:pointer; font-weight:700;">🛡️ Rappel légal Manager Bénévole &amp; Check-list Droits d’image (à garder sous les yeux)</summary>
+              <div style="margin-top:8px; line-height:1.55;">
+                • <strong>Rôle bénévole :</strong> Jimmy prospecte, négocie et relance gratuitement (0 commission, 0 facturation au nom de Jimmy — conforme art. L7123-11 Code du travail).<br/>
+                • <strong>Comment la marque paie Jade :</strong> pour un <strong>shooting mannequin</strong> → la marque embauche Jade directement en <strong>CDD d’usage</strong> (ou via son agence licenciée) ; pour un <strong>pack UGC</strong> → Jade facture en direct avec sa <strong>micro-entreprise</strong> (180–350 €/vidéo, pack 3 vidéos 600–900 €).<br/>
+                • <strong>Check-list avant signature :</strong> toujours faire écrire <strong>durée</strong> (ex. 6 ou 12 mois) + <strong>territoire</strong> (France / Europe) + <strong>supports</strong> (organique vs Ads payantes). <em>Ne jamais céder « monde illimité tous supports » pour 300 € !</em>
+              </div>
+            </details>
+
+            <form id="addBrandForm" class="form-grid hidden">
+              <div class="field" style="margin:0;"><label>Nom de la marque</label><input id="inBrName" required class="input" placeholder="ex. Sézane, Mauboussin…" /></div>
+              <div class="field" style="margin:0;"><label>Email marketing / PR (opt.)</label><input id="inBrEmail" type="email" class="input" placeholder="pr@marque.fr" /></div>
+              <div class="field" style="margin:0;"><label>Ville / Région</label><input id="inBrCity" class="input" placeholder="Marseille / Var / Paris" /></div>
+              <div class="field" style="margin:0;"><label>Catégorie</label>
+                <select id="inBrCat" class="input">
+                  <option value="paca">Var &amp; Provence (0 frais)</option>
+                  <option value="jewelry">Bijoux &amp; Mains</option>
+                  <option value="beauty">Beauté, Ongles &amp; Skincare</option>
+                </select>
+              </div>
+              <div class="field" style="margin:0;"><label>Angle prioritaire</label>
+                <select id="inBrAngle" class="input">
+                  <option value="shoot">Shooting Commercial / E-Shop</option>
+                  <option value="hands">Mains, Bijoux &amp; Ongles</option>
+                  <option value="ugc">Pack Vidéos UGC</option>
+                </select>
+              </div>
+              <div class="field" style="margin:0;"><label>Site web (opt.)</label><input id="inBrUrl" type="url" class="input" placeholder="https://..." /></div>
+              <div class="field" style="margin:0;"><label>Pourquoi cette marque (hook)</label><input id="inBrSpec" class="input" placeholder="ex. Bijoux dorés, shootings PACA…" /></div>
+              <div style="display:flex; align-items:flex-end; gap:8px;">
+                <button type="submit" class="btn-dark" style="flex:1;">Ajouter</button>
+                <button id="btnCancelBr" type="button" class="btn-outline">Annuler</button>
+              </div>
+            </form>
+            <div id="brandFilters" class="pill-group" style="margin-bottom:14px;"></div>
+            <div id="brandsList" class="list-stack"></div>
+          </div>
         </div>
       </section>
 
@@ -902,6 +958,15 @@
           </div>
           <div id="checklistBox" class="list-stack"></div>
         </div>
+        <div class="card champagne">
+          <div class="card-head"><div><h3 class="font-serif">🎬 Fiche Réalisateur : Séance 30 min chrono (Jimmy &amp; Jade)</h3><p>À ouvrir sur l’iPhone pendant la séance : 0 matériel, lumière fenêtre (10h–16h), mur uni clair, objectif arrière <strong>1×</strong> (jamais 0.5× ni mode Portrait).</p></div></div>
+          <div class="list-stack" style="font-size:12.5px; line-height:1.6;">
+            <div class="item-row"><strong>00:00 → 08:00 · 2 Polas En pied + Duo visage</strong><p style="margin:0; color:#3B3631;">Débardeur noir/blanc ajusté + jean slim, pieds nus, 0 maquillage, 0 bijou. <strong>Astuce 1m70 :</strong> tiens l’iPhone à hauteur de la taille (~1 m du sol, jamais en plongée !). Fais : 1) En pied face cheveux lâchés · 2) En pied profil 90° cheveux attachés · 3) Visage face neutre + sourire dans la même lumière.</p></div>
+            <div class="item-row"><strong>08:00 → 16:00 · 3 Plans Mains &amp; Bijoux (niche Simply Body Parts)</strong><p style="margin:0; color:#3B3631;">Ongles nus/nude impeccables, lin beige près de la fenêtre : 1) <strong>Main gauche seule</strong> (100 % vierge) · 2) <strong>2 mains ensemble</strong> (bagues fines dorées ou flacon neutre) · 3) <strong>Vidéo 10 s</strong> rotation lente dos → paumes.</p></div>
+            <div class="item-row"><strong>16:00 → 26:00 · Self-Tape 30 s (FR + EN)</strong><p style="margin:0; color:#3B3631;">iPhone <strong>horizontal</strong> calé à hauteur des yeux, plan poitrine. 3 prises max par langue avec les scripts ci-dessous. Jimmy compte 3-2-1 en silence et sourit à côté de l’objectif !</p></div>
+            <div class="item-row"><strong>26:00 → 30:00 · Export &amp; Feu vert #1</strong><p style="margin:0; color:#3B3631;">Garde 4 Polas (&lt; 1 Mo) + 2 Mains. Upload la Self-Tape en <strong>YouTube Non répertorié</strong> → colle le lien dans <em>Comp Card &amp; Site → Options → Publier</em> et coche tes cases ci-dessus !</p></div>
+          </div>
+        </div>
         <div class="card">
           <div class="card-head"><div><h3 class="font-serif">Scripts Self-Tape 30 s, Polas &amp; Contrats</h3><p>Tout ce qu’il faut garder sous la main avant un tournage ou une signature.</p></div></div>
           <div class="list-stack" style="font-size:12.5px; line-height:1.65;">
@@ -957,7 +1022,7 @@
     <!-- Fixed Mobile Bottom Navigation Bar -->
     <nav class="mobile-nav no-print" aria-label="Navigation mobile">
       <button type="button" class="mnav-btn active" data-tab="today"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Aujourd’hui</span></button>
-      <button type="button" class="mnav-btn" data-tab="agencies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg><span>Agences</span></button>
+      <button type="button" class="mnav-btn" data-tab="agencies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg><span>Prospection</span></button>
       <button type="button" class="mnav-btn" data-tab="compcard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Comp Card</span></button>
       <button type="button" class="mnav-btn" data-tab="checklist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><span>Checklist</span></button>
     </nav>
@@ -992,7 +1057,8 @@
         <button type="button" class="pill-btn" data-aura-q="Salarié agence vs Micro UGC et droits d’image ?">Fiscalité &amp; Contrats</button>
         <button type="button" class="pill-btn" data-aura-q="Quels tarifs viser en shooting, mains et UGC ?">Tarifs 2026</button>
         <button type="button" class="pill-btn" data-aura-q="Quand puis-je réduire ou arrêter les ongles ?">Quitter les ongles ?</button>
-        <button type="button" class="pill-btn" data-aura-q="Conseils Polas, Self-Tape et tatouage poignet">Polas &amp; Self-Tape</button>
+        <button type="button" class="pill-btn" data-aura-q="Comment Jimmy peut démarcher des marques et négocier ?">Booking Jimmy &amp; Marques</button>
+        <button type="button" class="pill-btn" data-aura-q="Conseils Polas, Self-Tape et tatouage poignet">Séance 30 min &amp; Polas</button>
       </div>
       <form id="auraForm" style="display:flex; gap:8px; padding:10px 12px; background:var(--stone); border-top:1px solid var(--border);">
         <input id="inAuraQ" type="text" class="input" style="border-radius:999px; padding:9px 14px; font-size:12px;" placeholder="Pose ta question à Aura (même dans le TGV sans réseau)…" />
@@ -1057,27 +1123,33 @@
     </div>
   </div>
 
-  <!-- AGENCY EMAIL EDITOR MODAL -->
+  <!-- AGENCY & BRAND EMAIL EDITOR MODAL -->
   <div id="emailModal" class="modal-bg hidden no-print" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <div><strong id="emAgencyTitle" style="font-size:16px; display:block;">Email candidature</strong><span style="font-size:11px; color:var(--muted);">Brouillon sur-mesure modifiable avant Gmail</span></div>
+        <div><strong id="emAgencyTitle" style="font-size:16px; display:block;">Email candidature</strong><span id="emSubtitle" style="font-size:11px; color:var(--muted);">Brouillon sur-mesure modifiable avant Gmail</span></div>
         <button id="btnCloseEmailModal" type="button" class="btn-outline" style="padding:5px 10px;">✕</button>
       </div>
       <div class="modal-body">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:11px;">
           <span style="font-size:11px; color:var(--muted); font-weight:600;">Version :</span>
-          <div class="pill-group">
+          <div id="emTplAgencies" class="pill-group">
             <button type="button" class="pill-btn active" data-em-tpl="custom">✨ Sur-mesure</button>
             <button type="button" class="pill-btn" data-em-tpl="followup">Relance J+10</button>
             <button type="button" class="pill-btn" data-em-tpl="en">Version EN</button>
+          </div>
+          <div id="emTplBrands" class="pill-group hidden">
+            <button type="button" class="pill-btn active" data-br-tpl="shoot">📸 Shooting / E-Shop</button>
+            <button type="button" class="pill-btn" data-br-tpl="hands">💍 Mains &amp; Bijoux</button>
+            <button type="button" class="pill-btn" data-br-tpl="ugc">🎬 Pack UGC</button>
+            <button type="button" class="pill-btn" data-br-tpl="followup">Relance J+7</button>
           </div>
         </div>
         <div id="emWebFormBanner" class="ok-box hidden" style="background:var(--warn-bg); color:var(--warn); font-size:11px;"></div>
         <div class="field"><label for="inEmTo">Destinataire (Email)</label><input id="inEmTo" type="email" class="input" placeholder="casting@agence.fr" /></div>
         <div class="field"><label for="inEmSubject">Objet</label><input id="inEmSubject" type="text" class="input" /></div>
         <div class="field" style="margin-bottom:8px;"><label for="inEmBody">Message</label><textarea id="inEmBody" rows="9" class="input" style="line-height:1.5; resize:vertical;"></textarea></div>
-        <div style="font-size:11px; color:var(--muted); background:var(--stone); padding:9px 11px; border-radius:10px;">📎 <strong>Rappel :</strong> joins ta <strong>Comp Card PDF</strong> + tes <strong>4 Polas JPEG</strong> (&lt; 4 Mo) une fois Gmail ouvert.</div>
+        <div id="emAttachTip" style="font-size:11px; color:var(--muted); background:var(--stone); padding:9px 11px; border-radius:10px;">📎 <strong>Rappel :</strong> joins ta <strong>Comp Card PDF</strong> + tes <strong>4 Polas JPEG</strong> (&lt; 4 Mo) une fois Gmail ouvert.</div>
       </div>
       <div class="modal-foot">
         <button id="btnCopyEmDraft" type="button" class="btn-outline">Copier</button>
@@ -1095,7 +1167,7 @@
       <div class="modal-head"><strong style="font-size:16px;">Confirmer l’envoi</strong><button id="btnCloseConfirmSend" type="button" class="btn-outline" style="padding:5px 10px;">✕</button></div>
       <div class="modal-body" style="font-size:13px; line-height:1.6;">
         <p id="confirmSendSummary" style="margin:0 0 10px;"></p>
-        <p style="margin:0; font-size:12px; color:var(--muted);">Cela sauvegarde ton mail corrigé, passe l’agence en <strong>« Envoyée »</strong> (rappel J+10 auto) et ouvre ton brouillon dans Gmail.</p>
+        <p id="confirmSendHint" style="margin:0; font-size:12px; color:var(--muted);">Cela sauvegarde ton mail corrigé, passe le contact en <strong>« Envoyée »</strong> et ouvre ton brouillon dans Gmail.</p>
       </div>
       <div class="modal-foot" style="justify-content:flex-end;">
         <button id="btnCancelConfirmSend" type="button" class="btn-outline">Annuler</button>
@@ -1184,6 +1256,25 @@
       { id: 'ag_castprod', name: 'Castprod & Neocasting', email: '', city: 'France (en ligne)', wave: 'platforms', url: 'https://www.castprod.com', spec: 'Plateformes gratuites de castings pub & silhouettes vérifiés (réponse directe)', status: 'todo', sentDate: '', notes: '' }
     ];
 
+    const DEFAULT_BRANDS = [
+      { id: 'br_posidonie', name: 'Posidonie', email: 'hello@posidonie.io', city: 'Toulon (83 · 10 min)', cat: 'paca', angle: 'shoot', url: 'https://www.posidonie.io', spec: 'Maillots de bain écoresponsables basés à Toulon — 0 frais de déplacement, fit Calzedonia', hook: 'Jade réside à La Garde à 10 minutes de votre atelier toulonnais : zéro frais de déplacement pour vos shootings maillots & lookbooks bord de mer.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_amvintage', name: 'American Vintage', email: 'customerservice@am-vintage.com', city: 'Signes (83 · 25 min)', cat: 'paca', angle: 'shoot', url: 'https://www.americanvintage-store.com', spec: 'Siège mondial dans le Var (Signes) — e-shop, fitting 34 FR & campagnes solaires', hook: 'Basée dans le Var à 25 minutes de votre siège de Signes, Jade correspond parfaitement à votre univers naturel et à vos besoins e-shop / fitting taille 34 FR.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_gas', name: 'Gas Bijoux', email: 'service@gasbijoux.fr', city: 'Marseille (13)', cat: 'paca', angle: 'hands', url: 'https://gasbijoux.com', spec: 'Maison emblématique de haute fantaisie solaire marseillaise — visage + mains bijoux', hook: 'Basée dans le Var (véhiculée sur Marseille sans frais), Jade allie un visage méditerranéen solaire (réf. Cluse, L’Oréal Paris) et des mains impeccables pour vos gros plans bijoux.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_beliza', name: 'Beliza Swimwear', email: 'contact@beliza.fr', city: 'Marseille / Aix (13)', cat: 'paca', angle: 'shoot', url: 'https://www.beliza.fr', spec: 'Maillots de bain haut de gamme Provence — shootings Riviera & lookbooks été', hook: 'Basée dans le Var et véhiculée sur Marseille/Aix/Côte d’Azur, Jade a déjà shooté pour Calzedonia et incarne naturellement l’allure solaire Riviera (1m70 · 34 FR).', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_sessun', name: 'Sessùn', email: 'hello@sessun.com', city: 'Marseille (13)', cat: 'paca', angle: 'shoot', url: 'https://www.sessun.com', spec: 'Prêt-à-porter marseillais & collection Mariage (Sessùn Oui) — e-shop + bridal', hook: 'Basée à moins d’une heure de votre siège marseillais, Jade combine e-shop taille 34 FR et solide expérience Bridal (Vanessa Sposi Paris) idéale pour Sessùn & Sessùn Oui.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_cortese', name: 'Mélissa Cortese Joaillerie', email: 'contact@melissacortese-joaillerie.com', city: 'Marseille (13)', cat: 'paca', angle: 'hands', url: 'https://melissacortese-joaillerie.com', spec: 'Joaillerie sur-mesure à Marseille — gros plans mains & bagues lumière naturelle', hook: 'Proche de votre atelier marseillais, Jade est à la fois mannequin (Cluse) et prothésiste ongulaire : ses mains et ongles sont en permanence prêts pour des macro-plans joaillerie.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_louyetu', name: 'LÕU.YETU', email: 'bonjour@louyetu.fr', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://www.louyetu.fr', spec: 'Bijoux dorés à l’or fin 18k — très fort besoin shootings mains, portraits & UGC', hook: 'Jade a déjà posé pour Cluse et est experte en soin des ongles naturels : elle réunit le portrait lumineux et les gros plans mains parfaits pour mettre en valeur vos accumulations dorées.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_zag', name: 'ZAG Bijoux', email: 'sandra@zagbijoux.fr', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://www.zagbijoux.fr', spec: 'Bijoux acier doré — contact presse/commercial direct vérifié (sandra@)', hook: 'Avec son univers solaire méditerranéen (Cluse, Calzedonia) et ses mains parfaitement soignées (prothésiste ongulaire), Jade serait une ambassadrice idéale pour vos prochains visuels bijoux et contenus UGC.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_bangleup', name: 'Bangle Up', email: 'marketing@bangle-up.com', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://www.bangle-up.com', spec: 'Joncs & bijoux émaillés français — contact marketing direct vérifié', hook: 'Votre esthétique solaire et colorée résonne à 100 % avec l’univers de Jade (Var/Paris, réf. Cluse & L’Oréal Paris) — idéale pour vos shootings poignets/mains et packs UGC.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_amaya', name: 'L’Atelier d’Amaya', email: 'contact@latelierdamaya.com', city: 'Bordeaux / France', cat: 'jewelry', angle: 'hands', url: 'https://atelier-amaya.com', spec: 'Bijoux plaqué or & argent — fort volume close-up mains, bagues & bracelets', hook: 'Mannequin bijoux/beauté (Cluse) et spécialiste des ongles naturels, Jade possède une main gauche 100 % vierge et une gestuelle très élégante pour sublimer vos créations en photo comme en vidéo.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_louisedamas', name: 'Louise Damas', email: 'bonjour@louisedamas.fr', city: 'Paris / France', cat: 'jewelry', angle: 'hands', url: 'https://louisedamas.fr', spec: 'Bijoux faits main à Paris — esthétique douce, lumineuse et intemporelle', hook: 'La douceur éditoriale de Jade (yeux verts, lumière naturelle, campagnes Vanessa Sposi Paris & Cluse) s’accorde particulièrement bien avec l’univers délicat de vos collections.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_aglaia', name: 'Aglaia Paris', email: 'hello@aglaiaco.com', city: 'Paris / France', cat: 'jewelry', angle: 'ugc', url: 'https://aglaiaco.com', spec: 'Bijoux or fin 24k — shootings bijoux & vidéos courtes produits', hook: 'Entre ses campagnes bijoux (Cluse) et sa maîtrise professionnelle des ongles/mains, Jade produit aussi des vidéos UGC haut de gamme en lumière naturelle du Sud pour sublimer vos pièces.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_manucurist', name: 'Manucurist', email: 'affiliation@manucurist.com', city: 'Paris / France', cat: 'beauty', angle: 'hands', url: 'https://www.manucurist.com', spec: 'MATCH ULTIME · Vernis & soins ongles green — Jade est mannequin + prothésiste ongulaire !', hook: 'Jade réunit exactement deux profils rares en un : mannequin beauté confirmée (L’Oréal Paris, Cluse) ET prothésiste ongulaire professionnelle — parfaite pour vos shootings mains, tutoriels application et vidéos UGC.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_typology', name: 'Typology', email: 'pr@typology.com', city: 'Paris / France', cat: 'beauty', angle: 'ugc', url: 'https://www.typology.com', spec: 'Skincare minimaliste DNVB — contact PR vérifié, close-up peau naturelle', hook: 'Déjà choisie par L’Oréal Paris pour sa qualité de peau et son regard vert naturel, Jade réalise des visuels close-up sans filtre et des vidéos UGC skincare très épurées dans l’esprit Typology.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_respire', name: 'Respire', email: 'hello@respire.co', city: 'Paris / France', cat: 'beauty', angle: 'ugc', url: 'https://respire.co', spec: 'Soins naturels visage & corps — très actif en campagnes solaires et UGC', hook: 'Basée dans le Var au soleil toute l’année (réf. L’Oréal Paris, Calzedonia), Jade propose un profil naturel, lumineux et ultra crédible pour vos campagnes beauté ou packs vidéos UGC.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_madprovence', name: 'Mademoiselle Provence', email: 'helene@ppcgroupe.com', city: 'Provence (13/83)', cat: 'beauty', angle: 'shoot', url: 'https://mademoiselle-provence.com', spec: 'Cosmétiques bio provençaux — contact marketing/com direct vérifié (helene@)', hook: 'Basée en Provence (Var) et déjà égérie beauté (L’Oréal Paris), Jade incarne authentiquement la féminité provençale lumineuse — disponible sur place sans frais pour vos shoots et contenus digitaux.', status: 'todo', sentDate: '', notes: '' }
+    ];
+
     const DEFAULT_CHECKLIST = [
       { id: 'chk_polas', label: 'Prendre les 2 Polas manquants « en pied » (face + profil devant un mur neutre)', done: false },
       { id: 'chk_hands', label: 'Prendre 2–3 gros plans Mains & Bijoux impeccables (lumière naturelle, lin beige)', done: false },
@@ -1211,6 +1302,7 @@
           selfTapeUrl: ''
         },
         agencies: DEFAULT_AGENCIES.map((a) => ({ ...a })),
+        brands: DEFAULT_BRANDS.map((b) => ({ ...b })),
         jobs: [],
         expenses: [],
         checklist: DEFAULT_CHECKLIST.map((c) => ({ ...c }))
@@ -1220,9 +1312,9 @@
     let sbClient = null, sbUser = null, sbChannel = null, saveTimer = null, isApplyingRemote = false;
     let state = makeDefaultState();
     let lastPublishedSig = '';
-    let activeTab = 'today', todaySub = 'agenda', ccMode = 'select';
-    let activeSlot = 0, activeCarCat = 'all', activeAgencyFilter = 'all', activeJobFilter = 'all';
-    let fsVisibleList = [], fsIndex = 0, editingAgencyId = null;
+    let activeTab = 'today', todaySub = 'agenda', outreachSub = 'agencies', ccMode = 'select';
+    let activeSlot = 0, activeCarCat = 'all', activeAgencyFilter = 'all', activeBrandFilter = 'all', activeJobFilter = 'all';
+    let fsVisibleList = [], fsIndex = 0, editingAgencyId = null, editingContactKind = 'agency';
     let undoSnap = null, toastTimer = null, auraMessages = [], currentBilanText = '';
 
     const SLOT_SHORT = ['Recto', 'V1', 'V2', 'V3', 'V4'];
@@ -1230,6 +1322,8 @@
     const IMG_IDS = ['imgFront', 'imgB1', 'imgB2', 'imgB3', 'imgB4'];
     const CAR_CATS = [{ id: 'all', label: 'Tout' }, { id: 'beauty', label: 'Beauté' }, { id: 'eshop', label: 'E-Shop' }, { id: 'bridal', label: 'Bridal' }, { id: 'jewelry', label: 'Bijoux' }, { id: 'polas', label: 'Polas' }];
     const STATUS_MAP = { todo: { label: 'À envoyer', cls: 'tag-stone' }, sent: { label: 'Envoyée', cls: 'tag-warn' }, followup: { label: 'Relancée', cls: 'tag-warn' }, meeting: { label: 'Test / RDV', cls: 'tag-dark' }, signed: { label: 'Signée ✓', cls: 'tag-ok' }, rejected: { label: 'Refus', cls: 'tag-stone' } };
+    const BRAND_STATUS_MAP = { todo: { label: 'À démarcher', cls: 'tag-stone' }, sent: { label: 'Contactée', cls: 'tag-warn' }, followup: { label: 'Relancée', cls: 'tag-warn' }, nego: { label: 'Devis / Négo', cls: 'tag-dark' }, booked: { label: 'Bookée ✓', cls: 'tag-ok' }, rejected: { label: 'Non retenu', cls: 'tag-stone' } };
+    const BRAND_ANGLE_LBL = { shoot: '📸 Shooting', hands: '💍 Mains & Bijoux', ugc: '🎬 UGC' };
 
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -1290,6 +1384,16 @@
           if (match.spec) ag.spec = match.spec;
         });
       }
+      if (!Array.isArray(s.brands) || s.brands.length === 0) s.brands = def.brands;
+      else {
+        s.brands.forEach((br) => {
+          const match = DEFAULT_BRANDS.find((d) => d.id === br.id);
+          if (!match) return;
+          if (!br.email && match.email) br.email = match.email;
+          if (!br.url && match.url) br.url = match.url;
+          if (!br.hook && match.hook) br.hook = match.hook;
+        });
+      }
       if (!Array.isArray(s.jobs)) s.jobs = [];
       if (!Array.isArray(s.expenses)) s.expenses = [];
       if (!Array.isArray(s.checklist) || s.checklist.length === 0) s.checklist = def.checklist;
@@ -1325,11 +1429,14 @@
     }
 
     function getCareerMetrics() {
-      const ags = state.agencies || [], jobs = state.jobs || [], exps = state.expenses || [];
+      const ags = state.agencies || [], brands = state.brands || [], jobs = state.jobs || [], exps = state.expenses || [];
       const curYm = todayIso().slice(0, 7);
       const sentCnt = ags.filter((a) => ['sent','followup','meeting','signed'].includes(a.status)).length;
       const signedCnt = ags.filter((a) => a.status === 'signed').length;
       const dueFollowups = ags.filter((a) => a.status === 'sent' && a.sentDate && daysSince(a.sentDate) >= 10);
+      const brandSentCnt = brands.filter((b) => ['sent','followup','nego','booked'].includes(b.status)).length;
+      const brandBookedCnt = brands.filter((b) => b.status === 'booked').length;
+      const dueBrandFollowups = brands.filter((b) => b.status === 'sent' && b.sentDate && daysSince(b.sentDate) >= 7);
       const unpaidOver30 = jobs.filter((j) => j.status === 'confirmed' && j.date && daysSince(j.date) >= 30);
       const activeCastings = jobs.filter((j) => j.status === 'casting' || j.status === 'option');
       const earnedJobs = jobs.filter((j) => j.status === 'confirmed' || j.status === 'paid');
@@ -1340,7 +1447,7 @@
       const goal = Number(state.goalMonthly || 2200), cash = Number(state.cashReserve || 0);
       const g1 = kitReady, g2 = signedCnt >= 2, g3 = monthRev >= goal, g4 = cash >= 4000;
       const goCount = [g1, g2, g3, g4].filter(Boolean).length;
-      return { ags, jobs, exps, sentCnt, signedCnt, dueFollowups, unpaidOver30, activeCastings, earnedJobs, monthRev, monthExp, goal, cash, g1, g2, g3, g4, goCount };
+      return { ags, brands, jobs, exps, sentCnt, signedCnt, dueFollowups, brandSentCnt, brandBookedCnt, dueBrandFollowups, unpaidOver30, activeCastings, earnedJobs, monthRev, monthExp, goal, cash, g1, g2, g3, g4, goCount };
     }
 
     function getPeriodBounds(key) {
@@ -1485,12 +1592,45 @@
       return { subject: `Model Submission (Commercial / Beauty / E-Shop) — Jade Frediani (170 cm / 5'7")`, body: `Dear ${ag.name} Team,\n\nMy name is Jade Frediani (27), a Commercial, Beauty, Bridal & E-Commerce model based in South of France (Provence / Riviera) and regularly available in Paris & across Europe.\n\nStats: 170 cm (5'7") · 80-64-83 (31"-25"-33") · Dress 34 FR / XS · Shoes 39 EU / 8 US · Green eyes · Light brown hair · 1 small outer-wrist tattoo (easily concealed).\nSelected credits: L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris.\n\n• Online Portfolio & Digitals: ${bookUrl}\n• Instagram: @jade.frediani\n• Attached: Comp Card (PDF) & recent unretouched digitals.\n\nWarm regards,\nJade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12` };
     }
 
+    function getBrandDraft(br, angle) {
+      const bookUrl = new URL('./index.html', window.location.href).href;
+      const cardUrl = new URL('./compcard.html', window.location.href).href;
+      const hook = br.hook || `Basée dans le Var et régulièrement à Paris, Jade correspond particulièrement bien à l’univers de ${br.name}.`;
+      if (angle === 'followup') {
+        return {
+          subject: `Relance · Proposition shooting / visuels Jade Frediani × ${br.name}`,
+          body: `Bonjour l’équipe ${br.name},\n\nJe me permets une courte relance suite à mon message de la semaine dernière concernant Jade Frediani (mannequin commercial, beauté & bijoux — réf. L’Oréal Paris, Cluse, Calzedonia).\n\nSon book et sa Comp Card restent visibles en 1 clic ici : ${bookUrl}\nSi vous préparez vos prochains shootings e-shop, bijoux ou vidéos UGC, je reste disponible pour vous transmettre ses disponibilités ou une proposition adaptée.\n\nBelle journée,\nJimmy Frediani — Gestion planning & booking de Jade Frediani\ncontact.jadefrediani@gmail.com · @jade.frediani`
+        };
+      }
+      if (angle === 'hands') {
+        return {
+          subject: `Mannequin Mains, Bijoux & Beauté pour ${br.name} — Jade Frediani (Var / Paris)`,
+          body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et je gère le planning et le booking de Jade Frediani (27 ans), mannequin beauté/commercial (L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris) et également prothésiste ongulaire professionnelle.\n\n${hook}\n\n• Atout rare : mains, cuticules et ongles naturels irréprochables en permanence (main gauche 100 % vierge, gros plans bijoux, vernis et skincare prêts à tourner).\n• Portfolio (onglet Bijoux & Mains) : ${bookUrl}\n• Comp Card A5 : ${cardUrl}\n• Instagram : @jade.frediani\n\nPour vos shootings, le contrat se fait directement avec Jade (CDD d’usage mannequin ou via agence), ou en pack vidéos UGC facturé directement par sa micro-entreprise. Seriez-vous ouverts à recevoir ses disponibilités pour vos prochains shootings ?\n\nBien cordialement,\nJimmy Frediani — Booking & coordination pour Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        };
+      }
+      if (angle === 'ugc') {
+        return {
+          subject: `Proposition Pack Vidéos UGC & Visuels solaires pour ${br.name} — Jade Frediani`,
+          body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et j’assure la coordination booking de Jade Frediani (27 ans — mannequin beauté & créatrice de contenus UGC basée dans le Var, déjà choisie par L’Oréal Paris, Cluse et Calzedonia).\n\n${hook}\n\nNous proposons aux marques un format simple et très qualitatif tourné en lumière naturelle méditerranéenne :\n• Pack Découverte (1 vidéo 9:16 montée + 3 photos lifestyle/produit) ou Pack Campagne (3 vidéos UGC avec hooks variés : démonstration, unboxing, face caméra).\n• Facturation simple et directe par la micro-entreprise de Jade (TVA non applicable, art. 293 B CGI) avec cession de droits adaptée à vos besoins (organique ou Ads 3 mois).\n\n• Portfolio & aperçu visuel : ${bookUrl}\n• Instagram : @jade.frediani\n\nSouhaitez-vous que je vous envoie nos idées de concepts sur-mesure pour ${br.name} ?\n\nBelle journée,\nJimmy Frediani — Coordination booking de Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        };
+      }
+      return {
+        subject: `Proposition Mannequin Commercial / E-Shop (1m70 · 34 FR) pour ${br.name} — Jade Frediani`,
+        body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et je gère le planning et le booking de Jade Frediani (27 ans), mannequin commercial, beauté, e-commerce et bridal basée en Provence (Var) et régulièrement à Paris.\n\n${hook}\n\n• Mensurations : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair.\n• Références récentes : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris, Soera.\n• Portfolio complet & Polas : ${bookUrl}\n• Comp Card A5 : ${cardUrl}\n• Instagram : @jade.frediani\n\nJade est disponible très rapidement pour vos prochains shootings e-shop, campagnes ou lookbooks (embauche directe en CDD d’usage ou via agence selon votre process). Puis-je vous faire parvenir ses prochaines disponibilités ?\n\nBien cordialement,\nJimmy Frediani — Gestion planning & booking de Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+      };
+    }
+
     function openAgencyEmailModal(agId, forceTpl) {
       const ag = state.agencies.find((x) => x.id === agId); if (!ag) return;
+      editingContactKind = 'agency';
       editingAgencyId = agId;
       const defaultTpl = forceTpl || (ag.status === 'sent' ? 'followup' : 'custom');
       const baseDraft = getDraftTemplate(ag, defaultTpl);
       document.getElementById('emAgencyTitle').textContent = `Candidature · ${ag.name}`;
+      document.getElementById('emSubtitle').textContent = 'Voix Jade (à envoyer depuis contact.jadefrediani@gmail.com)';
+      document.getElementById('emTplAgencies').classList.remove('hidden');
+      document.getElementById('emTplBrands').classList.add('hidden');
+      document.getElementById('emAttachTip').innerHTML = '📎 <strong>Rappel :</strong> joins ta <strong>Comp Card PDF</strong> + tes <strong>4 Polas JPEG</strong> (&lt; 4 Mo) une fois Gmail ouvert.';
       document.getElementById('inEmTo').value = ag.email || '';
       document.getElementById('inEmSubject').value = (!forceTpl && ag.draftSubject) ? ag.draftSubject : baseDraft.subject;
       document.getElementById('inEmBody').value = (!forceTpl && ag.draftBody) ? ag.draftBody : baseDraft.body;
@@ -1499,6 +1639,28 @@
       else if (ag.email && ag.url) { banner.innerHTML = `✨ <strong>Double canal :</strong> email direct (<strong>${esc(ag.email)}</strong>) + formulaire officiel (<a href="${esc(ag.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">ouvrir ↗</a>).`; banner.classList.remove('hidden'); }
       else banner.classList.add('hidden');
       document.querySelectorAll('[data-em-tpl]').forEach((b) => b.classList.toggle('active', b.dataset.emTpl === defaultTpl));
+      document.getElementById('emailModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openBrandEmailModal(brId, forceTpl) {
+      const br = (state.brands || []).find((x) => x.id === brId); if (!br) return;
+      editingContactKind = 'brand';
+      editingAgencyId = brId;
+      const defaultTpl = forceTpl || (br.status === 'sent' ? 'followup' : (br.angle || 'shoot'));
+      const baseDraft = getBrandDraft(br, defaultTpl);
+      document.getElementById('emAgencyTitle').textContent = `Démarchage · ${br.name}`;
+      document.getElementById('emSubtitle').textContent = 'Voix Jimmy (Booking Manager bénévole) — modifiable avant Gmail';
+      document.getElementById('emTplAgencies').classList.add('hidden');
+      document.getElementById('emTplBrands').classList.remove('hidden');
+      document.getElementById('emAttachTip').innerHTML = '📎 <strong>Rappel Booking Jimmy :</strong> les liens Portfolio &amp; Comp Card sont déjà dans le mail. Si la marque répond positif, Jade signe et encaisse en direct (CDD d’usage mannequin ou Micro-entreprise UGC).';
+      document.getElementById('inEmTo').value = br.email || '';
+      document.getElementById('inEmSubject').value = (!forceTpl && br.draftSubject) ? br.draftSubject : baseDraft.subject;
+      document.getElementById('inEmBody').value = (!forceTpl && br.draftBody) ? br.draftBody : baseDraft.body;
+      const banner = document.getElementById('emWebFormBanner');
+      if (br.url) { banner.innerHTML = `🌐 <strong>Site marque :</strong> <a href="${esc(br.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">${esc(br.url)} ↗</a>${br.email ? ` · Contact vérifié : <strong>${esc(br.email)}</strong>` : ''}`; banner.classList.remove('hidden'); }
+      else banner.classList.add('hidden');
+      document.querySelectorAll('[data-br-tpl]').forEach((b) => b.classList.toggle('active', b.dataset.brTpl === defaultTpl));
       document.getElementById('emailModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -1513,7 +1675,7 @@
     // ==================== RENDER ENGINE ====================
     function renderAll() {
       const m = getCareerMetrics();
-      const alertCnt = m.dueFollowups.length + m.unpaidOver30.length;
+      const alertCnt = m.dueFollowups.length + m.dueBrandFollowups.length + m.unpaidOver30.length;
 
       // Active Tabs
       document.querySelectorAll('.dnav-btn, .mnav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === activeTab));
@@ -1531,17 +1693,24 @@
       document.getElementById('kpiMonthRev').style.color = m.g3 ? '#26614A' : '#111111';
       document.getElementById('kpiMonthSub').textContent = `${pctGoal} % de l’objectif (${fmtEur(m.goal)})`;
       document.getElementById('kpiAgencies').textContent = `${m.sentCnt} / ${m.ags.length}`;
-      document.getElementById('kpiAgenciesSub').textContent = m.dueFollowups.length > 0 ? `${m.signedCnt} signée · ${m.dueFollowups.length} relance` : `${m.signedCnt} signée${m.signedCnt > 1 ? 's' : ''}`;
+      document.getElementById('kpiAgenciesSub').textContent = `${m.signedCnt} signée${m.signedCnt > 1 ? 's' : ''} · ${m.brandSentCnt}/${m.brands.length} marques`;
       document.getElementById('kpiCastings').textContent = String(m.activeCastings.length);
       document.getElementById('kpiCastingsSub').textContent = m.unpaidOver30.length > 0 ? `⚠️ ${m.unpaidOver30.length} impayé > 30 j` : `${m.jobs.length} missions totales`;
       document.getElementById('kpiGoScore').textContent = `${m.goCount} / 4`;
       document.getElementById('kpiGoSub').textContent = m.goCount === 4 ? 'Prête transition !' : 'Objectif Liberté';
 
-      // Today sub-nav
+      // Today sub-nav & Outreach sub-nav
       document.querySelectorAll('.sub-pill').forEach((b) => b.classList.toggle('active', b.dataset.sub === todaySub));
       document.getElementById('btnSubRelances').textContent = alertCnt > 0 ? `Relances (${alertCnt})` : 'Relances';
       document.getElementById('btnSubFeux').textContent = `Feux (${m.goCount}/4)`;
-      document.getElementById('dTabAgencies').textContent = m.dueFollowups.length > 0 ? `Agences (${m.dueFollowups.length} relance)` : `Agences (${m.sentCnt}/${m.ags.length})`;
+      const totalRelOutreach = m.dueFollowups.length + m.dueBrandFollowups.length;
+      document.getElementById('dTabAgencies').textContent = totalRelOutreach > 0 ? `Agences & Marques (${totalRelOutreach})` : 'Agences & Marques';
+      document.getElementById('btnOutreachAgencies').classList.toggle('active', outreachSub === 'agencies');
+      document.getElementById('btnOutreachBrands').classList.toggle('active', outreachSub === 'brands');
+      document.getElementById('btnOutreachAgencies').textContent = `🏛️ Agences (${m.sentCnt}/${m.ags.length})`;
+      document.getElementById('btnOutreachBrands').textContent = `✨ Marques & UGC · Jimmy (${m.brandSentCnt}/${m.brands.length})`;
+      document.getElementById('paneAgenciesList').classList.toggle('hidden', outreachSub !== 'agencies');
+      document.getElementById('paneBrandsList').classList.toggle('hidden', outreachSub !== 'brands');
       document.getElementById('paneAujAgenda').classList.toggle('hidden', todaySub !== 'agenda');
       document.getElementById('paneAujFinances').classList.toggle('hidden', todaySub !== 'finances');
       document.getElementById('paneAujRelances').classList.toggle('hidden', todaySub !== 'relances');
@@ -1552,6 +1721,7 @@
       renderRelances(m);
       renderFeuxAndSim(m);
       renderAgencies(m);
+      renderBrands(m);
       renderCompCard();
       renderChecklist();
       renderSettings();
@@ -1666,13 +1836,20 @@
         });
       }
       if (m.dueFollowups.length > 0) {
-        blocks.push('<div style="font-size:12px; font-weight:700; color:var(--warn); margin-top:6px;">📩 Agences à relancer (J+10 sans retour)</div>');
+        blocks.push('<div style="font-size:12px; font-weight:700; color:var(--warn); margin-top:6px;">📩 Agences à relancer (J+10 sans retour · voix Jade)</div>');
         m.dueFollowups.forEach((a) => {
           blocks.push(`<div class="item-row alert"><div class="item-top"><div><strong>${esc(a.name)}</strong> <span class="tag tag-warn">Envoyé le ${esc(fmtFrDate(a.sentDate))} (J+${daysSince(a.sentDate)})</span><div style="font-size:12px; color:var(--muted); margin-top:3px;">${esc(a.city)}</div></div><button type="button" data-rel-ag="${a.id}" class="btn-dark" style="padding:6px 12px; font-size:11px;">✉️ Relancer (Gmail)</button></div></div>`);
         });
       }
+      if (m.dueBrandFollowups.length > 0) {
+        blocks.push('<div style="font-size:12px; font-weight:700; color:var(--accent); margin-top:6px;">✨ Marques &amp; UGC à relancer (J+7 sans retour · voix Jimmy)</div>');
+        m.dueBrandFollowups.forEach((b) => {
+          blocks.push(`<div class="item-row alert"><div class="item-top"><div><strong>${esc(b.name)}</strong> <span class="tag tag-warn">Contactée le ${esc(fmtFrDate(b.sentDate))} (J+${daysSince(b.sentDate)})</span><div style="font-size:12px; color:var(--muted); margin-top:3px;">${esc(b.city)}</div></div><button type="button" data-rel-br="${b.id}" class="btn-dark" style="padding:6px 12px; font-size:11px;">✉️ Relancer (voix Jimmy)</button></div></div>`);
+        });
+      }
       document.getElementById('relancesBody').innerHTML = blocks.length ? blocks.join('') : '<div class="item-row" style="text-align:center; color:var(--ok); background:var(--ok-bg); border-color:#C3DFCF; font-size:13px;">✓ Aucune relance en retard ni impayé &gt; 30 jours ! Tout est sous contrôle.</div>';
       document.querySelectorAll('[data-rel-ag]').forEach((b) => b.addEventListener('click', () => openAgencyEmailModal(b.dataset.relAg, 'followup')));
+      document.querySelectorAll('[data-rel-br]').forEach((b) => b.addEventListener('click', () => openBrandEmailModal(b.dataset.relBr, 'followup')));
       document.querySelectorAll('[data-rel-pay]').forEach((b) => b.addEventListener('click', () => { const j = state.jobs.find((x) => x.id === b.dataset.relPay); if (j) openUnpaidRelanceGmail(j); }));
       document.querySelectorAll('[data-mark-paid]').forEach((b) => b.addEventListener('click', () => { const j = state.jobs.find((x) => x.id === b.dataset.markPaid); if (j) { j.status = 'paid'; saveWorkspaceCloud(); renderAll(); showToast(`${j.client} marquée Payée ✓`); } }));
     }
@@ -1765,6 +1942,63 @@
         state.agencies = state.agencies.filter((x) => x.id !== b.dataset.agDel);
         saveWorkspaceCloud(); renderAll();
         showToast(`${ag ? ag.name : 'Agence'} retirée`, snap);
+      }));
+    }
+
+    function renderBrands(m) {
+      const filters = [
+        { id: 'all', label: `Toutes (${m.brands.length})` },
+        { id: 'paca', label: 'Var & PACA (0 frais)' },
+        { id: 'jewelry', label: 'Bijoux & Mains' },
+        { id: 'beauty', label: 'Beauté & Ongles' },
+        { id: 'followup_due', label: `Relances J+7 (${m.dueBrandFollowups.length})` }
+      ];
+      document.getElementById('brandFilters').innerHTML = filters.map((f) => `<button type="button" class="pill-btn ${activeBrandFilter === f.id ? 'active' : ''}" data-br-f="${f.id}">${f.label}</button>`).join('');
+      document.querySelectorAll('[data-br-f]').forEach((b) => b.addEventListener('click', () => { activeBrandFilter = b.dataset.brF; renderBrands(getCareerMetrics()); }));
+
+      const list = m.brands.filter((b) => {
+        if (activeBrandFilter === 'all') return true;
+        if (activeBrandFilter === 'followup_due') return b.status === 'sent' && b.sentDate && daysSince(b.sentDate) >= 7;
+        return b.cat === activeBrandFilter;
+      });
+      document.getElementById('brandsList').innerHTML = list.length === 0
+        ? '<div class="item-row" style="text-align:center;color:var(--muted);font-size:12px;">Aucune marque dans ce filtre.</div>'
+        : list.map((b) => {
+            const needRel = b.status === 'sent' && b.sentDate && daysSince(b.sentDate) >= 7;
+            const st = BRAND_STATUS_MAP[b.status] || BRAND_STATUS_MAP.todo;
+            return `<div class="item-row ${needRel ? 'alert' : ''}">
+              <div class="item-top">
+                <div style="min-width:0; flex:1;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                    <strong style="font-size:14px;">${esc(b.name)}</strong>
+                    <span class="tag tag-stone">${esc(b.city)}</span>
+                    <span class="tag ${st.cls}">${st.label}</span>
+                    <span class="tag tag-stone">${BRAND_ANGLE_LBL[b.angle] || '📸 Shooting'}</span>
+                    ${b.draftBody ? '<span class="tag tag-ok">Modifié</span>' : ''}
+                    ${needRel ? `<span class="tag tag-warn">⏰ J+${daysSince(b.sentDate)}</span>` : ''}
+                  </div>
+                  <div style="font-size:12px; color:var(--muted); margin-top:4px;">${esc(b.spec)}${b.email ? ` · <strong>${esc(b.email)}</strong>` : ''}${b.sentDate ? ` · Contactée le ${esc(fmtFrDate(b.sentDate))}` : ''}</div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <select data-br-status="${b.id}" class="input" style="width:auto; padding:6px 10px; font-size:11px; font-weight:600;">${Object.entries(BRAND_STATUS_MAP).map(([k, v]) => `<option value="${k}" ${b.status === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
+                  <button type="button" data-br-compose="${b.id}" class="btn-dark" style="padding:7px 12px; font-size:11px;">✉️ Mail (voix Jimmy)</button>
+                  ${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 10px; font-size:11px;">Site ↗</a>` : ''}
+                  <button type="button" data-br-del="${b.id}" class="btn-danger" style="padding:6px 9px; font-size:11px;">✕</button>
+                </div>
+              </div>
+              <input type="text" data-br-note="${b.id}" value="${esc(b.notes || '')}" placeholder="Notes booking (contact marketing, tarif proposé, droits d’image…)" class="input" style="padding:7px 11px; font-size:11px; background:#FFFFFF;" />
+            </div>`;
+          }).join('');
+
+      document.querySelectorAll('[data-br-status]').forEach((sel) => sel.addEventListener('change', () => { const br = state.brands.find((x) => x.id === sel.dataset.brStatus); if (br) { br.status = sel.value; if (br.status === 'sent' && !br.sentDate) br.sentDate = todayIso(); saveWorkspaceCloud(); renderAll(); } }));
+      document.querySelectorAll('[data-br-compose]').forEach((b) => b.addEventListener('click', () => openBrandEmailModal(b.dataset.brCompose)));
+      document.querySelectorAll('[data-br-note]').forEach((inp) => inp.addEventListener('change', () => { const br = state.brands.find((x) => x.id === inp.dataset.brNote); if (br) { br.notes = inp.value.trim(); saveWorkspaceCloud(); } }));
+      document.querySelectorAll('[data-br-del]').forEach((b) => b.addEventListener('click', () => {
+        const snap = JSON.stringify(state);
+        const br = state.brands.find((x) => x.id === b.dataset.brDel);
+        state.brands = state.brands.filter((x) => x.id !== b.dataset.brDel);
+        saveWorkspaceCloud(); renderAll();
+        showToast(`${br ? br.name : 'Marque'} retirée`, snap);
       }));
     }
 
@@ -1866,7 +2100,8 @@
         { tab: 'today', sub: 'feux', sel: '#cardTransitionSim', title: '4 Feux verts & Simulateur Transition', body: 'Glisse les curseurs (jours d’ongles gardés, jours de shootings/mois, cachet moyen, UGC) pour savoir exactement quand tu peux réduire ou quitter les ongles.', tip: 'Garde les ongles 2 j/sem tant que tu es sous 4/4 Feux verts !' }
       ],
       agencies: [
-        { tab: 'agencies', sel: '#cardAgencies', title: '16 agences vérifiées + 16 mails sur-mesure', body: 'Chaque agence a déjà son propre brouillon personnalisé, son lien officiel et son email vérifié. Clique « Préparer & envoyer » pour corriger, confirmer et ouvrir Gmail.', tip: 'L’agence passe automatiquement en « Envoyée » et déclenche le rappel J+10.' }
+        { tab: 'agencies', outreach: 'agencies', sel: '#cardAgencies', title: '16 agences vérifiées (voix Jade)', body: 'Chaque agence a déjà son propre brouillon personnalisé, son lien officiel et son email vérifié. Clique « Préparer & envoyer » pour corriger, confirmer et ouvrir Gmail au nom de Jade.', tip: 'L’agence passe automatiquement en « Envoyée » et déclenche le rappel J+10.' },
+        { tab: 'agencies', outreach: 'brands', sel: '#cardBrands', title: '16 marques & UGC (Booking Manager Jimmy)', body: 'Démarchage direct de marques provençales, bijoux et beauté à la voix de Jimmy (bras droit bénévole) avec 3 angles : Shooting E-Shop, Mains/Bijoux ou Pack UGC + rappel auto J+7.', tip: 'Jimmy prospecte et négocie gratuitement ; Jade signe et encaisse toujours en direct.' }
       ],
       compcard: [
         { tab: 'compcard', sel: '#cardCompStudio', title: 'Comp Card Plein Écran & Publication Live', body: 'Bascule en 1 tap entre Choisir les photos (bande 1 ligne Recto/V1–V4 + plein écran avec swipe) et Aperçu Comp Card, puis publie en bas sur ton site public.', tip: 'Tes visiteurs ne voient que la version finie sur compcard.html, jamais l’atelier.' }
@@ -1905,7 +2140,7 @@
     }
     function showTourStep() {
       const st = tourQueue[tourIdx]; if (!st) { closeTour(); return; }
-      if (activeTab !== st.tab || (st.sub && todaySub !== st.sub)) { activeTab = st.tab; if (st.sub) todaySub = st.sub; renderAll(); }
+      if (activeTab !== st.tab || (st.sub && todaySub !== st.sub) || (st.outreach && outreachSub !== st.outreach)) { activeTab = st.tab; if (st.sub) todaySub = st.sub; if (st.outreach) outreachSub = st.outreach; renderAll(); }
       document.getElementById('tourBadge').textContent = st.tab.toUpperCase();
       document.getElementById('tourCounter').textContent = `${tourIdx + 1} / ${tourQueue.length}`;
       document.getElementById('tourTitle').textContent = st.title;
@@ -1922,21 +2157,27 @@
 
     // ==================== OFFLINE AI COMPANION « AURA · COACH MANNEQUIN » ====================
     function updateAuraDot(m) {
-      const dot = document.getElementById('auraDot'), alerts = m.dueFollowups.length + m.unpaidOver30.length;
+      const dot = document.getElementById('auraDot'), alerts = m.dueFollowups.length + m.dueBrandFollowups.length + m.unpaidOver30.length;
       if (alerts > 0) { dot.textContent = String(alerts); dot.classList.remove('hidden'); }
       else if (m.goCount === 4) { dot.textContent = 'GO'; dot.classList.remove('hidden'); }
       else dot.classList.add('hidden');
-      document.getElementById('auraPulse').textContent = `Feux verts ${m.goCount}/4 · ${m.sentCnt}/16 agences · ${fmtEur(m.monthRev)}/m`;
+      document.getElementById('auraPulse').textContent = `Feux ${m.goCount}/4 · ${m.sentCnt}/16 agences · ${m.brandSentCnt}/16 marques`;
     }
 
     function buildAuraReply(raw) {
       const q = norm(raw), m = getCareerMetrics();
       const has = (arr) => arr.some((w) => q.includes(w));
       if (has(['ou j en suis', 'bilan', 'statut', 'aujourd hui', 'point', 'synthese'])) {
-        const nextAct = !m.g1 ? 'Terminer tes 2 Polas en pied + Self-Tape 30 s (Checklist)' : (m.sentCnt < 5 ? 'Envoyer ta Vague 1 (5 agences PACA)' : (m.dueFollowups.length ? `Relancer ${m.dueFollowups[0].name} (J+10)` : 'Poursuivre tes candidatures Paris Commercial & Mains'));
+        const nextAct = !m.g1 ? 'Faire la séance 30 min chrono (2 Polas en pied + Mains + Self-Tape)' : (m.sentCnt < 5 ? 'Envoyer la Vague 1 (5 agences PACA au nom de Jade)' : (m.brandSentCnt < 6 ? 'Démarcher les 6 marques Var & PACA (voix Booking Jimmy)' : (m.dueFollowups.length ? `Relancer ${m.dueFollowups[0].name} (J+10)` : 'Poursuivre candidatures Paris Commercial & Bijoux')));
         return {
           title: `Ton point en direct · ${m.goCount}/4 Feux verts`,
-          html: `<ul><li><strong>Agences :</strong> ${m.sentCnt} / ${m.ags.length} envoyées · <strong>${m.signedCnt} signée(s)</strong>${m.dueFollowups.length ? ` · ⚠️ ${m.dueFollowups.length} relance(s) J+10` : ''}</li><li><strong>Revenus du mois :</strong> <strong>${fmtEur(m.monthRev)}</strong> (objectif ${fmtEur(m.goal)})</li><li><strong>Impayés &gt; 30 j :</strong> ${m.unpaidOver30.length} · <strong>Trésorerie :</strong> ${fmtEur(m.cash)}</li></ul><p><strong>Ta priorité n° 1 :</strong> ${esc(nextAct)}.</p>`
+          html: `<ul><li><strong>Agences :</strong> ${m.sentCnt} / ${m.ags.length} envoyées · <strong>${m.signedCnt} signée(s)</strong></li><li><strong>Marques &amp; UGC (Jimmy) :</strong> ${m.brandSentCnt} / ${m.brands.length} contactées · <strong>${m.brandBookedCnt} bookée(s)</strong></li><li><strong>Revenus du mois :</strong> <strong>${fmtEur(m.monthRev)}</strong> (objectif ${fmtEur(m.goal)}) · Impayés &gt; 30 j : ${m.unpaidOver30.length}</li></ul><p><strong>Priorité n° 1 :</strong> ${esc(nextAct)}.</p>`
+        };
+      }
+      if (has(['jimmy', 'manager', 'marque', 'demarch', 'booking', 'negoc'])) {
+        return {
+          title: 'Mode Booking Manager Bénévole (Jimmy) · 16 Marques',
+          html: `<ul><li><strong>Agences licenciées (16) :</strong> toujours envoyées au nom de Jade (<code>contact.jadefrediani@gmail.com</code>).</li><li><strong>Marques directes &amp; UGC (16) :</strong> dans <em>Agences &amp; Marques → Marques &amp; UGC · Jimmy</em>, Jimmy démarre la discussion en tant que gestionnaire booking bénévole (0 commission) — commence par <strong>Posidonie (Toulon)</strong>, <strong>American Vintage (Signes)</strong>, <strong>Gas Bijoux</strong> et <strong>Manucurist</strong> !</li><li><strong>Signature &amp; droits :</strong> Jade signe et encaisse toujours en direct (CDD d’usage mannequin ou Micro UGC) avec durée + territoire + supports écrits noir sur blanc.</li></ul>`
         };
       }
       if (has(['1m70', '170', 'taille', 'percer', 'strategie', 'marche', 'segment'])) {
@@ -2147,42 +2388,62 @@
     document.getElementById('fsStage').addEventListener('touchstart', (e) => { touchX0 = e.changedTouches[0].clientX; }, { passive: true });
     document.getElementById('fsStage').addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - touchX0; if (Math.abs(dx) > 45) { fsIndex = dx < 0 ? (fsIndex + 1) % fsVisibleList.length : (fsIndex - 1 + fsVisibleList.length) % fsVisibleList.length; renderFullScreenPicker(); } }, { passive: true });
 
-    // Agency Email Modal + Confirmation Pop-up
+    // Agency & Brand Email Modal + Confirmation Pop-up
     const closeEm = () => { document.getElementById('emailModal').classList.add('hidden'); document.getElementById('confirmSendModal').classList.add('hidden'); document.body.style.overflow = ''; };
     document.getElementById('btnCloseEmailModal').addEventListener('click', closeEm);
     document.querySelectorAll('[data-em-tpl]').forEach((b) => b.addEventListener('click', () => { const ag = state.agencies.find((x) => x.id === editingAgencyId); if (!ag) return; const d = getDraftTemplate(ag, b.dataset.emTpl); document.getElementById('inEmSubject').value = d.subject; document.getElementById('inEmBody').value = d.body; document.querySelectorAll('[data-em-tpl]').forEach((x) => x.classList.toggle('active', x === b)); }));
+    document.querySelectorAll('[data-br-tpl]').forEach((b) => b.addEventListener('click', () => { const br = (state.brands || []).find((x) => x.id === editingAgencyId); if (!br) return; const d = getBrandDraft(br, b.dataset.brTpl); document.getElementById('inEmSubject').value = d.subject; document.getElementById('inEmBody').value = d.body; document.querySelectorAll('[data-br-tpl]').forEach((x) => x.classList.toggle('active', x === b)); }));
     document.getElementById('btnCopyEmDraft').addEventListener('click', () => copyText(`Objet : ${document.getElementById('inEmSubject').value}\n\n${document.getElementById('inEmBody').value}`, 'Email copié ✓'));
+    function getEditingContact() {
+      return editingContactKind === 'brand'
+        ? (state.brands || []).find((x) => x.id === editingAgencyId)
+        : (state.agencies || []).find((x) => x.id === editingAgencyId);
+    }
     function saveEmDraft(markSent) {
-      const ag = state.agencies.find((x) => x.id === editingAgencyId); if (!ag) return null;
-      ag.email = document.getElementById('inEmTo').value.trim(); ag.draftSubject = document.getElementById('inEmSubject').value.trim(); ag.draftBody = document.getElementById('inEmBody').value;
-      if (markSent) { ag.status = ag.status === 'sent' ? 'followup' : 'sent'; if (!ag.sentDate) ag.sentDate = todayIso(); }
-      saveWorkspaceCloud(); renderAll(); return ag;
+      const item = getEditingContact(); if (!item) return null;
+      item.email = document.getElementById('inEmTo').value.trim(); item.draftSubject = document.getElementById('inEmSubject').value.trim(); item.draftBody = document.getElementById('inEmBody').value;
+      if (markSent) { item.status = item.status === 'sent' ? 'followup' : 'sent'; if (!item.sentDate) item.sentDate = todayIso(); }
+      saveWorkspaceCloud(); renderAll(); return item;
     }
     document.getElementById('btnSaveEmDraft').addEventListener('click', () => { saveEmDraft(false); showToast('Brouillon sauvegardé ✓'); });
     document.getElementById('btnTriggerSendConfirm').addEventListener('click', () => {
-      const ag = state.agencies.find((x) => x.id === editingAgencyId); if (!ag) return;
+      const item = getEditingContact(); if (!item) return;
       const to = document.getElementById('inEmTo').value.trim();
-      document.getElementById('confirmSendSummary').innerHTML = `<strong>Êtes-vous sûre de vouloir valider cet envoi pour ${esc(ag.name)} ?</strong>${to ? `<br/><span style="color:var(--muted);font-size:12px;">Destinataire : ${esc(to)}</span>` : '<br/><span style="color:var(--warn);font-size:12px;">Aucun email renseigné : tu pourras le coller dans Gmail.</span>'}`;
+      const isBr = editingContactKind === 'brand';
+      document.getElementById('confirmSendSummary').innerHTML = `<strong>${isBr ? `Confirmer l’envoi booking pour ${esc(item.name)} ?` : `Êtes-vous sûre de vouloir valider cet envoi pour ${esc(item.name)} ?`}</strong>${to ? `<br/><span style="color:var(--muted);font-size:12px;">Destinataire : ${esc(to)}</span>` : '<br/><span style="color:var(--warn);font-size:12px;">Aucun email renseigné : tu pourras le coller dans Gmail.</span>'}`;
+      document.getElementById('confirmSendHint').innerHTML = isBr
+        ? 'Cela sauvegarde ton mail (voix Jimmy), passe la marque en <strong>« Contactée »</strong> (rappel auto J+7) et ouvre le brouillon dans Gmail.'
+        : 'Cela sauvegarde ton mail corrigé, passe l’agence en <strong>« Envoyée »</strong> (rappel auto J+10) et ouvre ton brouillon dans Gmail.';
       document.getElementById('confirmSendModal').classList.remove('hidden');
     });
     document.getElementById('btnCloseConfirmSend').addEventListener('click', () => document.getElementById('confirmSendModal').classList.add('hidden'));
     document.getElementById('btnCancelConfirmSend').addEventListener('click', () => document.getElementById('confirmSendModal').classList.add('hidden'));
     function fireGmail(web) {
-      const ag = saveEmDraft(true); if (!ag) return;
-      if (web) window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ag.email || '')}&su=${encodeURIComponent(ag.draftSubject || '')}&body=${encodeURIComponent(ag.draftBody || '')}`, '_blank', 'noopener');
-      else window.location.href = `mailto:${encodeURIComponent(ag.email || '')}?subject=${encodeURIComponent(ag.draftSubject || '')}&body=${encodeURIComponent(ag.draftBody || '')}`;
-      closeEm(); showToast(`${ag.name} passée en « Envoyée » · Gmail ouvert ✓`);
+      const item = saveEmDraft(true); if (!item) return;
+      if (web) window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(item.email || '')}&su=${encodeURIComponent(item.draftSubject || '')}&body=${encodeURIComponent(item.draftBody || '')}`, '_blank', 'noopener');
+      else window.location.href = `mailto:${encodeURIComponent(item.email || '')}?subject=${encodeURIComponent(item.draftSubject || '')}&body=${encodeURIComponent(item.draftBody || '')}`;
+      closeEm(); showToast(`${item.name} passée en « ${editingContactKind === 'brand' ? 'Contactée' : 'Envoyée'} » · Gmail ouvert ✓`);
     }
     document.getElementById('btnConfirmOpenGmail').addEventListener('click', () => fireGmail(true));
     document.getElementById('btnConfirmOpenMailApp').addEventListener('click', () => fireGmail(false));
 
-    // Add Agency & Settings & Backup
+    // Outreach Sub-Switch, Add Agency & Add Brand
+    document.getElementById('btnOutreachAgencies').addEventListener('click', () => { outreachSub = 'agencies'; renderAll(); });
+    document.getElementById('btnOutreachBrands').addEventListener('click', () => { outreachSub = 'brands'; renderAll(); });
     document.getElementById('btnToggleAddAgency').addEventListener('click', () => document.getElementById('addAgencyForm').classList.toggle('hidden'));
     document.getElementById('btnCancelAg').addEventListener('click', () => document.getElementById('addAgencyForm').classList.add('hidden'));
     document.getElementById('addAgencyForm').addEventListener('submit', (e) => {
       e.preventDefault(); const name = document.getElementById('inAgName').value.trim(); if (!name) return;
       state.agencies.unshift({ id: 'ag_' + Date.now(), name, email: document.getElementById('inAgEmail').value.trim(), city: document.getElementById('inAgCity').value.trim() || 'France', wave: document.getElementById('inAgWave').value, url: document.getElementById('inAgUrl').value.trim(), spec: document.getElementById('inAgSpec').value.trim() || 'Agence / Contact', status: 'todo', sentDate: '', notes: '' });
       e.target.reset(); document.getElementById('addAgencyForm').classList.add('hidden'); saveWorkspaceCloud(); renderAll(); showToast(`${name} ajoutée ✓`);
+    });
+    document.getElementById('btnToggleAddBrand').addEventListener('click', () => document.getElementById('addBrandForm').classList.toggle('hidden'));
+    document.getElementById('btnCancelBr').addEventListener('click', () => document.getElementById('addBrandForm').classList.add('hidden'));
+    document.getElementById('addBrandForm').addEventListener('submit', (e) => {
+      e.preventDefault(); const name = document.getElementById('inBrName').value.trim(); if (!name) return;
+      const spec = document.getElementById('inBrSpec').value.trim() || 'Marque cible directe / UGC';
+      state.brands.unshift({ id: 'br_' + Date.now(), name, email: document.getElementById('inBrEmail').value.trim(), city: document.getElementById('inBrCity').value.trim() || 'France', cat: document.getElementById('inBrCat').value, angle: document.getElementById('inBrAngle').value, url: document.getElementById('inBrUrl').value.trim(), spec, hook: `Basée en Provence et mobile Paris, Jade correspond particulièrement à l’univers de ${name} (${spec}).`, status: 'todo', sentDate: '', notes: '' });
+      e.target.reset(); document.getElementById('addBrandForm').classList.add('hidden'); saveWorkspaceCloud(); renderAll(); showToast(`Marque « ${name} » ajoutée ✓`);
     });
     ['setGoalMonthly', 'setCashReserve', 'setUgcRate', 'setBizSiret', 'setBizAddress'].forEach((id) => document.getElementById(id).addEventListener('change', (e) => {
       if (id === 'setGoalMonthly') state.goalMonthly = Math.max(500, Number(e.target.value) || 2200);
