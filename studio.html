@@ -49,6 +49,7 @@
     }
     .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
     .hidden { display: none !important; }
+    body.embedded-in-hub .hub-only-hide { display: none !important; }
     .tabular { font-variant-numeric: tabular-nums; }
 
     /* Auth Lock Screen */
@@ -565,7 +566,7 @@
           </div>
         </div>
         <div class="hdr-right">
-          <a href="./hub.html" class="btn-outline" style="padding:6px 10px; font-size:11px; background:#111111; color:#F4DFB8; border-color:#111111;" title="Vue combinée Mannequin & Ongles">✦ Hub</a>
+          <a href="./hub.html" class="btn-outline hub-only-hide" style="padding:6px 10px; font-size:11px; background:#111111; color:#F4DFB8; border-color:#111111;" title="Vue combinée Mannequin & Ongles">✦ Hub</a>
           <span id="syncPill" class="sync-pill"><span class="sync-dot"></span>Synchronisé</span>
           <button id="btnOpenTour" type="button" class="btn-outline" style="padding:6px 11px; font-size:11px; background:#FDF7EB; border-color:#E5CFA8; color:#8A6225;">? Guide</button>
           <a href="./index.html" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 10px; font-size:11px;">Site ↗</a>
@@ -2374,10 +2375,26 @@
     }
 
     // ==================== BOOT AUTHENTICATED SESSION + REALTIME ====================
+    let bootInFlight = false;
     async function bootAuthenticatedWorkspace(user) {
+      if (!user || bootInFlight) return;
+      if (sbUser && sbUser.id === user.id && !document.getElementById('privateApp').classList.contains('hidden')) return;
+      bootInFlight = true;
       sbUser = user;
       document.getElementById('authErr').classList.add('hidden');
       try {
+        // 1. Explicit membership verification (RLS-protected)
+        const { data: mem, error: memErr } = await sbClient.from('studio_members').select('studio_id').eq('studio_id', STUDIO_ID).maybeSingle();
+        if (memErr || !mem) {
+          await sbClient.auth.signOut(); sbUser = null;
+          document.getElementById('privateApp').classList.add('hidden');
+          document.getElementById('auraFab').classList.add('hidden');
+          document.getElementById('lockScreen').classList.remove('hidden');
+          const box = document.getElementById('authErr'); box.textContent = 'Accès refusé par la sécurité serveur (compte non autorisé).'; box.classList.remove('hidden');
+          return;
+        }
+
+        // 2. Load workspace & public card
         const [{ data, error }, { data: pub }] = await Promise.all([
           sbClient.from('model_workspaces').select('data').eq('profile_id', PROFILE_ID).maybeSingle(),
           sbClient.from('model_public_card').select('*').eq('profile_id', PROFILE_ID).maybeSingle()
@@ -2405,12 +2422,14 @@
         document.getElementById('auraFab').classList.remove('hidden');
 
         // Render QR once
-        const qrBox = document.getElementById('qrBox');
-        if (typeof window.qrcode === 'function' && qrBox) {
-          const qr = window.qrcode(0, 'M');
-          qr.addData((window.location.protocol.startsWith('http')) ? new URL('./index.html', window.location.href).href : (CFG.liveDomainUrl || 'https://jadefrediani.fr'));
-          qr.make(); qrBox.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true });
-        }
+        try {
+          const qrBox = document.getElementById('qrBox');
+          if (typeof window.qrcode === 'function' && qrBox) {
+            const qr = window.qrcode(0, 'M');
+            qr.addData((window.location.protocol.startsWith('http')) ? new URL('./index.html', window.location.href).href : (CFG.liveDomainUrl || 'https://jadefrediani.fr'));
+            qr.make(); qrBox.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true });
+          }
+        } catch (_) {}
         renderAll();
 
         // Live Realtime sync across iPhone & PC (isolated so a WS hiccup never signs out)
@@ -2425,8 +2444,13 @@
             }).subscribe();
         } catch (_) {}
       } catch (err) {
-        await sbClient.auth.signOut(); sbUser = null;
-        const box = document.getElementById('authErr'); box.textContent = 'Accès refusé par la sécurité serveur (compte non autorisé).'; box.classList.remove('hidden');
+        // Do NOT signOut on transient network/render hiccups — keep session intact and show clear message
+        sbUser = null;
+        const box = document.getElementById('authErr');
+        box.textContent = 'Erreur temporaire de chargement : ' + (err && err.message ? err.message : 'réessaie ou rafraîchis la page.');
+        box.classList.remove('hidden');
+      } finally {
+        bootInFlight = false;
       }
     }
 
@@ -2608,9 +2632,13 @@
     });
 
     // Auth & PWA Service Worker
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.body.classList.add('embedded-in-hub');
+    }
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
+    const SHARED_AUTH_STORAGE_KEY = 'sb-evmbgwzszvjppuacgnrk-auth-token';
     const cleanRedirectUrl = () => (window.location.origin + window.location.pathname);
     let pendingRecovery = false;
     function formatAuthError(err) {
@@ -2641,6 +2669,20 @@
       document.getElementById('authErr').classList.add('hidden');
       document.getElementById('authOk').classList.add('hidden');
     }
+
+    // Strict same-origin SSO session handoff from Hub Jade (parent frame)
+    window.addEventListener('message', (e) => {
+      if (e.origin !== window.location.origin || e.source !== window.parent) return;
+      if (!e.data || e.data.type !== 'JF_HUB_SESSION' || !sbClient) return;
+      if (sbUser && !document.getElementById('privateApp').classList.contains('hidden')) return;
+      const { access_token, refresh_token } = e.data;
+      if (access_token && refresh_token) {
+        sbClient.auth.setSession({ access_token, refresh_token }).then(({ data }) => {
+          if (data && data.user && !pendingRecovery) bootAuthenticatedWorkspace(data.user);
+        }).catch(() => {});
+      }
+    });
+
     (async function initAuth() {
       if (!window.supabase || !CFG.supabaseUrl || !CFG.supabasePublishableKey) { const b = document.getElementById('authErr'); b.textContent = 'Configuration Supabase introuvable.'; b.classList.remove('hidden'); return; }
       const rawHash = window.location.hash || '';
@@ -2652,26 +2694,41 @@
         const b = document.getElementById('authErr');
         b.textContent = formatAuthError(errCode);
         b.classList.remove('hidden');
-        try { history.replaceState(null, '', window.location.pathname); } catch (_) {}
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
       }
-      sbClient = window.supabase.createClient(CFG.supabaseUrl, CFG.supabasePublishableKey);
-      sbClient.auth.onAuthStateChange(async (event, session) => {
-        if (event === 'PASSWORD_RECOVERY') {
-          showRecoveryScreen();
-        } else if (event === 'SIGNED_IN' && session && session.user && !pendingRecovery && !sbUser) {
-          if (hasRecoveryHash) showRecoveryScreen();
-          else await bootAuthenticatedWorkspace(session.user);
-        }
+      sbClient = window.supabase.createClient(CFG.supabaseUrl, CFG.supabasePublishableKey, {
+        auth: { storageKey: SHARED_AUTH_STORAGE_KEY, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       });
+
+      // 1. Read existing shared session FIRST (prevents Supabase v2 Web Lock deadlock)
       const { data: { session } } = await sbClient.auth.getSession();
       if (hasRecoveryHash && session && session.user) {
         showRecoveryScreen();
-      } else if (session && session.user && !pendingRecovery && !sbUser) {
+      } else if (session && session.user && !pendingRecovery) {
         await bootAuthenticatedWorkspace(session.user);
+      } else if (window.parent && window.parent !== window) {
+        try { window.parent.postMessage({ type: 'JF_REQUEST_SESSION' }, window.location.origin); } catch (_) {}
       }
       if (rawHash.includes('access_token=') || rawSearch.includes('code=')) {
-        try { history.replaceState(null, '', window.location.pathname); } catch (_) {}
+        try { history.replaceState(null, '', window.location.pathname + (new URLSearchParams(rawSearch).get('embed') === '1' ? '?embed=1' : '')); } catch (_) {}
       }
+
+      // 2. Synchronous auth listener (defer async DB work with setTimeout to avoid Web Lock deadlock)
+      sbClient.auth.onAuthStateChange((event, sess) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          setTimeout(() => showRecoveryScreen(), 0);
+        } else if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') && sess && sess.user && !pendingRecovery && !sbUser) {
+          setTimeout(() => {
+            if (hasRecoveryHash) showRecoveryScreen();
+            else bootAuthenticatedWorkspace(sess.user);
+          }, 0);
+        } else if (event === 'SIGNED_OUT') {
+          sbUser = null;
+          document.getElementById('privateApp').classList.add('hidden');
+          document.getElementById('auraFab').classList.add('hidden');
+          document.getElementById('lockScreen').classList.remove('hidden');
+        }
+      });
     })();
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault(); const email = document.getElementById('inEmail').value.trim(), password = document.getElementById('inPass').value;

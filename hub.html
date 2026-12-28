@@ -84,33 +84,40 @@
     .err-box { padding: 10px 12px; border-radius: 12px; background: var(--err-bg); color: var(--err); font-size: 12px; margin-bottom: 12px; }
     .ok-box { padding: 10px 12px; border-radius: 12px; background: var(--ok-bg); color: var(--ok); font-size: 12px; margin-bottom: 12px; }
 
-    /* Header & Switch Bar */
-    .app-header { position: sticky; top: 0; z-index: 40; background: rgba(246,243,238,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .app-header-inner { max-width: 1080px; margin: 0 auto; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-badge { width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: #E8CFA1; display: grid; place-items: center; font-size: 14px; flex-shrink: 0; }
-    .brand-row h2 { margin: 0; font-size: 20px; font-weight: 500; line-height: 1; }
-    .brand-row span { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 185px; }
-    .hdr-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    /* Unified Shell Header & Pinned 1-Tap Switcher */
+    .hub-shell { min-height: 100vh; display: flex; flex-direction: column; }
+    .app-header { position: sticky; top: 0; z-index: 40; background: rgba(246,243,238,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .app-header-inner { max-width: 1120px; margin: 0 auto; padding: 9px 14px 8px; display: flex; flex-direction: column; gap: 8px; }
+    .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-badge { width: 32px; height: 32px; border-radius: 9px; background: var(--ink); color: #E8CFA1; display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
+    .brand-row h2 { margin: 0; font-size: 19px; font-weight: 500; line-height: 1; }
+    .brand-row span { display: block; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+    .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .sync-pill { display: none; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); background: var(--paper); border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; }
     @media (min-width: 640px) { .sync-pill { display: inline-flex; } }
     .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 
-    .main-wrap { max-width: 1080px; margin: 0 auto; padding: 16px 14px 48px; }
-
-    /* 1-Tap Portal Switcher */
+    /* 1-Tap Portal Switcher (instant in-shell switching — 0 reload, 0 re-login) */
     .portal-switch {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
-      background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
-      padding: 5px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
+      background: var(--paper); border: 1px solid var(--border); border-radius: 13px;
+      padding: 4px;
     }
     .ps-btn {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 8px; border-radius: 12px; font-size: 12px; font-weight: 600;
+      border: 0; background: transparent; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 8px 6px; border-radius: 10px; font-size: 12px; font-weight: 600;
       color: var(--muted); text-align: center; transition: 0.16s;
     }
     .ps-btn:hover { background: var(--stone); color: var(--ink); }
     .ps-btn.active { background: var(--ink); color: #F4DFB8; }
+
+    .main-wrap { max-width: 1120px; width: 100%; margin: 0 auto; padding: 14px 14px 48px; }
+
+    /* Full-Height Seamless Embedded Workspace Panes */
+    .embed-pane { flex: 1; width: 100%; display: flex; flex-direction: column; min-height: calc(100dvh - 108px); background: var(--bg); }
+    .embed-frame { width: 100%; flex: 1; min-height: calc(100dvh - 108px); border: 0; display: block; background: var(--bg); }
 
     /* Cards & Grids */
     .card { background: var(--paper); border: 1px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
@@ -138,7 +145,7 @@
     .split-nails { background: #E4BD79; height: 100%; transition: width 0.35s; }
 
     .list-stack { display: flex; flex-direction: column; gap: 8px; }
-    .item-row { padding: 11px 13px; border-radius: 14px; background: #FAF8F4; border: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+    .item-row { padding: 11px 13px; border-radius: 14px; background: #FAF8F4; border: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; cursor: pointer; text-align: left; width: 100%; }
     .item-row.conflict { background: #FFF5F5; border-color: #EDB8B8; }
     .item-row.warn { background: #FFFBF2; border-color: #E5CFA8; }
 
@@ -156,12 +163,12 @@
 <body>
   <div id="toast" class="toast"><span id="toastMsg"></span></div>
 
-  <!-- 100% LOCKED AUTH GATE (SHARED SESSION WITH JF STUDIO & LE STUDIO DORÉ) -->
+  <!-- 100% LOCKED AUTH GATE (1 SINGLE LOGIN FOR ALL 3 VIEWS) -->
   <section id="lockScreen" class="lock-screen">
     <div class="lock-card">
       <div class="lock-monogram font-serif">JF</div>
       <h1 class="font-serif">Hub Jade · Portail Unifié</h1>
-      <p><strong>1 seule connexion</strong> pour piloter les deux vies de Jade : revenus combinés, agenda croisé anti-conflits et bascule en 1 tap vers <strong>JF Studio (Mannequin)</strong> ou <strong>Le Studio Doré (Ongles)</strong>.</p>
+      <p><strong>1 seule connexion automatique</strong> pour piloter les deux vies de Jade : revenus combinés, agenda croisé anti-conflits et accès instantané à <strong>JF Studio (Mannequin)</strong> et <strong>Le Studio Doré (Ongles)</strong> sans jamais se reconnecter.</p>
       <div id="authErr" class="err-box hidden"></div>
       <div id="authOk" class="ok-box hidden"></div>
       <form id="loginForm">
@@ -185,33 +192,35 @@
     </div>
   </section>
 
-  <!-- PRIVATE AUTHENTICATED UNIFIED HUB -->
-  <div id="hubApp" class="hidden">
+  <!-- PRIVATE AUTHENTICATED UNIFIED HUB SHELL -->
+  <div id="hubApp" class="hub-shell hidden">
     <header class="app-header">
       <div class="app-header-inner">
-        <div class="brand-row">
-          <div class="brand-badge font-serif">JF</div>
-          <div style="min-width:0;">
-            <h2 class="font-serif">Hub Jade</h2>
-            <span id="userBadgeText">Connecté · 2 espaces liés</span>
+        <div class="hdr-top">
+          <div class="brand-row">
+            <div class="brand-badge font-serif">JF</div>
+            <div style="min-width:0;">
+              <h2 class="font-serif">Hub Jade</h2>
+              <span id="userBadgeText">Connecté · 2 espaces liés</span>
+            </div>
+          </div>
+          <div class="hdr-right">
+            <span id="syncPill" class="sync-pill"><span class="sync-dot"></span>2 bases synchronisées</span>
+            <button id="btnRefreshHub" type="button" class="btn-outline" style="padding:5px 10px; font-size:11px;">↻</button>
+            <button id="btnSignOut" type="button" class="btn-danger" style="padding:5px 10px; font-size:11px;">Sortir</button>
           </div>
         </div>
-        <div class="hdr-right">
-          <span id="syncPill" class="sync-pill"><span class="sync-dot"></span>2 bases synchronisées</span>
-          <button id="btnRefreshHub" type="button" class="btn-outline" style="padding:6px 11px; font-size:11px;">↻ Actualiser</button>
-          <button id="btnSignOut" type="button" class="btn-danger" style="padding:6px 11px; font-size:11px;">Déconnexion</button>
-        </div>
+        <!-- 1-Tap Instant In-Shell Switcher -->
+        <nav class="portal-switch" role="tablist" aria-label="Basculer entre les espaces">
+          <button id="swHome" type="button" class="ps-btn active" data-hub-view="home">✦ Vue Globale</button>
+          <button id="swModel" type="button" class="ps-btn" data-hub-view="model">✨ Mannequin</button>
+          <button id="swNails" type="button" class="ps-btn" data-hub-view="nails">💅 Ongles</button>
+        </nav>
       </div>
     </header>
 
-    <main class="main-wrap">
-      <!-- 1-Tap Portal Switcher -->
-      <nav class="portal-switch" aria-label="Basculer entre les espaces">
-        <a href="./hub.html" class="ps-btn active">✦ Vue Globale</a>
-        <a href="./studio.html" class="ps-btn">✨ Mannequin</a>
-        <a href="../studio-dore-cockpit/" class="ps-btn">💅 Ongles</a>
-      </nav>
-
+    <!-- VIEW 1 : CONSOLIDATED GLOBAL OVERVIEW -->
+    <main id="paneHubHome" class="main-wrap">
       <!-- Consolidated Revenue Hero -->
       <section id="heroCombined" class="card velvet">
         <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px;">
@@ -237,17 +246,17 @@
       <!-- 4 Cross-Business KPIs -->
       <section class="kpi-grid">
         <div class="kpi-box"><span class="kpi-lbl">Mannequin + UGC (mois)</span><strong id="kpiModelNet" class="kpi-val tabular">0 €</strong><span id="kpiModelSub" class="kpi-sub">0/16 agences · 0/30 marques</span></div>
-        <div class="kpi-box"><span class="kpi-lbl">Ongles · Filet (mois)</span><strong id="kpiNailsNet" class="kpi-val tabular">0 €</strong><span id="kpiNailsSub" class="kpi-sub">0 h/sem · 0 demande en ligne</span></div>
+        <div class="kpi-box"><span class="kpi-lbl">Ongles · Filet (mois)</span><strong id="kpiNailsNet" class="kpi-val tabular">0 €</strong><span id="kpiNailsSub" class="kpi-sub">0 h/sem · 0 demande web</span></div>
         <div class="kpi-box"><span class="kpi-lbl">Conflits &amp; Alertes</span><strong id="kpiAlerts" class="kpi-val tabular">0</strong><span id="kpiAlertsSub" class="kpi-sub">Agenda &amp; relances</span></div>
         <div class="kpi-box dark"><span class="kpi-lbl">Feux verts Liberté</span><strong id="kpiGo" class="kpi-val tabular" style="color:#F4DFB8;">0 / 4</strong><span id="kpiGoSub" class="kpi-sub">Objectif transition</span></div>
       </section>
 
-      <!-- Conflict Alert Banner (only shown if a day has BOTH a casting/shoot AND nail appointments) -->
+      <!-- Conflict Alert Banner -->
       <section id="conflictCard" class="card hidden" style="background:#FFF5F5; border-color:#E7B5B5;">
         <div class="card-head" style="margin-bottom:8px;">
           <div>
             <h3 class="font-serif" style="color:#8F2D2D;">⚠️ Risque de double-booking détecté</h3>
-            <p style="color:#7C3A3A;">Ces journées ont à la fois un <strong>casting / shooting</strong> et un ou plusieurs <strong>RDV ongles</strong> : pense à décaler les poses pour libérer la journée.</p>
+            <p style="color:#7C3A3A;">Ces journées ont à la fois un <strong>casting / shooting</strong> et des <strong>RDV ongles</strong> : pense à décaler les poses pour libérer la journée.</p>
           </div>
         </div>
         <div id="conflictList" class="list-stack"></div>
@@ -286,10 +295,10 @@
               <span id="modelStatusTag" class="tag tag-ok">Synchronisé</span>
             </div>
             <h3 class="font-serif" style="margin:0 0 6px; font-size:25px; font-weight:500;">✨ JF Studio · Mannequin</h3>
-            <p id="modelCardDesc" style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.55;">16 agences licenciées, 30 marques &amp; studios photo (Booking Jimmy), frais assignés aux missions, Comp Card plein écran, Bilan PDF et Aura hors-ligne.</p>
+            <p style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.55;">16 agences licenciées, 30 marques &amp; studios photo (Booking Jimmy), frais assignés aux missions, Comp Card plein écran, Bilan PDF et Aura hors-ligne.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <a href="./studio.html" class="btn-dark" style="flex:1;">Ouvrir JF Studio →</a>
+            <button type="button" data-hub-view="model" class="btn-dark" style="flex:1;">Ouvrir JF Studio →</button>
             <a href="./index.html" target="_blank" rel="noopener" class="btn-outline">Portfolio ↗</a>
             <a href="./compcard.html" target="_blank" rel="noopener" class="btn-outline">Comp Card ↗</a>
           </div>
@@ -302,10 +311,10 @@
               <span id="nailsStatusTag" class="tag tag-stone">Synchronisé</span>
             </div>
             <h3 class="font-serif" style="margin:0 0 6px; font-size:25px; font-weight:500;">💅 Le Studio Doré · Ongles</h3>
-            <p id="nailsCardDesc" style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.55;">RDV clientes, demandes en ligne à valider, stocks de produits, relances &gt; 4 sem. et déclaration URSSAF Micro-entreprise.</p>
+            <p style="margin:0; font-size:12.5px; color:var(--muted); line-height:1.55;">RDV clientes, demandes en ligne à valider, stocks de produits, relances &gt; 4 sem. et déclaration URSSAF Micro-entreprise.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <a href="../studio-dore-cockpit/" class="btn-gold" style="flex:1;">Ouvrir Le Studio Doré →</a>
+            <button type="button" data-hub-view="nails" class="btn-gold" style="flex:1;">Ouvrir Le Studio Doré →</button>
             <a href="../studio-dore-cockpit/vitrine.html" target="_blank" rel="noopener" class="btn-outline">Vitrine ↗</a>
             <a href="../studio-dore-cockpit/reserver.html" target="_blank" rel="noopener" class="btn-outline">Réserver ↗</a>
           </div>
@@ -314,21 +323,31 @@
 
       <!-- iPhone 1-Icon PWA Tip -->
       <section class="card champagne" style="margin-top:14px;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <div style="font-size:12.5px; line-height:1.55; color:#4A3A20;">
-            <strong>📱 Astuce iPhone (1 seule icône pour tout) :</strong> ouvre cette page <code>hub.html</code> dans <strong>Safari</strong> → bouton <strong>Partager</strong> → <strong>Sur l’écran d’accueil</strong>. Une seule connexion te laisse passer instantanément de <strong>Mannequin</strong> à <strong>Ongles</strong> sans jamais retaper ton mot de passe !
-          </div>
+        <div style="font-size:12.5px; line-height:1.55; color:#4A3A20;">
+          <strong>📱 Astuce iPhone (1 seule icône pour tout) :</strong> ouvre cette page <code>hub.html</code> dans <strong>Safari</strong> → bouton <strong>Partager</strong> → <strong>Sur l’écran d’accueil</strong>. Les deux espaces s’ouvrent <strong>directement ici sans jamais te reconnecter</strong> !
         </div>
       </section>
     </main>
+
+    <!-- VIEW 2 : EMBEDDED JF STUDIO (AUTO-LOGGED IN, ZERO RELOAD) -->
+    <section id="paneHubModel" class="embed-pane hidden" aria-label="JF Studio Mannequin">
+      <iframe id="frameModel" class="embed-frame" title="JF Studio — Carrière Mannequin" src="about:blank"></iframe>
+    </section>
+
+    <!-- VIEW 3 : EMBEDDED LE STUDIO DORÉ (AUTO-LOGGED IN, ZERO RELOAD) -->
+    <section id="paneHubNails" class="embed-pane hidden" aria-label="Le Studio Doré Ongles">
+      <iframe id="frameNails" class="embed-frame" title="Le Studio Doré — Ongles" src="about:blank"></iframe>
+    </section>
   </div>
 
   <script>
     const CFG = window.JADE_PORTFOLIO_CONFIG || {};
     const PROFILE_ID = CFG.profileId || 'jade-frediani';
     const STUDIO_ID = CFG.studioId || 'studio-dore-la-garde';
+    const SHARED_AUTH_STORAGE_KEY = 'sb-evmbgwzszvjppuacgnrk-auth-token';
 
-    let sbClient = null, sbUser = null, pendingRecovery = false, toastTimer = null;
+    let sbClient = null, sbUser = null, pendingRecovery = false, bootInFlight = false, toastTimer = null;
+    let activeHubView = 'home', modelFrameLoaded = false, nailsFrameLoaded = false;
 
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const todayIso = () => new Date().toISOString().slice(0, 10);
@@ -362,8 +381,69 @@
       document.getElementById('recoveryForm').classList.remove('hidden');
     }
 
+    // Strict same-origin session handoff to embedded child frames (guarantees 1-login SSO)
+    async function pushSessionToFrame(frameEl) {
+      if (!sbClient || !frameEl || !frameEl.contentWindow) return;
+      try {
+        const { data: { session } } = await sbClient.auth.getSession();
+        if (session && session.access_token && session.refresh_token) {
+          frameEl.contentWindow.postMessage({
+            type: 'JF_HUB_SESSION',
+            access_token: session.access_token,
+            refresh_token: session.refresh_token
+          }, window.location.origin);
+        }
+      } catch (_) {}
+    }
+
+    window.addEventListener('message', (e) => {
+      if (e.origin !== window.location.origin) return;
+      if (e.data && e.data.type === 'JF_REQUEST_SESSION') {
+        const fm = document.getElementById('frameModel'), fn = document.getElementById('frameNails');
+        if (fm && e.source === fm.contentWindow) pushSessionToFrame(fm);
+        else if (fn && e.source === fn.contentWindow) pushSessionToFrame(fn);
+      }
+    });
+
+    function switchHubView(view) {
+      activeHubView = view;
+      document.getElementById('swHome').classList.toggle('active', view === 'home');
+      document.getElementById('swModel').classList.toggle('active', view === 'model');
+      document.getElementById('swNails').classList.toggle('active', view === 'nails');
+      document.getElementById('paneHubHome').classList.toggle('hidden', view !== 'home');
+      document.getElementById('paneHubModel').classList.toggle('hidden', view !== 'model');
+      document.getElementById('paneHubNails').classList.toggle('hidden', view !== 'nails');
+
+      if (view === 'home') {
+        loadUnifiedHub(true);
+      } else if (view === 'model') {
+        const fm = document.getElementById('frameModel');
+        if (!modelFrameLoaded) {
+          modelFrameLoaded = true;
+          fm.onload = () => pushSessionToFrame(fm);
+          fm.src = './studio.html?embed=1';
+        } else {
+          pushSessionToFrame(fm);
+        }
+      } else if (view === 'nails') {
+        const fn = document.getElementById('frameNails');
+        if (!nailsFrameLoaded) {
+          nailsFrameLoaded = true;
+          fn.onload = () => pushSessionToFrame(fn);
+          fn.src = '../studio-dore-cockpit/?embed=1';
+        } else {
+          pushSessionToFrame(fn);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.querySelectorAll('[data-hub-view]').forEach((el) => {
+      el.addEventListener('click', () => switchHubView(el.dataset.hubView));
+    });
+
     function computeNailMetrics(ns) {
-      if (!ns || typeof ns !== 'object') return { isDemo: false, monthCa: 0, monthNet: 0, avgHours: 0, appointments: [], clientsCount: 0, cashReserve: 0 };
+      if (!ns || typeof ns !== 'object') return { isDemo: false, monthCa: 0, monthNet: 0, avgHours: 0, appointments: [], services: [], clientsCount: 0, cashReserve: 0 };
       const weeks = Array.isArray(ns.weeks) ? [...ns.weeks] : [];
       if (ns.currentWeek && Array.isArray(ns.currentWeek.entries) && ns.currentWeek.entries.length > 0) {
         const ca = ns.currentWeek.entries.reduce((s, e) => s + Number(e.price || 0), 0);
@@ -381,10 +461,7 @@
       const urssaf = monthCa * 0.22;
       const monthNet = nbW > 0 ? Math.max(0, monthCa - urssaf - monthProd - monthFixed) : 0;
       return {
-        isDemo: !!ns.isDemo,
-        monthCa,
-        monthNet,
-        avgHours: nbW > 0 ? (totH / nbW) : 0,
+        isDemo: !!ns.isDemo, monthCa, monthNet, avgHours: nbW > 0 ? (totH / nbW) : 0,
         appointments: Array.isArray(ns.appointments) ? ns.appointments : [],
         services: Array.isArray(ns.services) ? ns.services : [],
         clientsCount: Array.isArray(ns.clients) ? ns.clients.length : 0,
@@ -424,13 +501,20 @@
       if (!sbClient || !sbUser) return;
       document.getElementById('syncPill').innerHTML = '<span class="sync-dot" style="background:#C59B57;"></span>Synchronisation…';
       try {
-        const [memRes, modelRes, nailRes, reqRes] = await Promise.all([
-          sbClient.from('studio_members').select('studio_id, role').eq('studio_id', STUDIO_ID).maybeSingle(),
+        const memRes = await sbClient.from('studio_members').select('studio_id, role').eq('studio_id', STUDIO_ID).maybeSingle();
+        if (memRes.error || !memRes.data) {
+          await sbClient.auth.signOut(); sbUser = null;
+          document.getElementById('hubApp').classList.add('hidden');
+          document.getElementById('lockScreen').classList.remove('hidden');
+          const b = document.getElementById('authErr'); b.textContent = 'Accès refusé (compte non autorisé).'; b.classList.remove('hidden');
+          return;
+        }
+
+        const [modelRes, nailRes, reqRes] = await Promise.all([
           sbClient.from('model_workspaces').select('data').eq('profile_id', PROFILE_ID).maybeSingle(),
           sbClient.from('studio_workspaces').select('state').eq('studio_id', STUDIO_ID).maybeSingle(),
           sbClient.from('booking_requests').select('id, client_name, preferred_date, preferred_time, service_name, created_at').eq('studio_id', STUDIO_ID).eq('status', 'new').order('created_at', { ascending: false }).limit(20)
         ]);
-        if (memRes.error || !memRes.data) throw new Error('Accès refusé (compte non autorisé).');
 
         const mm = computeModelMetrics(modelRes.data && modelRes.data.data);
         const nm = computeNailMetrics(nailRes.data && nailRes.data.state);
@@ -461,13 +545,13 @@
         const modelDays = new Map(), nailDays = new Map();
 
         mm.jobs.filter((j) => j.date && j.date >= t0 && j.date <= t14).forEach((j) => {
-          events.push({ date: j.date, time: j.time || '09:30', kind: 'model', title: j.client, meta: `${j.status === 'casting' ? 'Casting' : 'Shooting'}${j.location ? ' · ' + j.location : ''}`, link: './studio.html' });
+          events.push({ date: j.date, time: j.time || '09:30', kind: 'model', title: j.client, meta: `${j.status === 'casting' ? 'Casting' : 'Shooting'}${j.location ? ' · ' + j.location : ''}`, view: 'model' });
           if (!modelDays.has(j.date)) modelDays.set(j.date, []);
           modelDays.get(j.date).push(j.client);
         });
         nm.appointments.filter((a) => a.date && a.date >= t0 && a.date <= t14 && a.status !== 'cancelled').forEach((a) => {
           const svc = nm.services.find((s) => s.id === a.serviceId);
-          events.push({ date: a.date, time: a.time || '10:00', kind: 'nails', title: a.clientName || 'Cliente ongles', meta: svc ? svc.name : 'Pose ongles', link: '../studio-dore-cockpit/' });
+          events.push({ date: a.date, time: a.time || '10:00', kind: 'nails', title: a.clientName || 'Cliente ongles', meta: svc ? svc.name : 'Pose ongles', view: 'nails' });
           if (!nailDays.has(a.date)) nailDays.set(a.date, []);
           nailDays.get(a.date).push(a.clientName || 'RDV ongles');
         });
@@ -487,70 +571,76 @@
         if (conflicts.length > 0) {
           confCard.classList.remove('hidden');
           document.getElementById('conflictList').innerHTML = conflicts.map((c) => `
-            <div class="item-row conflict">
+            <div class="item-row conflict" style="cursor:default;">
               <div><strong>${esc(fmtFrDate(c.date))}</strong> · ✨ ${esc(c.mList.join(', '))} <strong style="color:#A04444;">VS</strong> 💅 ${c.nList.length} RDV ongles (${esc(c.nList.slice(0, 3).join(', '))})</div>
-              <a href="../studio-dore-cockpit/" class="btn-outline" style="padding:5px 10px; font-size:11px;">Décaler ongles →</a>
+              <button type="button" data-jump-view="nails" class="btn-outline" style="padding:5px 10px; font-size:11px;">Décaler ongles →</button>
             </div>`).join('');
         } else confCard.classList.add('hidden');
 
         document.getElementById('agendaCountPill').textContent = `${events.length} événement${events.length > 1 ? 's' : ''}`;
         document.getElementById('unifiedAgendaList').innerHTML = events.length === 0
-          ? '<div class="item-row" style="justify-content:center; color:var(--muted);">Aucun casting ni RDV ongles planifié sur les 14 prochains jours.</div>'
+          ? '<div class="item-row" style="justify-content:center; color:var(--muted); cursor:default;">Aucun casting ni RDV ongles planifié sur les 14 prochains jours.</div>'
           : events.slice(0, 14).map((ev) => {
               const isConf = modelDays.has(ev.date) && nailDays.has(ev.date);
-              return `<a href="${ev.link}" class="item-row ${isConf ? 'conflict' : ''}">
+              return `<button type="button" data-jump-view="${ev.view}" class="item-row ${isConf ? 'conflict' : ''}">
                 <div>
                   <span class="tag ${ev.kind === 'model' ? 'tag-dark' : 'tag-gold'}">${ev.kind === 'model' ? '✨ Mannequin' : '💅 Ongles'}</span>
                   <strong style="margin-left:6px;">${esc(ev.title)}</strong>
                   <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">${esc(fmtFrDate(ev.date))} à ${esc(ev.time)} · ${esc(ev.meta)}</div>
                 </div>
                 <span style="font-size:12px; color:var(--muted);">→</span>
-              </a>`;
+              </button>`;
             }).join('');
 
         // Unified Alerts & Priorities
         const alerts = [];
         if (pendingBookings.length > 0) {
-          alerts.push(`<a href="../studio-dore-cockpit/" class="item-row warn"><div><strong>💅 ${pendingBookings.length} demande${pendingBookings.length > 1 ? 's' : ''} RDV ongles en ligne</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(pendingBookings[0].client_name || 'Cliente')} · à valider dans Le Studio Doré</div></div><span class="tag tag-warn">Valider →</span></a>`);
+          alerts.push(`<button type="button" data-jump-view="nails" class="item-row warn"><div><strong>💅 ${pendingBookings.length} demande${pendingBookings.length > 1 ? 's' : ''} RDV ongles en ligne</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(pendingBookings[0].client_name || 'Cliente')} · à valider dans Le Studio Doré</div></div><span class="tag tag-warn">Valider →</span></button>`);
         }
         if (mm.unpaid.length > 0) {
-          alerts.push(`<a href="./studio.html" class="item-row conflict"><div><strong>💸 ${mm.unpaid.length} cachet${mm.unpaid.length > 1 ? 's' : ''} impayé${mm.unpaid.length > 1 ? 's' : ''} (&gt; 30 j)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Relance prête dans JF Studio → Relances</div></div><span class="tag tag-err">Relancer →</span></a>`);
+          alerts.push(`<button type="button" data-jump-view="model" class="item-row conflict"><div><strong>💸 ${mm.unpaid.length} cachet${mm.unpaid.length > 1 ? 's' : ''} impayé${mm.unpaid.length > 1 ? 's' : ''} (&gt; 30 j)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Relance prête dans JF Studio → Relances</div></div><span class="tag tag-err">Relancer →</span></button>`);
         }
         if (mm.dueAg.length > 0) {
-          alerts.push(`<a href="./studio.html" class="item-row warn"><div><strong>🏛️ ${mm.dueAg.length} agence${mm.dueAg.length > 1 ? 's' : ''} à relancer (J+10)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(mm.dueAg[0].name)}</div></div><span class="tag tag-warn">Gmail →</span></a>`);
+          alerts.push(`<button type="button" data-jump-view="model" class="item-row warn"><div><strong>🏛️ ${mm.dueAg.length} agence${mm.dueAg.length > 1 ? 's' : ''} à relancer (J+10)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(mm.dueAg[0].name)}</div></div><span class="tag tag-warn">Gmail →</span></button>`);
         }
         if (mm.dueBr.length > 0) {
-          alerts.push(`<a href="./studio.html" class="item-row warn"><div><strong>✨ ${mm.dueBr.length} marque${mm.dueBr.length > 1 ? 's' : ''} / studio à relancer (J+7 · Jimmy)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(mm.dueBr[0].name)}</div></div><span class="tag tag-warn">Relancer →</span></a>`);
+          alerts.push(`<button type="button" data-jump-view="model" class="item-row warn"><div><strong>✨ ${mm.dueBr.length} marque${mm.dueBr.length > 1 ? 's' : ''} / studio à relancer (J+7 · Jimmy)</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Ex. ${esc(mm.dueBr[0].name)}</div></div><span class="tag tag-warn">Relancer →</span></button>`);
         }
         if (!mm.kitReady) {
-          alerts.push(`<a href="./studio.html" class="item-row"><div><strong>🎬 Séance 30 min Polas &amp; Self-Tape à finaliser</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Valide le Feu vert #1 pour envoyer les 16 agences licenciées</div></div><span class="tag tag-stone">Checklist →</span></a>`);
+          alerts.push(`<button type="button" data-jump-view="model" class="item-row"><div><strong>🎬 Séance 30 min Polas &amp; Self-Tape à finaliser</strong><div style="font-size:11px; color:var(--muted); margin-top:2px;">Valide le Feu vert #1 pour envoyer les 16 agences licenciées</div></div><span class="tag tag-stone">Checklist →</span></button>`);
         }
         if (alerts.length === 0) {
-          alerts.push('<div class="item-row" style="justify-content:center; background:var(--ok-bg); border-color:#C3DFCF; color:var(--ok);">✓ Aucune alerte ni retard sur les deux activités !</div>');
+          alerts.push('<div class="item-row" style="justify-content:center; background:var(--ok-bg); border-color:#C3DFCF; color:var(--ok); cursor:default;">✓ Aucune alerte ni retard sur les deux activités !</div>');
         }
         document.getElementById('unifiedAlertsList').innerHTML = alerts.join('');
+        document.querySelectorAll('[data-jump-view]').forEach((btn) => btn.addEventListener('click', () => switchHubView(btn.dataset.jumpView)));
 
         document.getElementById('modelStatusTag').textContent = `${mm.signedAg} signée · ${mm.jobs.length} jobs`;
         document.getElementById('nailsStatusTag').textContent = nm.isDemo ? 'Mode démo' : `${nm.clientsCount} clientes · ${fmtEur(nm.monthCa)} CA/m`;
         document.getElementById('syncPill').innerHTML = '<span class="sync-dot"></span>2 bases synchronisées ✓';
         if (!silent) showToast('Vue combinée actualisée ✓');
       } catch (err) {
-        await sbClient.auth.signOut(); sbUser = null;
-        document.getElementById('hubApp').classList.add('hidden');
-        document.getElementById('lockScreen').classList.remove('hidden');
-        const b = document.getElementById('authErr'); b.textContent = err.message || 'Accès refusé.'; b.classList.remove('hidden');
+        document.getElementById('syncPill').innerHTML = '<span class="sync-dot" style="background:#A04444;"></span>Erreur réseau';
+        showToast('Erreur de synchro : ' + (err && err.message ? err.message : 'réessaie'));
       }
     }
 
     async function bootHub(user) {
+      if (!user || bootInFlight) return;
+      if (sbUser && sbUser.id === user.id && !document.getElementById('hubApp').classList.contains('hidden')) return;
+      bootInFlight = true;
       sbUser = user;
-      document.getElementById('userBadgeText').textContent = user.email;
-      document.getElementById('lockScreen').classList.add('hidden');
-      document.getElementById('hubApp').classList.remove('hidden');
-      await loadUnifiedHub(true);
+      try {
+        document.getElementById('userBadgeText').textContent = user.email;
+        document.getElementById('lockScreen').classList.add('hidden');
+        document.getElementById('hubApp').classList.remove('hidden');
+        await loadUnifiedHub(true);
+      } finally {
+        bootInFlight = false;
+      }
     }
 
-    // Service Worker + Shared Supabase Auth
+    // Service Worker + Shared Supabase Auth (No Web Lock deadlock!)
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
@@ -567,20 +657,34 @@
         const b = document.getElementById('authErr'); b.textContent = formatAuthError(hp.get('error_code') || hp.get('error_description') || hp.get('error')); b.classList.remove('hidden');
         try { history.replaceState(null, '', window.location.pathname); } catch (_) {}
       }
-      sbClient = window.supabase.createClient(CFG.supabaseUrl, CFG.supabasePublishableKey);
-      sbClient.auth.onAuthStateChange(async (event, session) => {
-        if (event === 'PASSWORD_RECOVERY') showRecoveryScreen();
-        else if (event === 'SIGNED_IN' && session && session.user && !pendingRecovery && !sbUser) {
-          if (hasRecoveryHash) showRecoveryScreen();
-          else await bootHub(session.user);
-        }
+      sbClient = window.supabase.createClient(CFG.supabaseUrl, CFG.supabasePublishableKey, {
+        auth: { storageKey: SHARED_AUTH_STORAGE_KEY, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       });
+
       const { data: { session } } = await sbClient.auth.getSession();
       if (hasRecoveryHash && session && session.user) showRecoveryScreen();
-      else if (session && session.user && !pendingRecovery && !sbUser) await bootHub(session.user);
+      else if (session && session.user && !pendingRecovery) await bootHub(session.user);
       if (rawHash.includes('access_token=') || rawSearch.includes('code=')) {
         try { history.replaceState(null, '', window.location.pathname); } catch (_) {}
       }
+
+      sbClient.auth.onAuthStateChange((event, sess) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          setTimeout(() => showRecoveryScreen(), 0);
+        } else if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') && sess && sess.user && !pendingRecovery && !sbUser) {
+          setTimeout(() => {
+            if (hasRecoveryHash) showRecoveryScreen();
+            else bootHub(sess.user);
+          }, 0);
+        } else if (event === 'SIGNED_OUT') {
+          sbUser = null;
+          modelFrameLoaded = false; nailsFrameLoaded = false;
+          document.getElementById('frameModel').src = 'about:blank';
+          document.getElementById('frameNails').src = 'about:blank';
+          document.getElementById('hubApp').classList.add('hidden');
+          document.getElementById('lockScreen').classList.remove('hidden');
+        }
+      });
     })();
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -632,10 +736,17 @@
       } catch (err) { errBox.textContent = formatAuthError(err); errBox.classList.remove('hidden'); }
       finally { btn.disabled = false; btn.textContent = 'Enregistrer et entrer'; }
     });
-    document.getElementById('btnRefreshHub').addEventListener('click', () => loadUnifiedHub(false));
+    document.getElementById('btnRefreshHub').addEventListener('click', () => {
+      if (activeHubView === 'home') loadUnifiedHub(false);
+      else if (activeHubView === 'model') { const fm = document.getElementById('frameModel'); fm.src = './studio.html?embed=1&r=' + Date.now(); showToast('JF Studio actualisé ✓'); }
+      else if (activeHubView === 'nails') { const fn = document.getElementById('frameNails'); fn.src = '../studio-dore-cockpit/?embed=1&r=' + Date.now(); showToast('Le Studio Doré actualisé ✓'); }
+    });
     document.getElementById('btnSignOut').addEventListener('click', async () => {
       if (sbClient) await sbClient.auth.signOut();
       sbUser = null;
+      modelFrameLoaded = false; nailsFrameLoaded = false;
+      document.getElementById('frameModel').src = 'about:blank';
+      document.getElementById('frameNails').src = 'about:blank';
       document.getElementById('hubApp').classList.add('hidden');
       document.getElementById('lockScreen').classList.remove('hidden');
       showToast('Déconnecté en toute sécurité');
