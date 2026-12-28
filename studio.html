@@ -801,10 +801,10 @@
           <div id="cardBrands" class="card">
             <div class="card-head">
               <div>
-                <h3 class="font-serif">Démarchage Marques &amp; UGC · Mode Booking Jimmy</h3>
-                <p>16 marques françaises &amp; provençales vérifiées avec mails rédigés <strong>à la voix de Jimmy (bras droit bénévole)</strong>, 3 angles (Shooting, Mains/Bijoux, Pack UGC) et rappel auto J+7.</p>
+                <h3 class="font-serif">Démarchage Marques, Studios &amp; Prods · Mode Booking Jimmy</h3>
+                <p>30 contacts français &amp; PACA vérifiés (<strong>16 marques</strong> + <strong>14 studios photo e-shop, prods pub &amp; directeurs de casting</strong>) prêts à contacter <strong>sans attendre les Polas</strong>, à la voix de Jimmy + rappel auto J+7.</p>
               </div>
-              <button id="btnToggleAddBrand" type="button" class="btn-dark">+ Ajouter marque</button>
+              <button id="btnToggleAddBrand" type="button" class="btn-dark">+ Ajouter contact</button>
             </div>
 
             <details style="margin-bottom:14px; background:#FDF7EB; border:1px solid #E5CFA8; border-radius:12px; padding:10px 13px; font-size:12px; color:#523D1C;">
@@ -823,6 +823,7 @@
               <div class="field" style="margin:0;"><label>Catégorie</label>
                 <select id="inBrCat" class="input">
                   <option value="paca">Var &amp; Provence (0 frais)</option>
+                  <option value="studio">Studio Photo / Prod / Casting</option>
                   <option value="jewelry">Bijoux &amp; Mains</option>
                   <option value="beauty">Beauté, Ongles &amp; Skincare</option>
                 </select>
@@ -830,6 +831,7 @@
               <div class="field" style="margin:0;"><label>Angle prioritaire</label>
                 <select id="inBrAngle" class="input">
                   <option value="shoot">Shooting Commercial / E-Shop</option>
+                  <option value="studio">Fichier Studio / Prod / Casting</option>
                   <option value="hands">Mains, Bijoux &amp; Ongles</option>
                   <option value="ugc">Pack Vidéos UGC</option>
                 </select>
@@ -1140,6 +1142,7 @@
           </div>
           <div id="emTplBrands" class="pill-group hidden">
             <button type="button" class="pill-btn active" data-br-tpl="shoot">📸 Shooting / E-Shop</button>
+            <button type="button" class="pill-btn" data-br-tpl="studio">🎥 Studio / Prod / Casting</button>
             <button type="button" class="pill-btn" data-br-tpl="hands">💍 Mains &amp; Bijoux</button>
             <button type="button" class="pill-btn" data-br-tpl="ugc">🎬 Pack UGC</button>
             <button type="button" class="pill-btn" data-br-tpl="followup">Relance J+7</button>
@@ -1272,7 +1275,21 @@
       { id: 'br_manucurist', name: 'Manucurist', email: 'affiliation@manucurist.com', city: 'Paris / France', cat: 'beauty', angle: 'hands', url: 'https://www.manucurist.com', spec: 'MATCH ULTIME · Vernis & soins ongles green — Jade est mannequin + prothésiste ongulaire !', hook: 'Jade réunit exactement deux profils rares en un : mannequin beauté confirmée (L’Oréal Paris, Cluse) ET prothésiste ongulaire professionnelle — parfaite pour vos shootings mains, tutoriels application et vidéos UGC.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_typology', name: 'Typology', email: 'pr@typology.com', city: 'Paris / France', cat: 'beauty', angle: 'ugc', url: 'https://www.typology.com', spec: 'Skincare minimaliste DNVB — contact PR vérifié, close-up peau naturelle', hook: 'Déjà choisie par L’Oréal Paris pour sa qualité de peau et son regard vert naturel, Jade réalise des visuels close-up sans filtre et des vidéos UGC skincare très épurées dans l’esprit Typology.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_respire', name: 'Respire', email: 'hello@respire.co', city: 'Paris / France', cat: 'beauty', angle: 'ugc', url: 'https://respire.co', spec: 'Soins naturels visage & corps — très actif en campagnes solaires et UGC', hook: 'Basée dans le Var au soleil toute l’année (réf. L’Oréal Paris, Calzedonia), Jade propose un profil naturel, lumineux et ultra crédible pour vos campagnes beauté ou packs vidéos UGC.', status: 'todo', sentDate: '', notes: '' },
-      { id: 'br_madprovence', name: 'Mademoiselle Provence', email: 'helene@ppcgroupe.com', city: 'Provence (13/83)', cat: 'beauty', angle: 'shoot', url: 'https://mademoiselle-provence.com', spec: 'Cosmétiques bio provençaux — contact marketing/com direct vérifié (helene@)', hook: 'Basée en Provence (Var) et déjà égérie beauté (L’Oréal Paris), Jade incarne authentiquement la féminité provençale lumineuse — disponible sur place sans frais pour vos shoots et contenus digitaux.', status: 'todo', sentDate: '', notes: '' }
+      { id: 'br_madprovence', name: 'Mademoiselle Provence', email: 'helene@ppcgroupe.com', city: 'Provence (13/83)', cat: 'beauty', angle: 'shoot', url: 'https://mademoiselle-provence.com', spec: 'Cosmétiques bio provençaux — contact marketing/com direct vérifié (helene@)', hook: 'Basée en Provence (Var) et déjà égérie beauté (L’Oréal Paris), Jade incarne authentiquement la féminité provençale lumineuse — disponible sur place sans frais pour vos shoots et contenus digitaux.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_camille', name: 'Camille Casting (Marseille)', email: 'contact@camillecasting.com', city: 'Marseille / PACA', cat: 'studio', angle: 'studio', url: 'https://www.camillecasting.com', spec: 'Directrice de casting pub & cinéma référence PACA (Camille de Latour)', hook: 'Basée dans le Var et véhiculée sur toute la région PACA (0 frais de déplacement Marseille/Nice/Cannes), Jade (27 ans · 1m70 · 34 FR · L’Oréal Paris, Cluse) souhaiterait figurer dans votre fichier castings pub & beauté.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_proddusud', name: 'La Prod du Sud', email: 'atlas@laproddusud.com', city: 'Marseille / PACA', cat: 'studio', angle: 'studio', url: 'https://www.laproddusud.com', spec: 'Production exécutive pub TV, digital & mode incontournable en PACA', hook: 'Résidant dans le Var à moins d’une heure de Marseille (véhiculée, mobile toute PACA), Jade est prête à tourner rapidement sur vos productions publicitaires, beauté et lifestyle.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_noushka', name: 'Noushka Studio', email: 'hola@noushkastudio.com', city: 'Marseille / Toulon / Cannes', cat: 'studio', angle: 'studio', url: 'https://noushkastudio.com', spec: 'Studio photo pub B2B spécialisé mode, swimwear, cosmétiques & bijoux PACA', hook: 'Votre spécialité mode/swimwear/cosmétiques/bijoux en PACA correspond au millimètre au portfolio de Jade (L’Oréal Paris, Cluse, Calzedonia) — basée dans le Var sans frais de déplacement.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_pertusato', name: 'Pertusatofilms', email: 'contact@pertusatofilms.com', city: 'Aix / Marseille (13)', cat: 'studio', angle: 'studio', url: 'https://www.pertusatofilms.com', spec: 'Agence photo & vidéo e-commerce avec mannequins portés en PACA', hook: 'Basée dans le Var (véhiculée Aix/Marseille sans frais), Jade (1m70 · 34 FR très stable) est immédiatement disponible pour vos shootings e-commerce portés photo & vidéo.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_nokoprod', name: 'NO K.O Production', email: 'contact@nokoprod.com', city: 'Marseille & Toulon (83/13)', cat: 'studio', angle: 'studio', url: 'https://nokoprod.com', spec: 'Société de production films publicitaires implantée à Toulon & Marseille', hook: 'Basée à La Garde juste à côté de Toulon (zéro frais Var & Marseille), Jade (27 ans · à l’aise face caméra · L’Oréal Paris) serait ravie d’intégrer votre vivier talents pour vos prochains spots pub.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_laphotoprod', name: 'LA photo prod', email: '', city: 'Aix / Marseille / Toulon', cat: 'studio', angle: 'studio', url: 'https://www.laphotoprod.com', spec: 'Photographie pro mode, e-commerce & campagnes pub PACA (formulaire site)', hook: 'Basée dans le Var à proximité immédiate de Toulon/Aix/Marseille, Jade (1m70 · taille 34 FR) intervient sur des shootings mode, e-shop et campagnes beauté.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_adastra', name: 'Adastra Films', email: 'info@adastra-films.com', city: 'Cannes (06)', cat: 'studio', angle: 'studio', url: 'https://adastra-films.com', spec: 'Maison de production films & brand content Côte d’Azur (Cannes)', hook: 'Basée dans le Var et véhiculée sur Cannes/Nice/Monaco, Jade (bilingue FR/EN, réf. L’Oréal Paris & Cluse) serait honorée d’être dans vos fichiers pour vos tournages brand content & pub.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_castinggp', name: 'Casting Gérard Philipe', email: 'contact@castinggp.fr', city: 'Nice (06) / Paris', cat: 'studio', angle: 'studio', url: 'https://www.castinggp.fr', spec: 'Agence de casting pub TV, cinéma & digital implantée Nice & Paris', hook: 'Basée dans le Var (disponible sans frais sur Nice/Côte d’Azur et régulièrement sur Paris), Jade joue naturellement la tranche 22–30 ans en pub TV, beauté et digital.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_sequencesud', name: 'Séquence Sud', email: 'casting@sequencesud.com', city: 'Marseille / Paris', cat: 'studio', angle: 'studio', url: 'https://sequencesud.com', spec: 'Castings publicité & TV basés entre Marseille et Paris', hook: 'Basée dans le Var entre Marseille et Nice et mobile Paris, Jade (27 ans · L’Oréal Paris, Cluse, Calzedonia) souhaite rejoindre votre fichier castings pub & silhouettes.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_astor', name: 'Jacques-Emmanuel Astor (Casting)', email: 'jakem.casting@gmail.com', city: 'PACA / Paris', cat: 'studio', angle: 'studio', url: 'https://www.lareplique.org', spec: 'Directeur de casting indépendant pub & fiction (PACA / Paris · La Réplique)', hook: 'Basée dans le Var et mobile PACA/Paris, Jade (27 ans, tranche 22–30 ans, profil commercial/beauté éprouvé) aimerait intégrer votre fichier pour vos prochains castings publicitaires.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_shootime', name: 'Shootime', email: 'hello@shootime.co', city: 'Paris', cat: 'studio', angle: 'studio', url: 'https://shootime.co', spec: 'Studio créatif e-commerce Paris : photos portées mannequins, vidéos & UGC', hook: 'Votre format hybride e-shop porté + vidéos UGC colle à 100 % au profil de Jade (1m70 · 34 FR · réf. L’Oréal Paris, Calzedonia, Cluse · mobile Paris et shootings lumière naturelle dans le Sud).', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_edostudio', name: 'E-Do Studio', email: 'thomas@e-do.studio', city: 'Saint-Ouen / Paris', cat: 'studio', angle: 'studio', url: 'https://e-do.studio', spec: 'Studio 240 m² plateau Live prêt-à-porter porté e-commerce Paris (thomas@)', hook: 'Habituée au rythme e-shop en taille 34 FR très stable (1m70 · 80-64-83 · pointure 39), Jade monte régulièrement sur Paris et serait ravie d’être référencée dans votre vivier mannequins plateau Live.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_eshopstudio', name: 'E-Shop Studio', email: 'contact@eshopstudio.com', city: 'Paris', cat: 'studio', angle: 'studio', url: 'https://www.eshopstudio.com', spec: 'Studio photo spécialisé prêt-à-porter porté & e-commerce Paris', hook: 'Avec une taille 34 FR standardisée (170 cm · 80-64-83) et des références solides (Calzedonia, Soera, Cluse), Jade serait une recrue fiable et rapide pour vos journées e-shop à Paris.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_prestige', name: 'Prestige Packshot', email: 'contact@prestige-packshot.com', city: 'Paris', cat: 'studio', angle: 'studio', url: 'https://www.prestige-packshot.com', spec: 'Studio pub, mode, lingerie, bijoux & accessoires Paris (gère le casting modèles)', hook: 'Jade réunit 3 cordes clés pour vos productions clés en main : e-shop 34 FR, lingerie/swimwear (Calzedonia) et gros plans bijoux/mains impeccables (prothésiste ongulaire + Cluse).', status: 'todo', sentDate: '', notes: '' }
     ];
 
     const DEFAULT_CHECKLIST = [
@@ -1303,6 +1320,7 @@
         },
         agencies: DEFAULT_AGENCIES.map((a) => ({ ...a })),
         brands: DEFAULT_BRANDS.map((b) => ({ ...b })),
+        deletedBrandIds: [],
         jobs: [],
         expenses: [],
         checklist: DEFAULT_CHECKLIST.map((c) => ({ ...c }))
@@ -1323,7 +1341,7 @@
     const CAR_CATS = [{ id: 'all', label: 'Tout' }, { id: 'beauty', label: 'Beauté' }, { id: 'eshop', label: 'E-Shop' }, { id: 'bridal', label: 'Bridal' }, { id: 'jewelry', label: 'Bijoux' }, { id: 'polas', label: 'Polas' }];
     const STATUS_MAP = { todo: { label: 'À envoyer', cls: 'tag-stone' }, sent: { label: 'Envoyée', cls: 'tag-warn' }, followup: { label: 'Relancée', cls: 'tag-warn' }, meeting: { label: 'Test / RDV', cls: 'tag-dark' }, signed: { label: 'Signée ✓', cls: 'tag-ok' }, rejected: { label: 'Refus', cls: 'tag-stone' } };
     const BRAND_STATUS_MAP = { todo: { label: 'À démarcher', cls: 'tag-stone' }, sent: { label: 'Contactée', cls: 'tag-warn' }, followup: { label: 'Relancée', cls: 'tag-warn' }, nego: { label: 'Devis / Négo', cls: 'tag-dark' }, booked: { label: 'Bookée ✓', cls: 'tag-ok' }, rejected: { label: 'Non retenu', cls: 'tag-stone' } };
-    const BRAND_ANGLE_LBL = { shoot: '📸 Shooting', hands: '💍 Mains & Bijoux', ugc: '🎬 UGC' };
+    const BRAND_ANGLE_LBL = { shoot: '📸 Shooting', studio: '🎥 Studio / Prod', hands: '💍 Mains & Bijoux', ugc: '🎬 UGC' };
 
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -1384,14 +1402,20 @@
           if (match.spec) ag.spec = match.spec;
         });
       }
+      if (!Array.isArray(s.deletedBrandIds)) s.deletedBrandIds = [];
       if (!Array.isArray(s.brands) || s.brands.length === 0) s.brands = def.brands;
       else {
+        const existingBrIds = new Set(s.brands.map((b) => b.id));
+        const delBrSet = new Set(s.deletedBrandIds);
         s.brands.forEach((br) => {
           const match = DEFAULT_BRANDS.find((d) => d.id === br.id);
           if (!match) return;
           if (!br.email && match.email) br.email = match.email;
           if (!br.url && match.url) br.url = match.url;
           if (!br.hook && match.hook) br.hook = match.hook;
+        });
+        DEFAULT_BRANDS.forEach((d) => {
+          if (!existingBrIds.has(d.id) && !delBrSet.has(d.id)) s.brands.push({ ...d });
         });
       }
       if (!Array.isArray(s.jobs)) s.jobs = [];
@@ -1602,6 +1626,12 @@
           body: `Bonjour l’équipe ${br.name},\n\nJe me permets une courte relance suite à mon message de la semaine dernière concernant Jade Frediani (mannequin commercial, beauté & bijoux — réf. L’Oréal Paris, Cluse, Calzedonia).\n\nSon book et sa Comp Card restent visibles en 1 clic ici : ${bookUrl}\nSi vous préparez vos prochains shootings e-shop, bijoux ou vidéos UGC, je reste disponible pour vous transmettre ses disponibilités ou une proposition adaptée.\n\nBelle journée,\nJimmy Frediani — Gestion planning & booking de Jade Frediani\ncontact.jadefrediani@gmail.com · @jade.frediani`
         };
       }
+      if (angle === 'studio') {
+        return {
+          subject: `Fichier Mannequin Commercial / E-Shop (1m70 · 34 FR) pour ${br.name} — Jade Frediani`,
+          body: `Bonjour l’équipe ${br.name},\n\nJe suis Jimmy et j’assure la coordination planning & booking de Jade Frediani (27 ans), mannequin commercial, beauté, bijoux et e-commerce basée dans le Var (véhiculée sur toute la région PACA et régulièrement sur Paris).\n\n${hook}\n\n• Mensurations stables : 170 cm · 80-64-83 · Confection 34 FR · Pointure 39 · Yeux verts · Cheveux châtain clair · Permis B, véhiculée.\n• Références clients : L’Oréal Paris, Cluse, Calzedonia, Vanessa Sposi Paris, Soera.\n• Atout bonus : également prothésiste ongulaire (mains & ongles impeccables pour vos gros plans bijoux/beauté).\n• Book complet & Comp Card A5 : ${bookUrl}\n• Comp Card directe : ${cardUrl}\n• Instagram : @jade.frediani\n\nJade travaille directement en CDD d’usage (ou via agence selon votre process de production) et est très réactive pour les demandes de dernière minute. Pouvez-vous l’intégrer à votre fichier casting / mannequins ?\n\nBien cordialement,\nJimmy Frediani — Coordination booking de Jade Frediani\ncontact.jadefrediani@gmail.com · 06 26 04 91 12`
+        };
+      }
       if (angle === 'hands') {
         return {
           subject: `Mannequin Mains, Bijoux & Beauté pour ${br.name} — Jade Frediani (Var / Paris)`,
@@ -1708,7 +1738,7 @@
       document.getElementById('btnOutreachAgencies').classList.toggle('active', outreachSub === 'agencies');
       document.getElementById('btnOutreachBrands').classList.toggle('active', outreachSub === 'brands');
       document.getElementById('btnOutreachAgencies').textContent = `🏛️ Agences (${m.sentCnt}/${m.ags.length})`;
-      document.getElementById('btnOutreachBrands').textContent = `✨ Marques & UGC · Jimmy (${m.brandSentCnt}/${m.brands.length})`;
+      document.getElementById('btnOutreachBrands').textContent = `✨ Marques & Studios · Jimmy (${m.brandSentCnt}/${m.brands.length})`;
       document.getElementById('paneAgenciesList').classList.toggle('hidden', outreachSub !== 'agencies');
       document.getElementById('paneBrandsList').classList.toggle('hidden', outreachSub !== 'brands');
       document.getElementById('paneAujAgenda').classList.toggle('hidden', todaySub !== 'agenda');
@@ -1947,7 +1977,8 @@
 
     function renderBrands(m) {
       const filters = [
-        { id: 'all', label: `Toutes (${m.brands.length})` },
+        { id: 'all', label: `Tous (${m.brands.length})` },
+        { id: 'studio', label: `🎥 Studios & Prods (${m.brands.filter((b) => b.cat === 'studio').length})` },
         { id: 'paca', label: 'Var & PACA (0 frais)' },
         { id: 'jewelry', label: 'Bijoux & Mains' },
         { id: 'beauty', label: 'Beauté & Ongles' },
@@ -1996,9 +2027,11 @@
       document.querySelectorAll('[data-br-del]').forEach((b) => b.addEventListener('click', () => {
         const snap = JSON.stringify(state);
         const br = state.brands.find((x) => x.id === b.dataset.brDel);
+        if (!Array.isArray(state.deletedBrandIds)) state.deletedBrandIds = [];
+        if (br && !state.deletedBrandIds.includes(br.id)) state.deletedBrandIds.push(br.id);
         state.brands = state.brands.filter((x) => x.id !== b.dataset.brDel);
         saveWorkspaceCloud(); renderAll();
-        showToast(`${br ? br.name : 'Marque'} retirée`, snap);
+        showToast(`${br ? br.name : 'Contact'} retiré`, snap);
       }));
     }
 
@@ -2101,7 +2134,7 @@
       ],
       agencies: [
         { tab: 'agencies', outreach: 'agencies', sel: '#cardAgencies', title: '16 agences vérifiées (voix Jade)', body: 'Chaque agence a déjà son propre brouillon personnalisé, son lien officiel et son email vérifié. Clique « Préparer & envoyer » pour corriger, confirmer et ouvrir Gmail au nom de Jade.', tip: 'L’agence passe automatiquement en « Envoyée » et déclenche le rappel J+10.' },
-        { tab: 'agencies', outreach: 'brands', sel: '#cardBrands', title: '16 marques & UGC (Booking Manager Jimmy)', body: 'Démarchage direct de marques provençales, bijoux et beauté à la voix de Jimmy (bras droit bénévole) avec 3 angles : Shooting E-Shop, Mains/Bijoux ou Pack UGC + rappel auto J+7.', tip: 'Jimmy prospecte et négocie gratuitement ; Jade signe et encaisse toujours en direct.' }
+        { tab: 'agencies', outreach: 'brands', sel: '#cardBrands', title: '30 marques, studios photo & prods (Booking Jimmy)', body: 'Démarchage direct de 16 marques + 14 studios photo e-shop, boîtes de prod pub et directeurs de casting PACA/Paris à la voix de Jimmy (0 besoin des Polas !) + rappel auto J+7.', tip: 'Jimmy prospecte et négocie gratuitement ; Jade signe et encaisse toujours en direct.' }
       ],
       compcard: [
         { tab: 'compcard', sel: '#cardCompStudio', title: 'Comp Card Plein Écran & Publication Live', body: 'Bascule en 1 tap entre Choisir les photos (bande 1 ligne Recto/V1–V4 + plein écran avec swipe) et Aperçu Comp Card, puis publie en bas sur ton site public.', tip: 'Tes visiteurs ne voient que la version finie sur compcard.html, jamais l’atelier.' }
