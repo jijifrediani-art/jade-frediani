@@ -565,6 +565,7 @@
           </div>
         </div>
         <div class="hdr-right">
+          <a href="./hub.html" class="btn-outline" style="padding:6px 10px; font-size:11px; background:#111111; color:#F4DFB8; border-color:#111111;" title="Vue combinée Mannequin & Ongles">✦ Hub</a>
           <span id="syncPill" class="sync-pill"><span class="sync-dot"></span>Synchronisé</span>
           <button id="btnOpenTour" type="button" class="btn-outline" style="padding:6px 11px; font-size:11px; background:#FDF7EB; border-color:#E5CFA8; color:#8A6225;">? Guide</button>
           <a href="./index.html" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 10px; font-size:11px;">Site ↗</a>
@@ -676,8 +677,8 @@
           <div id="cardExpenses" class="card">
             <div class="card-head">
               <div>
-                <h3 class="font-serif">Frais pros (TGV, Hôtel, Beauté, Polas)</h3>
-                <p>Suis tes vrais frais de déplacements pour connaître ta rentabilité nette réelle sur chaque mission.</p>
+                <h3 class="font-serif">Frais de déplacement &amp; pros (assignables)</h3>
+                <p>Rattache chaque frais (TGV, essence, hôtel, coiffure) à la <strong>mission, agence ou marque</strong> qui l’a engendré pour connaître ta vraie rentabilité nette.</p>
               </div>
               <button id="btnToggleExp" type="button" class="btn-dark">+ Ajouter un frais</button>
             </div>
@@ -687,6 +688,7 @@
               <div class="field" style="margin:0;"><label>Catégorie</label>
                 <select id="inExpCat" class="input">
                   <option value="TGV / Transport">TGV / Transport</option>
+                  <option value="Carburant / Péage / Parking">Carburant / Péage / Parking</option>
                   <option value="Hôtel / Repas">Hôtel / Repas</option>
                   <option value="Beauté / Coiffure">Beauté / Coiffure</option>
                   <option value="Book / Polas / Domaine">Book / Polas / Domaine</option>
@@ -694,12 +696,25 @@
                 </select>
               </div>
               <div class="field" style="margin:0;"><label>Montant (€)</label><input id="inExpAmt" type="number" min="1" step="0.5" required class="input tabular" placeholder="85" /></div>
+              <div class="field" style="margin:0;"><label>Engendré par (Mission / Agence / Marque)</label>
+                <select id="inExpLink" class="input">
+                  <option value="none||">Général (non rattaché)</option>
+                </select>
+              </div>
+              <div class="field" style="margin:0;"><label>Prise en charge</label>
+                <select id="inExpReimb" class="input">
+                  <option value="0">À ma charge (déduit du net)</option>
+                  <option value="1">Remboursé par le client / agence</option>
+                </select>
+              </div>
               <div style="display:flex; align-items:flex-end; gap:8px;">
                 <button type="submit" class="btn-dark" style="flex:1;">Enregistrer</button>
                 <button id="btnCancelExp" type="button" class="btn-outline">Annuler</button>
               </div>
             </form>
+            <div id="expFilters" class="pill-group" style="margin-bottom:10px;"></div>
             <div id="expPills" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;"></div>
+            <div id="expEntitySummary" class="hidden" style="margin-bottom:10px; padding:10px 12px; background:var(--stone); border:1px solid var(--border); border-radius:12px; font-size:12px;"></div>
             <div id="expList" class="list-stack"></div>
           </div>
         </div>
@@ -1331,7 +1346,7 @@
     let state = makeDefaultState();
     let lastPublishedSig = '';
     let activeTab = 'today', todaySub = 'agenda', outreachSub = 'agencies', ccMode = 'select';
-    let activeSlot = 0, activeCarCat = 'all', activeAgencyFilter = 'all', activeBrandFilter = 'all', activeJobFilter = 'all';
+    let activeSlot = 0, activeCarCat = 'all', activeAgencyFilter = 'all', activeBrandFilter = 'all', activeJobFilter = 'all', activeExpFilter = 'all';
     let fsVisibleList = [], fsIndex = 0, editingAgencyId = null, editingContactKind = 'agency';
     let undoSnap = null, toastTimer = null, auraMessages = [], currentBilanText = '';
 
@@ -1465,7 +1480,7 @@
       const activeCastings = jobs.filter((j) => j.status === 'casting' || j.status === 'option');
       const earnedJobs = jobs.filter((j) => j.status === 'confirmed' || j.status === 'paid');
       const monthRev = earnedJobs.filter((j) => String(j.date || '').startsWith(curYm)).reduce((s, j) => s + Number(j.fee || 0) + Number(j.rights || 0), 0);
-      const monthExp = exps.filter((e) => String(e.date || '').startsWith(curYm)).reduce((s, e) => s + Number(e.amount || 0), 0);
+      const monthExp = exps.filter((e) => !e.reimbursed && String(e.date || '').startsWith(curYm)).reduce((s, e) => s + Number(e.amount || 0), 0);
       const coreChk = ['chk_polas', 'chk_tape', 'chk_insta'];
       const kitReady = coreChk.every((id) => (state.checklist.find((c) => c.id === id) || {}).done);
       const goal = Number(state.goalMonthly || 2200), cash = Number(state.cashReserve || 0);
@@ -1552,12 +1567,21 @@
       const modFee = jobsP.filter((j) => j.type !== 'ugc').reduce((s, j) => s + Number(j.fee || 0), 0);
       const modRights = jobsP.filter((j) => j.type !== 'ugc').reduce((s, j) => s + Number(j.rights || 0), 0);
       const ugcTot = jobsP.filter((j) => j.type === 'ugc').reduce((s, j) => s + Number(j.fee || 0) + Number(j.rights || 0), 0);
-      const totExp = expsP.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const totExpOut = expsP.filter((e) => !e.reimbursed).reduce((s, e) => s + Number(e.amount || 0), 0);
+      const totExpReimb = expsP.filter((e) => e.reimbursed).reduce((s, e) => s + Number(e.amount || 0), 0);
       const urssafRate = Number(state.ugcUrssafRate || 22) / 100;
       const ugcUrssaf = ugcTot * urssafRate;
       const modNet = modFee * 0.78 + modRights * 0.85;
-      const netReal = modNet + (ugcTot - ugcUrssaf) - totExp;
+      const netReal = modNet + (ugcTot - ugcUrssaf) - totExpOut;
       const pendingPay = (state.jobs || []).filter((j) => j.status === 'confirmed').reduce((s, j) => s + Number(j.fee || 0) + Number(j.rights || 0), 0);
+      const byTarget = {};
+      expsP.forEach((e) => {
+        const k = e.linkLabel ? `${e.linkType === 'job' ? 'Mission' : (e.linkType === 'agency' ? 'Agence' : 'Marque')} · ${e.linkLabel}` : 'Général';
+        byTarget[k] = (byTarget[k] || 0) + Number(e.amount || 0);
+      });
+      const targetSummaryHtml = Object.keys(byTarget).length
+        ? `<div style="margin-bottom:10px; font-size:11px; color:#52463A;"><strong>Ventilation frais par origine :</strong> ${Object.entries(byTarget).map(([k, v]) => `${esc(k)} (${fmtDec(v)})`).join(' · ')}</div>`
+        : '';
 
       document.getElementById('bilanPrintSheet').innerHTML = `
         <div style="display:flex; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px solid #E6DFD6; margin-bottom:14px;">
@@ -1567,19 +1591,21 @@
         <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px;" class="tabular">
           <div style="background:#F6F3EE; padding:10px; border-radius:10px;"><div style="font-size:10px; color:#6C655D;">Mannequin (Brut+Droits)</div><strong style="font-size:16px;">${fmtEur(modFee + modRights)}</strong></div>
           <div style="background:#F6F3EE; padding:10px; border-radius:10px;"><div style="font-size:10px; color:#6C655D;">UGC Micro</div><strong style="font-size:16px;">${fmtEur(ugcTot)}</strong></div>
-          <div style="background:#F6F3EE; padding:10px; border-radius:10px;"><div style="font-size:10px; color:#6C655D;">Frais pros</div><strong style="font-size:16px;">−${fmtEur(totExp)}</strong></div>
+          <div style="background:#F6F3EE; padding:10px; border-radius:10px;"><div style="font-size:10px; color:#6C655D;">Frais à charge</div><strong style="font-size:16px;">−${fmtEur(totExpOut)}</strong></div>
           <div style="background:#111111; color:#FAF7F2; padding:10px; border-radius:10px;"><div style="font-size:10px; color:#E8CFA1;">Net estimé période</div><strong style="font-size:16px; color:#F4DFB8;">${fmtEur(netReal)}</strong></div>
         </div>
         <table style="width:100%; border-collapse:collapse; margin-bottom:12px;" class="tabular">
           <tr style="border-bottom:1px solid #F2ECE4;"><td style="padding:6px 0;">Cachets Mannequin salariés (brut → net ~78 %)</td><td style="text-align:right;">${fmtDec(modFee)} → <strong>${fmtDec(modFee * 0.78)}</strong></td></tr>
           <tr style="border-bottom:1px solid #F2ECE4;"><td style="padding:6px 0;">Droits d’image cédés</td><td style="text-align:right;"><strong>${fmtDec(modRights)}</strong></td></tr>
           <tr style="border-bottom:1px solid #F2ECE4;"><td style="padding:6px 0;">Factures UGC Micro (URSSAF ${state.ugcUrssafRate}% = ${fmtDec(ugcUrssaf)})</td><td style="text-align:right;"><strong>${fmtDec(ugcTot)}</strong></td></tr>
-          <tr style="border-bottom:1px solid #F2ECE4;"><td style="padding:6px 0;">Frais de déplacements &amp; book (${expsP.length} dépenses)</td><td style="text-align:right;">−${fmtDec(totExp)}</td></tr>
+          <tr style="border-bottom:1px solid #F2ECE4;"><td style="padding:6px 0;">Frais de déplacements &amp; book à charge (${expsP.filter((e) => !e.reimbursed).length} dép.)</td><td style="text-align:right;">−${fmtDec(totExpOut)}</td></tr>
+          ${totExpReimb > 0 ? `<tr style="border-bottom:1px solid #F2ECE4;"><td style="padding:6px 0;">Frais remboursés par clients / agences (neutre)</td><td style="text-align:right; color:#26614A;">${fmtDec(totExpReimb)}</td></tr>` : ''}
           <tr><td style="padding:6px 0;">En attente de règlement (jobs confirmés non payés)</td><td style="text-align:right; color:#945A18;"><strong>${fmtDec(pendingPay)}</strong></td></tr>
         </table>
+        ${targetSummaryHtml}
         <div style="font-size:10px; color:#6C655D; border-top:1px solid #E6DFD6; padding-top:8px;">Synthèse privée générée depuis JF Studio — Jade Frediani.</div>`;
 
-      currentBilanText = `Bilan Carrière Mannequin — Jade Frediani (${b.label})\n- Mannequin salarié : ${fmtDec(modFee)} brut + ${fmtDec(modRights)} droits d’image\n- UGC Micro : ${fmtDec(ugcTot)} (URSSAF ${state.ugcUrssafRate}% = ${fmtDec(ugcUrssaf)})\n- Frais pros : ${fmtDec(totExp)}\n- Net estimé : ${fmtEur(netReal)} | En attente de paiement : ${fmtDec(pendingPay)}`;
+      currentBilanText = `Bilan Carrière Mannequin — Jade Frediani (${b.label})\n- Mannequin salarié : ${fmtDec(modFee)} brut + ${fmtDec(modRights)} droits d’image\n- UGC Micro : ${fmtDec(ugcTot)} (URSSAF ${state.ugcUrssafRate}% = ${fmtDec(ugcUrssaf)})\n- Frais à charge : ${fmtDec(totExpOut)}${totExpReimb > 0 ? ` (dont ${fmtDec(totExpReimb)} remboursés à part)` : ''}\n- Net estimé : ${fmtEur(netReal)} | En attente de paiement : ${fmtDec(pendingPay)}`;
       document.getElementById('bilanModal').classList.remove('hidden');
     }
 
@@ -1779,6 +1805,10 @@
         ? '<div class="item-row" style="text-align:center;color:var(--muted);font-size:12px;">Aucun casting ou tournage enregistré. Clique sur <strong>+ Casting / Job</strong> dès ta première piste !</div>'
         : list.map((j) => {
             const tot = Number(j.fee || 0) + Number(j.rights || 0);
+            const linkedExps = (state.expenses || []).filter((e) => e.linkType === 'job' && e.linkId === j.id);
+            const linkedOut = linkedExps.filter((e) => !e.reimbursed).reduce((s, e) => s + Number(e.amount || 0), 0);
+            const linkedReimb = linkedExps.filter((e) => e.reimbursed).reduce((s, e) => s + Number(e.amount || 0), 0);
+            const estNetJob = (j.type === 'ugc' ? tot * (1 - Number(state.ugcUrssafRate || 22) / 100) : (Number(j.fee || 0) * 0.78 + Number(j.rights || 0) * 0.85)) - linkedOut;
             const [sTxt, sCls] = jStLbl[j.status] || jStLbl.casting;
             const overdue = j.status === 'confirmed' && j.date && daysSince(j.date) >= 30;
             return `<div class="item-row ${overdue ? 'alert' : ''}">
@@ -1788,10 +1818,12 @@
                     <strong style="font-size:14px;">${esc(j.client)}</strong>
                     <span class="tag ${sCls}">${sTxt}</span>
                     <span class="tag tag-stone">${typeLbl[j.type] || j.type}</span>
+                    ${linkedOut > 0 ? `<span class="tag tag-warn">🚂 Frais −${fmtEur(linkedOut)} · Net ~${fmtEur(estNetJob)}</span>` : ''}
+                    ${linkedReimb > 0 ? `<span class="tag tag-ok">Frais remb. ${fmtEur(linkedReimb)}</span>` : ''}
                     ${overdue ? `<span class="tag tag-err">⚠️ Impayé J+${daysSince(j.date)}</span>` : ''}
                   </div>
                   <div style="font-size:12px; color:var(--muted); margin-top:4px;">
-                    ${esc(fmtFrDate(j.date))}${j.time ? ` à ${esc(j.time)}` : ''}${j.location ? ` · ${esc(j.location)}` : ''} · Cachet <strong>${fmtEur(j.fee)}</strong>${Number(j.rights) ? ` + Droits <strong>${fmtEur(j.rights)}</strong>` : ''}${Number(j.expenses) ? ` · Frais ${fmtEur(j.expenses)}` : ''}${j.notes ? ` · ${esc(j.notes)}` : ''}
+                    ${esc(fmtFrDate(j.date))}${j.time ? ` à ${esc(j.time)}` : ''}${j.location ? ` · ${esc(j.location)}` : ''} · Cachet <strong>${fmtEur(j.fee)}</strong>${Number(j.rights) ? ` + Droits <strong>${fmtEur(j.rights)}</strong>` : ''}${Number(j.expenses) ? ` · Indemnité ${fmtEur(j.expenses)}` : ''}${j.notes ? ` · ${esc(j.notes)}` : ''}
                   </div>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
@@ -1802,6 +1834,7 @@
                     <option value="confirmed" ${j.status === 'confirmed' ? 'selected' : ''}>Confirmé</option>
                     <option value="paid" ${j.status === 'paid' ? 'selected' : ''}>Payé ✓</option>
                   </select>
+                  <button type="button" data-job-addexp="${j.id}" class="btn-outline" style="padding:5px 9px; font-size:11px;" title="Assigner un frais de déplacement à cette mission">+ Frais</button>
                   <button type="button" data-job-ics="${j.id}" class="btn-outline" style="padding:5px 9px; font-size:11px;" title="Ajouter au Calendrier iPhone">📅 .ics</button>
                   <button type="button" data-job-pdf="${j.id}" class="btn-outline" style="padding:5px 9px; font-size:11px;">PDF</button>
                   <button type="button" data-job-del="${j.id}" class="btn-danger" style="padding:5px 9px; font-size:11px;">✕</button>
@@ -1811,6 +1844,15 @@
           }).join('');
 
       document.querySelectorAll('[data-job-st]').forEach((sel) => sel.addEventListener('change', () => { const j = state.jobs.find((x) => x.id === sel.dataset.jobSt); if (j) { j.status = sel.value; saveWorkspaceCloud(); renderAll(); } }));
+      document.querySelectorAll('[data-job-addexp]').forEach((b) => b.addEventListener('click', () => {
+        const j = state.jobs.find((x) => x.id === b.dataset.jobAddexp); if (!j) return;
+        activeTab = 'today'; todaySub = 'finances'; renderAll();
+        populateExpenseLinkSelect(`job|${j.id}|${j.client} (${fmtFrDate(j.date)})`);
+        document.getElementById('expForm').classList.remove('hidden');
+        if (!document.getElementById('inExpDate').value) document.getElementById('inExpDate').value = j.date || todayIso();
+        document.getElementById('cardExpenses').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`Frais pré-lié à « ${j.client} » ✓`);
+      }));
       document.querySelectorAll('[data-job-ics]').forEach((b) => b.addEventListener('click', () => { const j = state.jobs.find((x) => x.id === b.dataset.jobIcs); if (j) exportJobIcs(j); }));
       document.querySelectorAll('[data-job-pdf]').forEach((b) => b.addEventListener('click', () => { const j = state.jobs.find((x) => x.id === b.dataset.jobPdf); if (j) openJobInvoicePdf(j); }));
       document.querySelectorAll('[data-job-del]').forEach((b) => b.addEventListener('click', () => {
@@ -1822,33 +1864,100 @@
       }));
     }
 
+    function populateExpenseLinkSelect(selectedVal) {
+      const sel = document.getElementById('inExpLink');
+      if (!sel) return;
+      const prev = selectedVal !== undefined ? selectedVal : sel.value;
+      const safeOpt = (val, lbl) => `<option value="${esc(val)}">${esc(lbl)}</option>`;
+      let html = safeOpt('none||', 'Général (non rattaché)');
+      if ((state.jobs || []).length) {
+        html += `<optgroup label="🎯 Missions & Castings">${state.jobs.map((j) => safeOpt(`job|${j.id}|${j.client} (${fmtFrDate(j.date)})`, `${j.client} — ${fmtFrDate(j.date)}`)).join('')}</optgroup>`;
+      }
+      if ((state.agencies || []).length) {
+        html += `<optgroup label="🏛️ Agences">${state.agencies.map((a) => safeOpt(`agency|${a.id}|${a.name}`, a.name)).join('')}</optgroup>`;
+      }
+      if ((state.brands || []).length) {
+        html += `<optgroup label="✨ Marques & Studios">${state.brands.map((b) => safeOpt(`brand|${b.id}|${b.name}`, b.name)).join('')}</optgroup>`;
+      }
+      sel.innerHTML = html;
+      if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
+    }
+
     function renderFinances(m) {
+      populateExpenseLinkSelect();
       const pKey = document.getElementById('selFinPeriod').value, b = getPeriodBounds(pKey);
       const jobsP = m.earnedJobs.filter((j) => j.date >= b.start && j.date <= b.end);
       const expsP = m.exps.filter((e) => e.date >= b.start && e.date <= b.end);
       const modFee = jobsP.filter((j) => j.type !== 'ugc').reduce((s, j) => s + Number(j.fee || 0), 0);
       const modRights = jobsP.filter((j) => j.type !== 'ugc').reduce((s, j) => s + Number(j.rights || 0), 0);
       const ugcTot = jobsP.filter((j) => j.type === 'ugc').reduce((s, j) => s + Number(j.fee || 0) + Number(j.rights || 0), 0);
-      const expTot = expsP.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const expOutTot = expsP.filter((e) => !e.reimbursed).reduce((s, e) => s + Number(e.amount || 0), 0);
+      const expReimbTot = expsP.filter((e) => e.reimbursed).reduce((s, e) => s + Number(e.amount || 0), 0);
       const ugcRate = Number(state.ugcUrssafRate || 22) / 100;
       const ugcUrssaf = ugcTot * ugcRate;
-      const netEst = (modFee * 0.78 + modRights * 0.85) + (ugcTot - ugcUrssaf) - expTot;
+      const netEst = (modFee * 0.78 + modRights * 0.85) + (ugcTot - ugcUrssaf) - expOutTot;
 
       document.getElementById('finSummaryGrid').innerHTML = `
         <div class="kpi-card" style="background:var(--stone);"><span class="kpi-label">Mannequin Salarié (${esc(b.label)})</span><strong class="kpi-val tabular">${fmtEur(modFee + modRights)}</strong><span class="kpi-sub">Cachets ${fmtEur(modFee)} · Droits ${fmtEur(modRights)}</span></div>
         <div class="kpi-card" style="background:var(--stone);"><span class="kpi-label">À-côté UGC (Micro)</span><strong class="kpi-val tabular">${fmtEur(ugcTot)}</strong><span class="kpi-sub">URSSAF (${state.ugcUrssafRate}%) : ${fmtDec(ugcUrssaf)}</span></div>
-        <div class="kpi-card dark"><span class="kpi-label">Net réel estimé (après frais)</span><strong class="kpi-val tabular" style="color:#F4DFB8;">${fmtEur(netEst)}</strong><span class="kpi-sub">Frais déduits : −${fmtEur(expTot)}</span></div>
+        <div class="kpi-card dark"><span class="kpi-label">Net réel estimé (après frais)</span><strong class="kpi-val tabular" style="color:#F4DFB8;">${fmtEur(netEst)}</strong><span class="kpi-sub">À charge −${fmtEur(expOutTot)}${expReimbTot > 0 ? ` · Remb. ${fmtEur(expReimbTot)}` : ''}</span></div>
       `;
       document.getElementById('finTaxBox').innerHTML = `
         <div><strong>1) Mannequin salarié (agences / CDD) :</strong> tes bulletins de paie remontent automatiquement dans ta déclaration d’impôts (case <strong>1AJ</strong>). Les <strong>droits d’image</strong> peuvent être versés séparément (fiscalité droits d’auteur / BNC).</div>
         <div style="margin-top:6px;"><strong>2) À-côté UGC (Micro-entreprise) :</strong> reporte <strong>${fmtEur(ugcTot)}</strong> sur <strong>autoentrepreneur.urssaf.fr</strong> (taux réglé ${state.ugcUrssafRate} % → <strong>${fmtDec(ugcUrssaf)}</strong> à provisionner).</div>`;
 
-      document.getElementById('expPills').innerHTML = `<span class="tag tag-dark">Total frais (${esc(b.label)}) : ${fmtEur(expTot)}</span><span class="tag tag-stone">${expsP.length} dépense${expsP.length > 1 ? 's' : ''}</span>`;
-      const sortedExp = [...m.exps].sort((a, b2) => String(b2.date || '').localeCompare(String(a.date || '')));
-      document.getElementById('expList').innerHTML = sortedExp.length === 0
-        ? '<div class="item-row" style="text-align:center;color:var(--muted);font-size:12px;">Aucun frais enregistré (TGV, hôtel, coiffure, domaine…).</div>'
-        : sortedExp.slice(0, 30).map((e) => `<div class="item-row"><div class="item-top"><div><strong>${esc(e.label)}</strong> <span class="tag tag-stone">${esc(e.category)}</span><div style="font-size:11px; color:var(--muted); margin-top:2px;">${esc(fmtFrDate(e.date))}</div></div><div style="display:flex; align-items:center; gap:8px;"><strong class="tabular">${fmtDec(e.amount)}</strong><button type="button" data-del-exp="${e.id}" class="btn-danger" style="padding:4px 9px; font-size:11px;">✕</button></div></div></div>`).join('');
+      const expF = [
+        { id: 'all', label: `Tous (${m.exps.length})` },
+        { id: 'out', label: 'À ma charge' },
+        { id: 'reimb', label: 'Remboursés' },
+        { id: 'job', label: '🎯 Missions' },
+        { id: 'org', label: '🏛️ Agences / Marques' }
+      ];
+      document.getElementById('expFilters').innerHTML = expF.map((f) => `<button type="button" class="pill-btn ${activeExpFilter === f.id ? 'active' : ''}" data-ef="${f.id}">${f.label}</button>`).join('');
+      document.querySelectorAll('[data-ef]').forEach((btn) => btn.addEventListener('click', () => { activeExpFilter = btn.dataset.ef; renderFinances(getCareerMetrics()); }));
 
+      document.getElementById('expPills').innerHTML = `<span class="tag tag-dark">À charge (${esc(b.label)}) : −${fmtEur(expOutTot)}</span>${expReimbTot > 0 ? `<span class="tag tag-ok">Remboursés : ${fmtEur(expReimbTot)}</span>` : ''}<span class="tag tag-stone">${expsP.length} dépense${expsP.length > 1 ? 's' : ''}</span>`;
+
+      // Per-entity expense rollup
+      const entityMap = {};
+      m.exps.forEach((e) => {
+        if (!e.linkType || e.linkType === 'none' || !e.linkLabel) return;
+        const k = `${e.linkType}|${e.linkLabel}`;
+        if (!entityMap[k]) entityMap[k] = { type: e.linkType, label: e.linkLabel, out: 0, reimb: 0 };
+        if (e.reimbursed) entityMap[k].reimb += Number(e.amount || 0);
+        else entityMap[k].out += Number(e.amount || 0);
+      });
+      const entArr = Object.values(entityMap).sort((a, b2) => (b2.out + b2.reimb) - (a.out + a.reimb));
+      const entBox = document.getElementById('expEntitySummary');
+      if (entArr.length) {
+        entBox.classList.remove('hidden');
+        entBox.innerHTML = `<strong style="display:block; margin-bottom:5px;">📊 Cumul des frais par mission / agence / marque :</strong><div style="display:flex; flex-wrap:wrap; gap:6px;">${entArr.slice(0, 8).map((x) => {
+          const ico = x.type === 'job' ? '🎯' : (x.type === 'agency' ? '🏛️' : '✨');
+          return `<span class="tag tag-stone" style="background:#FFFFFF; border:1px solid var(--border);">${ico} ${esc(x.label)} : <strong>${fmtEur(x.out)}</strong>${x.reimb ? ` (+${fmtEur(x.reimb)} remb.)` : ''}</span>`;
+        }).join('')}</div>`;
+      } else entBox.classList.add('hidden');
+
+      const sortedExp = [...m.exps].filter((e) => {
+        if (activeExpFilter === 'out') return !e.reimbursed;
+        if (activeExpFilter === 'reimb') return !!e.reimbursed;
+        if (activeExpFilter === 'job') return e.linkType === 'job';
+        if (activeExpFilter === 'org') return e.linkType === 'agency' || e.linkType === 'brand';
+        return true;
+      }).sort((a, b2) => String(b2.date || '').localeCompare(String(a.date || '')));
+
+      document.getElementById('expList').innerHTML = sortedExp.length === 0
+        ? '<div class="item-row" style="text-align:center;color:var(--muted);font-size:12px;">Aucun frais enregistré dans ce filtre (TGV, essence, hôtel, coiffure…).</div>'
+        : sortedExp.slice(0, 40).map((e) => {
+            const linkBadge = (e.linkType && e.linkType !== 'none' && e.linkLabel)
+              ? `<span class="tag ${e.linkType === 'job' ? 'tag-dark' : 'tag-warn'}">${e.linkType === 'job' ? '🎯' : (e.linkType === 'agency' ? '🏛️' : '✨')} ${esc(e.linkLabel)}</span>`
+              : '<span class="tag tag-stone">Général</span>';
+            return `<div class="item-row"><div class="item-top"><div style="min-width:0; flex:1;"><div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;"><strong>${esc(e.label)}</strong><span class="tag tag-stone">${esc(e.category)}</span>${linkBadge}<span class="tag ${e.reimbursed ? 'tag-ok' : 'tag-stone'}">${e.reimbursed ? '✓ Remboursé' : 'À charge'}</span></div><div style="font-size:11px; color:var(--muted); margin-top:3px;">${esc(fmtFrDate(e.date))}</div></div><div style="display:flex; align-items:center; gap:6px;"><strong class="tabular">${fmtDec(e.amount)}</strong><button type="button" data-toggle-reimb="${e.id}" class="btn-outline" style="padding:4px 8px; font-size:11px;" title="Basculer Remboursé / À ma charge">${e.reimbursed ? 'À charge' : 'Remb. ✓'}</button><button type="button" data-del-exp="${e.id}" class="btn-danger" style="padding:4px 9px; font-size:11px;">✕</button></div></div></div>`;
+          }).join('');
+
+      document.querySelectorAll('[data-toggle-reimb]').forEach((btn) => btn.addEventListener('click', () => {
+        const exp = state.expenses.find((x) => x.id === btn.dataset.toggleReimb);
+        if (exp) { exp.reimbursed = !exp.reimbursed; saveWorkspaceCloud(); renderAll(); showToast(exp.reimbursed ? 'Marqué remboursé ✓' : 'Remis à ta charge'); }
+      }));
       document.querySelectorAll('[data-del-exp]').forEach((btn) => btn.addEventListener('click', () => {
         const snap = JSON.stringify(state);
         state.expenses = state.expenses.filter((x) => x.id !== btn.dataset.delExp);
@@ -2370,14 +2479,19 @@
     document.getElementById('expForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const label = document.getElementById('inExpLabel').value.trim(), amount = Number(document.getElementById('inExpAmt').value); if (!label || amount <= 0) return;
-      state.expenses.unshift({ id: 'e_' + Date.now(), date: document.getElementById('inExpDate').value || todayIso(), label, category: document.getElementById('inExpCat').value, amount });
-      e.target.reset(); document.getElementById('expForm').classList.add('hidden'); saveWorkspaceCloud(); renderAll(); showToast('Frais enregistré ✓');
+      const rawLink = document.getElementById('inExpLink').value || 'none||';
+      const parts = rawLink.split('|');
+      const linkType = parts[0] || 'none', linkId = parts[1] || '', linkLabel = parts.slice(2).join('|') || '';
+      const reimbursed = document.getElementById('inExpReimb').value === '1';
+      state.expenses.unshift({ id: 'e_' + Date.now(), date: document.getElementById('inExpDate').value || todayIso(), label, category: document.getElementById('inExpCat').value, amount, linkType, linkId, linkLabel, reimbursed });
+      e.target.reset(); document.getElementById('expForm').classList.add('hidden'); saveWorkspaceCloud(); renderAll();
+      showToast(linkLabel ? `Frais rattaché à « ${linkLabel} » ✓` : 'Frais enregistré ✓');
     });
     document.getElementById('btnExportComptaCsv').addEventListener('click', () => {
       const safe = (s) => String(s || '').replace(/;/g, ',');
-      const r1 = (state.jobs || []).map((j) => `RECETTE;${safe(j.date)};${safe(j.client)};${safe(j.type)};${safe(j.status)};${Number(j.fee || 0) + Number(j.rights || 0)};${safe(j.notes)}`);
-      const r2 = (state.expenses || []).map((e) => `FRAIS;${safe(e.date)};${safe(e.label)};${safe(e.category)};Paye;-${Number(e.amount || 0)};`);
-      downloadBlob('jf-studio-pack-comptable.csv', '\uFEFFType;Date;Libelle;Categorie;Statut;Montant_EUR;Notes\n' + [...r1, ...r2].join('\n'), 'text/csv;charset=utf-8');
+      const r1 = (state.jobs || []).map((j) => `RECETTE;${safe(j.date)};${safe(j.client)};${safe(j.type)};${safe(j.status)};${Number(j.fee || 0) + Number(j.rights || 0)};${safe(j.client)};Client;${safe(j.notes)}`);
+      const r2 = (state.expenses || []).map((e) => `FRAIS;${safe(e.date)};${safe(e.label)};${safe(e.category)};${e.reimbursed ? 'Rembourse' : 'A_ma_charge'};-${Number(e.amount || 0)};${safe(e.linkLabel || 'General')};${safe(e.linkType || 'none')};`);
+      downloadBlob('jf-studio-pack-comptable.csv', '\uFEFFType;Date;Libelle;Categorie;Statut;Montant_EUR;Rattachement;Origine;Notes\n' + [...r1, ...r2].join('\n'), 'text/csv;charset=utf-8');
       showToast('Pack comptable CSV téléchargé ✓');
     });
     ['simNailsDays', 'simShootDays', 'simAvgFee', 'simUgcCount'].forEach((id) => document.getElementById(id).addEventListener('input', renderTransitionSimulator));

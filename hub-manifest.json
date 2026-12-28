@@ -1,0 +1,19 @@
+{
+  "name": "Hub Jade — Mannequin & Le Studio Doré",
+  "short_name": "Hub Jade",
+  "description": "Portail unifié de Jade Frediani : revenus combinés, agenda croisé anti-conflits et accès 1 tap vers JF Studio (Mannequin) et Le Studio Doré (Ongles).",
+  "start_url": "./hub.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EE",
+  "theme_color": "#111111",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
