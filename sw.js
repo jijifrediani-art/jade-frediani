@@ -1,7 +1,7 @@
 // Service Worker Network-First - JF Studio (Jade Frediani)
 // Toujours à jour en ligne, avec repli hors-ligne (TGV / studio) sur le cache local.
 
-const CACHE_NAME = 'jf-studio-shell-v4';
+const CACHE_NAME = 'jf-studio-shell-v5';
 const APP_SHELL = [
   './hub.html',
   './studio.html',
