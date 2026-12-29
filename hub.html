@@ -431,6 +431,27 @@
         </div>
       </section>
 
+      <!-- Discreet Portfolio & Comp Card Visit Counter (0 Cookies) -->
+      <section id="cardPortfolioStats" class="card" style="margin-top:14px;">
+        <div class="card-head" style="margin-bottom:10px;">
+          <div>
+            <h3 class="font-serif">Audience Portfolio et Comp Card</h3>
+            <p>Compteur discret sans cookies : repère en direct quand une marque ou une agence consulte le book.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+            <span id="pvRangePill" class="tag tag-stone">7 derniers jours</span>
+            <button id="btnCopyTrackedLink" type="button" class="btn-outline" style="padding:5px 10px; font-size:11px;">Lien tracé Vague 1</button>
+          </div>
+        </div>
+        <div class="kpi-grid" style="margin-bottom:10px;">
+          <div class="kpi-box"><span class="kpi-lbl">Visites Portfolio</span><strong id="pvPortfolio7" class="kpi-val tabular">0</strong><span id="pvPortfolio30" class="kpi-sub">0 sur 30 jours</span></div>
+          <div class="kpi-box"><span class="kpi-lbl">Ouvertures Comp Card</span><strong id="pvComp7" class="kpi-val tabular">0</strong><span id="pvComp30" class="kpi-sub">0 sur 30 jours</span></div>
+          <div class="kpi-box"><span class="kpi-lbl">Téléchargements PDF</span><strong id="pvPdf7" class="kpi-val tabular">0</strong><span id="pvPdf30" class="kpi-sub">0 sur 30 jours</span></div>
+          <div class="kpi-box"><span class="kpi-lbl">Clics Contact / Insta</span><strong id="pvContact7" class="kpi-val tabular">0</strong><span id="pvContact30" class="kpi-sub">0 sur 30 jours</span></div>
+        </div>
+        <div id="pvRecentList" class="list-stack"></div>
+      </section>
+
       <!-- iPhone 1-Icon PWA Tip -->
       <section class="card champagne" style="margin-top:14px;">
         <div style="font-size:12.5px; line-height:1.55; color:#4A3A20;">
@@ -521,7 +542,7 @@
     let kpisHidden = localStorage.getItem(KPI_PREF_KEY) === '1';
     let agendaViewMode = 'cal', listPeriod = 'month';
     let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(), selectedDayIso = '';
-    let lastHubData = { mm: null, nm: null, events: [], conflicts: [], pendingBookings: [] };
+    let lastHubData = { mm: null, nm: null, events: [], conflicts: [], pendingBookings: [], pvStats: { p7: 0, p30: 0, c7: 0, c30: 0, pdf7: 0, pdf30: 0, ct7: 0, ct30: 0, recent: [] } };
     let auraMessages = [];
 
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -776,15 +797,27 @@
           return;
         }
 
-        const [modelRes, nailRes, reqRes] = await Promise.all([
+        const since30Iso = new Date(Date.now() - 30 * 86400000).toISOString();
+        const [modelRes, nailRes, reqRes, pvRes] = await Promise.all([
           sbClient.from('model_workspaces').select('data').eq('profile_id', PROFILE_ID).maybeSingle(),
           sbClient.from('studio_workspaces').select('state').eq('studio_id', STUDIO_ID).maybeSingle(),
-          sbClient.from('booking_requests').select('*').eq('studio_id', STUDIO_ID).eq('status', 'new').order('created_at', { ascending: false }).limit(20)
+          sbClient.from('booking_requests').select('*').eq('studio_id', STUDIO_ID).eq('status', 'new').order('created_at', { ascending: false }).limit(20),
+          sbClient.from('portfolio_events').select('event_type, source, referrer_host, lang, created_at').eq('profile_id', PROFILE_ID).gte('created_at', since30Iso).order('created_at', { ascending: false }).limit(500)
         ]);
 
         const mm = computeModelMetrics(modelRes.data && modelRes.data.data);
         const nm = computeNailMetrics(nailRes.data && nailRes.data.state);
         const pendingBookings = (reqRes.data && Array.isArray(reqRes.data)) ? reqRes.data : [];
+        const pvRows = (pvRes && !pvRes.error && Array.isArray(pvRes.data)) ? pvRes.data : [];
+        const cut7Ms = Date.now() - 7 * 86400000;
+        const countEv = (types, only7) => pvRows.filter((r) => types.includes(r.event_type) && (!only7 || new Date(r.created_at).getTime() >= cut7Ms)).length;
+        const pvStats = {
+          p7: countEv(['portfolio_view'], true), p30: countEv(['portfolio_view'], false),
+          c7: countEv(['compcard_view'], true), c30: countEv(['compcard_view'], false),
+          pdf7: countEv(['compcard_pdf'], true), pdf30: countEv(['compcard_pdf'], false),
+          ct7: countEv(['contact_click', 'insta_click'], true), ct30: countEv(['contact_click', 'insta_click'], false),
+          recent: pvRows.slice(0, 6)
+        };
 
         // Hero combined revenue
         const totalNet = Math.max(0, mm.monthNet) + Math.max(0, nm.monthNet);
@@ -824,8 +857,9 @@
         const conflicts = [];
         modelDays.forEach((mList, d) => { if (nailDays.has(d)) conflicts.push({ date: d, mList, nList: nailDays.get(d) }); });
 
-        lastHubData = { mm, nm, events, conflicts, pendingBookings };
+        lastHubData = { mm, nm, events, conflicts, pendingBookings, pvStats };
         renderCrossAgenda();
+        renderPortfolioStats(pvStats);
 
         const totalAlertCnt = conflicts.length + pendingBookings.length + mm.dueAg.length + mm.dueBr.length + mm.unpaid.length;
         document.getElementById('kpiAlerts').textContent = String(totalAlertCnt);
@@ -881,6 +915,59 @@
         showToast('Erreur de synchro : ' + (err && err.message ? err.message : 'réessaie'));
       }
     }
+
+    function fmtRelativeTime(iso) {
+      const diffMin = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+      if (diffMin < 1) return "À l'instant";
+      if (diffMin < 60) return `Il y a ${diffMin} min`;
+      const diffH = Math.round(diffMin / 60);
+      if (diffH < 24) return `Il y a ${diffH} h`;
+      return `Il y a ${Math.round(diffH / 24)} j`;
+    }
+
+    function renderPortfolioStats(pv) {
+      document.getElementById('pvPortfolio7').textContent = String(pv.p7);
+      document.getElementById('pvPortfolio30').textContent = `${pv.p30} sur 30 jours`;
+      document.getElementById('pvComp7').textContent = String(pv.c7);
+      document.getElementById('pvComp30').textContent = `${pv.c30} sur 30 jours`;
+      document.getElementById('pvPdf7').textContent = String(pv.pdf7);
+      document.getElementById('pvPdf30').textContent = `${pv.pdf30} sur 30 jours`;
+      document.getElementById('pvContact7').textContent = String(pv.ct7);
+      document.getElementById('pvContact30').textContent = `${pv.ct30} sur 30 jours`;
+      const lblMap = {
+        portfolio_view: 'Portfolio ouvert',
+        compcard_view: 'Comp Card consultée',
+        compcard_pdf: 'Comp Card PDF téléchargée',
+        contact_click: 'Clic Contact / Booking',
+        insta_click: 'Clic Instagram'
+      };
+      const box = document.getElementById('pvRecentList');
+      if (!pv.recent || pv.recent.length === 0) {
+        box.innerHTML = '<div class="item-row" style="justify-content:center; color:var(--muted); cursor:default;">Aucune visite externe enregistrée sur les 30 derniers jours. Partage le lien tracé dans tes mails pour suivre les ouvertures.</div>';
+        return;
+      }
+      box.innerHTML = pv.recent.map((r) => {
+        const srcTxt = r.source && r.source !== 'direct' ? `source : ${r.source}` : (r.referrer_host ? `depuis ${r.referrer_host}` : 'accès direct');
+        const cls = (r.event_type === 'compcard_pdf' || r.event_type === 'contact_click') ? 'tag-ok' : 'tag-stone';
+        return `<div class="item-row" style="cursor:default;">
+          <div>
+            <span class="tag ${cls}">${esc(lblMap[r.event_type] || r.event_type)}</span>
+            <span style="margin-left:6px; font-size:12px; color:var(--ink);">${esc(srcTxt)}</span>
+          </div>
+          <span class="tabular" style="font-size:11px; color:var(--muted);">${esc(fmtRelativeTime(r.created_at))} · ${esc(String(r.lang || 'fr').toUpperCase())}</span>
+        </div>`;
+      }).join('');
+    }
+
+    document.getElementById('btnCopyTrackedLink').addEventListener('click', () => {
+      const base = new URL('./index.html', window.location.href).href;
+      const tracked = `${base}?src=vague1`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(tracked).then(() => showToast('Lien tracé copié (?src=vague1)'));
+      } else {
+        showToast(tracked);
+      }
+    });
 
     // Calendar & List Controls
     document.getElementById('btnViewCal').addEventListener('click', () => { agendaViewMode = 'cal'; renderCrossAgenda(); });
@@ -986,11 +1073,18 @@
     // ==================== OFFLINE AURA HUB COACH ====================
     function buildAuraReply(raw) {
       const q = norm(raw);
-      const { mm, nm, conflicts, pendingBookings } = lastHubData;
+      const { mm, nm, conflicts, pendingBookings, pvStats } = lastHubData;
       const has = (arr) => arr.some((w) => q.includes(w));
-      if (has(['visite', 'tuto', 'guide', 'explique', 'comment fonctionne'])) {
+      if (has(['visite', 'tuto', 'guide', 'explique', 'comment fonctionne']) && !has(['portfolio', 'comp card', 'audience', 'clic'])) {
         setTimeout(() => startHubTour(), 250);
         return { title: 'Visite guidée lancée', html: '<p>Je lance le parcours visuel étape par étape sur le Hub.</p>' };
+      }
+      if (has(['audience', 'portfolio', 'comp card', 'clic', 'vue'])) {
+        const pv = pvStats || { p7: 0, p30: 0, c7: 0, c30: 0, pdf7: 0, ct7: 0 };
+        return {
+          title: 'Audience Portfolio et Comp Card',
+          html: `<ul><li><strong>7 derniers jours :</strong> ${pv.p7} visite(s) Portfolio · ${pv.c7} Comp Card · ${pv.pdf7} téléchargement(s) PDF · ${pv.ct7} clic(s) Contact/Insta</li><li><strong>30 derniers jours :</strong> ${pv.p30} visite(s) Portfolio · ${pv.c30} ouverture(s) Comp Card</li></ul><p>Astuce : clique sur <strong>Lien tracé Vague 1</strong> dans le bloc Audience pour repérer les visites issues de tes mails marques.</p>`
+        };
       }
       if (has(['conflit', 'agenda', 'calendrier', 'double'])) {
         if (!conflicts.length) return { title: 'Aucun conflit détecté', html: '<p>Aucun casting ou shooting ne chevauche tes RDV ongles sur les jours à venir. Tu peux aussi explorer le calendrier mois par mois.</p>' };
@@ -1009,9 +1103,10 @@
         };
       }
       const mNet = mm ? mm.monthNet : 0, nNet = nm ? nm.monthNet : 0;
+      const pv = pvStats || { p7: 0, c7: 0, pdf7: 0, ct7: 0 };
       return {
         title: 'Point global sur tes deux activités',
-        html: `<ul><li><strong>Net combiné estimé :</strong> ${fmtEur(Math.max(0, mNet) + Math.max(0, nNet))} / mois (Mannequin/UGC : ${fmtEur(mNet)} · Ongles : ${fmtEur(nNet)})</li><li><strong>Prospection Mannequin :</strong> ${mm ? mm.sentAg : 0}/16 agences · ${mm ? mm.sentBr : 0}/30 marques et studios</li><li><strong>Ongles :</strong> ${pendingBookings.length} demande(s) web en attente · ${conflicts.length} conflit(s) agenda</li></ul><p>Besoin d’un repère visuel ? Clique sur <strong>Visite guidée</strong> en haut de cette fenêtre.</p>`
+        html: `<ul><li><strong>Net combiné estimé :</strong> ${fmtEur(Math.max(0, mNet) + Math.max(0, nNet))} / mois (Mannequin/UGC : ${fmtEur(mNet)} · Ongles : ${fmtEur(nNet)})</li><li><strong>Prospection Mannequin :</strong> ${mm ? mm.sentAg : 0}/16 agences · ${mm ? mm.sentBr : 0}/30 marques et studios</li><li><strong>Audience Book (7 j) :</strong> ${pv.p7} Portfolio · ${pv.c7} Comp Card · ${pv.pdf7} PDF · ${pv.ct7} Contact</li><li><strong>Ongles :</strong> ${pendingBookings.length} demande(s) web en attente · ${conflicts.length} conflit(s) agenda</li></ul><p>Besoin d’un repère visuel ? Clique sur <strong>Visite guidée</strong> en haut de cette fenêtre.</p>`
       };
     }
 

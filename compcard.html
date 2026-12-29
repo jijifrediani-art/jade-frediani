@@ -384,16 +384,62 @@
       } catch (e) {}
     }
 
+    function logCompCardEvent(eventType, onceKey) {
+      if (!CFG.supabaseUrl || !CFG.supabasePublishableKey) return;
+      if (window.location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)) return;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('preview') === '1' || params.get('notrack') === '1') return;
+      if (onceKey) {
+        try {
+          if (sessionStorage.getItem(onceKey)) return;
+          sessionStorage.setItem(onceKey, '1');
+        } catch (_) {}
+      }
+      const rawSrc = params.get('src') || params.get('utm_source') || '';
+      const cleanSrc = rawSrc.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 64);
+      let refHost = '';
+      try {
+        if (document.referrer) {
+          const u = new URL(document.referrer);
+          if (u.hostname && u.hostname !== window.location.hostname) refHost = u.hostname.slice(0, 120);
+        }
+      } catch (_) {}
+      try {
+        fetch(`${CFG.supabaseUrl}/rest/v1/portfolio_events`, {
+          method: 'POST',
+          keepalive: true,
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: CFG.supabasePublishableKey,
+            Authorization: `Bearer ${CFG.supabasePublishableKey}`,
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify({
+            profile_id: CFG.profileId || 'jade-frediani',
+            studio_id: CFG.studioId || 'studio-dore-la-garde',
+            event_type: eventType,
+            source: cleanSrc || (refHost ? refHost.slice(0, 64) : 'direct'),
+            referrer_host: refHost,
+            lang: lang === 'en' ? 'en' : 'fr'
+          })
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
     document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
       lang = b.dataset.lang;
       renderStats();
     }));
-    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+    document.getElementById('btnPrint').addEventListener('click', () => {
+      logCompCardEvent('compcard_pdf');
+      window.print();
+    });
 
     renderPhotos();
     renderStats();
     renderQr();
     loadLivePublishedCard();
+    logCompCardEvent('compcard_view', 'jf_cc_logged');
   </script>
 </body>
 </html>

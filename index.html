@@ -625,7 +625,7 @@
             Mannequin Commercial, Beauté, E-Shop, Bridal &amp; Bijoux/Mains. Disponible pour campagnes publicitaires (print &amp; TV), e-commerce, showrooms / fitting taille 34 et éditoriaux - France &amp; international.
           </p>
           <div class="hero-ctas">
-            <a id="btnHeroBook" href="mailto:contact.jadefrediani@gmail.com?subject=Booking%20%2F%20Casting%20%E2%80%94%20Jade%20Frediani" class="btn-dark" data-i18n="ctaBook">Booking / Casting</a>
+            <a id="btnHeroBook" href="mailto:contact.jadefrediani@gmail.com?subject=Booking%20%2F%20Casting%20-%20Jade%20Frediani" class="btn-dark" data-i18n="ctaBook">Booking / Casting</a>
             <a href="./compcard.html" class="btn-outline" data-i18n="ctaComp">Télécharger Comp Card (PDF)</a>
             <a href="#polas" class="btn-outline" data-i18n="ctaPolas">Voir les Polas</a>
           </div>
@@ -728,7 +728,7 @@
             <div style="font-size:12px; color:var(--muted); max-width:340px;" data-i18n="ugcAside">
               <strong style="color:var(--ink);">À côté · Création UGC Beauté &amp; Mode :</strong> vidéos courtes en lumière naturelle (Provence) sur demande pour les marques.
             </div>
-            <a href="mailto:contact.jadefrediani@gmail.com?subject=Collaboration%20UGC%20%E2%80%94%20Jade%20Frediani" class="btn-outline" style="padding:8px 13px;" data-i18n="btnUgcInquiry">Demande marque</a>
+            <a id="btnUgcInquiry" href="mailto:contact.jadefrediani@gmail.com?subject=Collaboration%20UGC%20-%20Jade%20Frediani" class="btn-outline" style="padding:8px 13px;" data-i18n="btnUgcInquiry">Demande marque</a>
           </div>
         </div>
       </div>
@@ -740,10 +740,10 @@
         <span class="eyebrow" data-i18n="contactEyebrow">Agences · Castings · Productions · Marques</span>
         <h2 class="section-title font-serif" data-i18n="contactTitle">Direct Booking &amp; Representation</h2>
         <div>
-          <a id="contactEmailLink" href="mailto:contact.jadefrediani@gmail.com?subject=Booking%20%2F%20Casting%20%E2%80%94%20Jade%20Frediani" class="booking-email font-serif">contact.jadefrediani@gmail.com</a>
+          <a id="contactEmailLink" href="mailto:contact.jadefrediani@gmail.com?subject=Booking%20%2F%20Casting%20-%20Jade%20Frediani" class="booking-email font-serif">contact.jadefrediani@gmail.com</a>
         </div>
         <div class="booking-btns">
-          <a id="btnSendMail" href="mailto:contact.jadefrediani@gmail.com?subject=Booking%20%2F%20Casting%20%E2%80%94%20Jade%20Frediani&body=Bonjour%20Jade%2C%0A%0AMarque%20%2F%20Production%20%3A%20%0ADate(s)%20%26%20Lieu%20%3A%20%0AType%20de%20projet%20(Pub%2C%20E-Shop%2C%20Beaut%C3%A9...)%20%3A%20%0ABudget%20%2F%20Droits%20%3A%20%0A%0ABien%20cordialement%2C" class="btn-dark" data-i18n="ctaSendEmail">Envoyer un brief casting</a>
+          <a id="btnSendMail" href="mailto:contact.jadefrediani@gmail.com?subject=Booking%20%2F%20Casting%20-%20Jade%20Frediani&body=Bonjour%20Jade%2C%0A%0AMarque%20%2F%20Production%20%3A%20%0ADate(s)%20%26%20Lieu%20%3A%20%0AType%20de%20projet%20(Pub%2C%20E-Shop%2C%20Beaut%C3%A9...)%20%3A%20%0ABudget%20%2F%20Droits%20%3A%20%0A%0ABien%20cordialement%2C" class="btn-dark" data-i18n="ctaSendEmail">Envoyer un brief casting</a>
           <button id="btnCopyEmail" type="button" class="btn-outline" data-i18n="ctaCopyEmail">Copier l’email</button>
           <a href="./compcard.html" class="btn-outline" data-i18n="ctaCompFooter">Ouvrir la Comp Card PDF</a>
         </div>
@@ -1096,9 +1096,62 @@
       } catch (e) {}
     }
 
+    function logPortfolioEvent(eventType, onceKey) {
+      if (!CFG.supabaseUrl || !CFG.supabasePublishableKey) return;
+      if (window.location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)) return;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('preview') === '1' || params.get('notrack') === '1') return;
+      if (onceKey) {
+        try {
+          if (sessionStorage.getItem(onceKey)) return;
+          sessionStorage.setItem(onceKey, '1');
+        } catch (_) {}
+      }
+      const rawSrc = params.get('src') || params.get('utm_source') || '';
+      const cleanSrc = rawSrc.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 64);
+      let refHost = '';
+      try {
+        if (document.referrer) {
+          const u = new URL(document.referrer);
+          if (u.hostname && u.hostname !== window.location.hostname) refHost = u.hostname.slice(0, 120);
+        }
+      } catch (_) {}
+      const payload = {
+        profile_id: CFG.profileId || 'jade-frediani',
+        studio_id: CFG.studioId || 'studio-dore-la-garde',
+        event_type: eventType,
+        source: cleanSrc || (refHost ? refHost.slice(0, 64) : 'direct'),
+        referrer_host: refHost,
+        lang: lang === 'en' ? 'en' : 'fr'
+      };
+      try {
+        fetch(`${CFG.supabaseUrl}/rest/v1/portfolio_events`, {
+          method: 'POST',
+          keepalive: true,
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: CFG.supabasePublishableKey,
+            Authorization: `Bearer ${CFG.supabasePublishableKey}`,
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    ['btnHeroBook', 'btnUgcInquiry', 'contactEmailLink', 'btnSendMail', 'btnCopyEmail'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => logPortfolioEvent('contact_click'));
+    });
+    ['btnInstaReels', 'linkIg'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => logPortfolioEvent('insta_click'));
+    });
+
     document.getElementById('yrNow').textContent = String(new Date().getFullYear());
     renderAll();
     syncPublicProfileFromSupabase();
+    logPortfolioEvent('portfolio_view', 'jf_pv_logged');
   </script>
 </body>
 </html>
