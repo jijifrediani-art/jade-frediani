@@ -223,7 +223,7 @@
     .main-wrap {
       max-width: 1120px;
       margin: 14px auto 0;
-      padding: 0 14px calc(122px + env(safe-area-inset-bottom));
+      padding: 0 14px calc(80px + env(safe-area-inset-bottom));
     }
     @media (min-width: 640px) { .main-wrap { padding-bottom: 68px; } }
 
@@ -252,40 +252,36 @@
     }
     .dnav-btn.active { background: var(--ink); color: #FFFFFF; box-shadow: 0 4px 12px rgba(17,17,17,0.14); }
 
-    /* Mobile Fixed Bottom Nav (Native iOS Feel) */
-    .mobile-nav {
-      position: fixed;
-      left: 10px;
-      right: 10px;
-      bottom: calc(10px + env(safe-area-inset-bottom));
-      z-index: 35;
+    /* Safari-Safe Sticky Mobile Top Nav (inside .app-header) */
+    .mobile-top-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
-      padding: 6px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(12px);
-      border: 1px solid #E3DAD0;
-      box-shadow: 0 12px 32px rgba(17, 17, 17, 0.14);
+      padding: 6px 10px 8px;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.98);
     }
-    @media (min-width: 640px) { .mobile-nav { display: none; } }
+    @media (min-width: 640px) { .mobile-top-nav { display: none; } }
     .mnav-btn {
-      border: 0;
-      background: transparent;
+      border: 1px solid transparent;
+      background: var(--stone);
       color: var(--muted);
-      padding: 7px 4px;
-      border-radius: 12px;
-      font-size: 10px;
+      min-height: 36px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      font-size: 11px;
       font-weight: 600;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
+      gap: 4px;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .mnav-btn.active { background: var(--ink); color: #FAF7F2; }
+    .mnav-btn.active { background: var(--ink); color: #FAF7F2; border-color: var(--ink); }
 
     /* Top 4 Vital KPI Cards */
     .top-kpis {
@@ -479,11 +475,11 @@
     @keyframes auraPulse { 0%, 100% { transform: scale(0.95); opacity: 0.72; } 50% { transform: scale(1.1); opacity: 1; } }
     .aura-fab {
       position: fixed;
-      right: 10px;
-      bottom: calc(76px + env(safe-area-inset-bottom));
+      right: 12px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
       z-index: 50;
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 999px;
       border: 0;
       padding: 0;
@@ -515,7 +511,7 @@
       position: fixed;
       left: 12px;
       right: 12px;
-      bottom: calc(82px + env(safe-area-inset-bottom));
+      bottom: calc(18px + env(safe-area-inset-bottom));
       max-width: 440px;
       margin-left: auto;
       z-index: 95;
@@ -615,6 +611,13 @@
           <button id="btnOpenSettings" type="button" class="icon-btn" aria-label="Réglages" title="Réglages & sauvegardes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
         </div>
       </div>
+      <!-- Sticky Mobile Top Navigation Bar (Safari & Hub Iframe Safe) -->
+      <nav id="mobileTopNav" class="mobile-top-nav no-print" aria-label="Navigation mobile">
+        <button type="button" class="mnav-btn active" data-tab="today">Aujourd’hui</button>
+        <button type="button" class="mnav-btn" data-tab="agencies">Prospection</button>
+        <button type="button" class="mnav-btn" data-tab="compcard">Comp Card</button>
+        <button type="button" class="mnav-btn" data-tab="checklist">Checklist</button>
+      </nav>
     </header>
 
     <main class="main-wrap">
@@ -858,7 +861,7 @@
       <section id="tab-agencies" class="tab-pane hidden no-print">
         <div class="mode-switch" role="tablist" style="margin-bottom:14px;">
           <button id="btnOutreachAgencies" type="button" class="mode-btn active">Agences Licenciées (16)</button>
-          <button id="btnOutreachBrands" type="button" class="mode-btn">Marques &amp; Studios · Jimmy (30)</button>
+          <button id="btnOutreachBrands" type="button" class="mode-btn">Marques &amp; Studios · Jimmy (57)</button>
         </div>
 
         <div id="paneAgenciesList">
@@ -899,16 +902,17 @@
             <div class="card-head">
               <div>
                 <h3 class="font-serif">Démarchage Marques, Studios &amp; Prods · Mode Booking Jimmy</h3>
-                <p>30 contacts français &amp; PACA vérifiés (<strong>16 marques</strong> + <strong>14 studios photo e-shop, prods pub &amp; directeurs de casting</strong>) prêts à contacter <strong>sans attendre les Polas</strong>, à la voix de Jimmy + rappel auto J+7.</p>
+                <p id="brandsCardDesc">57 contacts vérifiés : les <strong>27 marques de la liste de Jade</strong> (avec brouillons FR &amp; EN prêts), <strong>16 marques françaises &amp; PACA</strong> et <strong>14 studios photo, prods pub &amp; directeurs de casting</strong> + rappel auto J+7.</p>
               </div>
               <button id="btnToggleAddBrand" type="button" class="btn-dark">+ Ajouter contact</button>
             </div>
 
             <details style="margin-bottom:14px; background:#FDF7EB; border:1px solid #E5CFA8; border-radius:12px; padding:10px 13px; font-size:12px; color:#523D1C;">
-              <summary style="cursor:pointer; font-weight:700;">Rappel légal Manager Bénévole &amp; Check-list Droits d’image (à garder sous les yeux)</summary>
+              <summary style="cursor:pointer; font-weight:700;">Rappel légal Manager Bénévole, Stratégie Luxe/Parfums &amp; Droits d’image</summary>
               <div style="margin-top:8px; line-height:1.55;">
                 • <strong>Rôle bénévole :</strong> Jimmy prospecte, négocie et relance gratuitement (0 commission, 0 facturation au nom de Jimmy - conforme art. L7123-11 Code du travail).<br/>
                 • <strong>Comment la marque paie Jade :</strong> pour un <strong>shooting mannequin</strong> → la marque embauche Jade directement en <strong>CDD d’usage</strong> (ou via son agence licenciée) ; pour un <strong>pack UGC</strong> → Jade facture en direct avec sa <strong>micro-entreprise</strong> (180-350 €/vidéo, pack 3 vidéos 600-900 €).<br/>
+                • <strong>Maisons Luxe &amp; Parfums (Dior, YSL, Kérastase, toutes marques Parfums) :</strong> les campagnes officielles mannequin sont castées exclusivement via les <strong>agences licenciées Paris</strong> (onglet Agences) et <strong>Simply Body Parts</strong> pour les plans mains &amp; flacons de parfum. En direct, viser uniquement leurs équipes RP / Advocacy France ou les maisons de parfumerie indépendantes (ex. Grasse, à 1h15 du Var).<br/>
                 • <strong>Check-list avant signature :</strong> toujours faire écrire <strong>durée</strong> (ex. 6 ou 12 mois) + <strong>territoire</strong> (France / Europe) + <strong>supports</strong> (organique vs Ads payantes). <em>Ne jamais céder « monde illimité tous supports » pour 300 € !</em>
               </div>
             </details>
@@ -921,7 +925,8 @@
                 <select id="inBrCat" class="input">
                   <option value="paca">Var &amp; Provence (0 frais)</option>
                   <option value="studio">Studio Photo / Prod / Casting</option>
-                  <option value="jewelry">Bijoux &amp; Mains</option>
+                  <option value="jewelry">Bijoux, Sacs &amp; Mains</option>
+                  <option value="fashion">Mode &amp; Swimwear</option>
                   <option value="beauty">Beauté, Ongles &amp; Skincare</option>
                 </select>
               </div>
@@ -1153,14 +1158,6 @@
         </div>
       </section>
     </main>
-
-    <!-- Fixed Mobile Bottom Navigation Bar -->
-    <nav class="mobile-nav no-print" aria-label="Navigation mobile">
-      <button type="button" class="mnav-btn active" data-tab="today"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Aujourd’hui</span></button>
-      <button type="button" class="mnav-btn" data-tab="agencies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg><span>Prospection</span></button>
-      <button type="button" class="mnav-btn" data-tab="compcard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Comp Card</span></button>
-      <button type="button" class="mnav-btn" data-tab="checklist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><span>Checklist</span></button>
-    </nav>
   </div>
 
   <!-- COMPANION AI « AURA · COACH MANNEQUIN » (100% OFFLINE - HIDDEN WHEN LOGGED OUT!) -->
@@ -1285,6 +1282,7 @@
             <button type="button" class="pill-btn" data-br-tpl="studio">Studio / Prod / Casting</button>
             <button type="button" class="pill-btn" data-br-tpl="hands">Mains &amp; Bijoux</button>
             <button type="button" class="pill-btn" data-br-tpl="ugc">Pack UGC</button>
+            <button type="button" class="pill-btn" data-br-tpl="en">Version EN</button>
             <button type="button" class="pill-btn" data-br-tpl="followup">Relance J+7</button>
           </div>
         </div>
@@ -1400,6 +1398,36 @@
     ];
 
     const DEFAULT_BRANDS = [
+      // === LISTE DE JADE (27 MARQUES CIBLEES, CLASSEES PAR PRIORITE DE SIGNATURE) ===
+      { id: 'br_jade_doriane', name: 'Doriane Bijoux', email: 'serviceclients@doriane-bijoux.com', city: 'Ollioules / Bandol (83 · 15 min)', cat: 'paca', angle: 'hands', jadePick: true, url: 'https://www.doriane-bijoux.com', spec: 'JACKPOT LOCAL VAR · Atelier à 15 min de La Garde (Ollioules / Bandol / Sanary) - bijoux argent & or, 0 frais', hook: 'Basée à La Garde à 15 minutes de votre atelier d’Ollioules et de vos boutiques de Bandol/Sanary, Jade (réf. Cluse, L’Oréal Paris) est aussi prothésiste ongulaire : ses mains et ongles naturels sont prêts sans frais de déplacement pour vos shootings bijoux.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_apm', name: 'APM Monaco', email: 'collaborations@apm.mc', city: 'Monaco (Côte d’Azur · 1h30)', cat: 'paca', angle: 'hands', jadePick: true, url: 'https://www.apm.mc', spec: 'Maison joaillerie Côte d’Azur - email collabs officiel vérifié (collaborations@apm.mc), accès direct voiture', hook: 'Basée dans le Var à 1h30 de Monaco (véhiculée, mobile Côte d’Azur sans hébergement), Jade réunit un visage méditerranéen solaire (L’Oréal Paris, Cluse, Calzedonia) et des mains impeccables pour vos shootings bijoux & contenus créateurs.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_cluse', name: 'CLUSE', email: 'partnerships@cluse.com', city: 'Amsterdam / Europe', cat: 'jewelry', angle: 'hands', lang: 'en', jadePick: true, url: 'https://cluse.com', spec: 'CONTACT CHAUD · Jade a déjà shooté pour CLUSE ! Montres & bijoux minimalistes (partnerships@ / press@cluse.com)', hook: 'Having previously modeled for CLUSE, Jade would love to collaborate again on your upcoming watch and jewelry campaigns or seasonal Riviera UGC content.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_impiraressa', name: 'Impiraressa Bijoux', email: 'impiraressabijoux@gmail.com', city: 'France / Corse', cat: 'jewelry', angle: 'hands', jadePick: true, url: 'https://impiraressa.fr', spec: 'Bijoux créateurs solaires & dorés - marque indépendante accessible en direct (shooting mains & UGC)', hook: 'Votre esthétique solaire méditerranéenne colle à 100 % au profil de Jade (Var, réf. Cluse & Calzedonia), mannequin et prothésiste ongulaire capable de livrer visuels portraits, gros plans mains et vidéos en lumière naturelle du Sud.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_gena', name: 'Gena Jewelry', email: 'contact@genajewelry.com', city: 'France / Europe', cat: 'jewelry', angle: 'hands', jadePick: true, url: 'https://genajewelry.com', spec: 'Bijoux créateurs modernes - gros plans mains, accumulations bagues/bracelets & UGC', hook: 'Mannequin bijoux (Cluse) et prothésiste ongulaire professionnelle (main gauche 100 % vierge, ongles impeccables), Jade peut réaliser vos shootings gros plans mains ou vos packs visuels/UGC en lumière naturelle.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_byhela', name: 'By Hela', email: 'contact@by-hela.com', city: 'Paris (17e)', cat: 'fashion', angle: 'shoot', jadePick: true, url: 'https://by-hela.com', spec: 'Prêt-à-porter féminin parisien - taille 34 FR stable, lookbooks, e-shop & vidéos portées', hook: 'Régulièrement sur Paris et habituée aux shootings prêt-à-porter / e-shop en taille 34 FR (1m70 · 80-64-83 · réf. Calzedonia, Soera, Vanessa Sposi Paris), Jade s’intègre naturellement dans l’allure élégante et solaire de By Hela.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_rouje', name: 'Rouje (Mode & Beauté)', email: 'talents@rouje.com', city: 'Paris', cat: 'beauty', angle: 'shoot', jadePick: true, url: 'https://www.rouje.com', spec: 'Mode & beauté parisienne (Jeanne Damas) - email talents officiel vérifié (talents@rouje.com)', hook: 'Avec son naturel méditerranéen, ses yeux verts et son expérience beauté & prêt-à-porter (L’Oréal Paris, Cluse, Vanessa Sposi Paris · 1m70 · 34 FR), Jade correspond parfaitement à l’esprit Rouje Paris et Les Filles en Rouje.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_gyl', name: 'GYL Paris', email: 'sav@gylbag.com', city: 'Paris', cat: 'jewelry', angle: 'shoot', jadePick: true, url: 'https://gylbag.com', spec: 'Maroquinerie & bagages parisiens (gylbag.com) - shootings lifestyle, voyage Riviera & e-shop', hook: 'Basée sur la Côte d’Azur et régulièrement sur Paris (1m70 · 34 FR · réf. Cluse, L’Oréal Paris, Calzedonia), Jade propose un profil élégant et lumineux pour vos shootings lifestyle, maroquinerie et contenus digitaux.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_demellier', name: 'DeMellier London', email: 'press@demellierlondon.com', city: 'Londres / Europe', cat: 'jewelry', angle: 'shoot', lang: 'en', jadePick: true, url: 'https://demellierlondon.com', spec: 'Sacs luxe accessible Londres - email presse officiel vérifié (press@demellierlondon.com), campagnes & UGC Riviera', hook: 'Based on the French Riviera and regularly in Paris and London, Jade brings timeless Parisian elegance (credits: L’Oréal Paris, CLUSE) and impeccable hands for leather goods close-ups and editorial lookbooks.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_nakd', name: 'NA-KD', email: 'hello@na-kd.com', city: 'Suède / Europe', cat: 'fashion', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://www.na-kd.com', spec: 'Mode européenne D2C à très fort volume créateurs, lookbooks & e-shop (1m70 · XS / 34 FR)', hook: 'Based on the sunny French Riviera and size 34 FR / XS (170 cm), Jade creates clean Mediterranean lookbook visuals, try-on reels and paid-ready UGC for European fashion labels.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_meshki', name: 'MESHKI', email: 'pr@meshki.com.au', city: 'Australie / Global', cat: 'fashion', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://www.meshki.com.au', spec: 'Robes, eveningwear & resortwear - email PR officiel vérifié (pr@meshki.com.au), créateurs & Riviera shoots', hook: 'Living on the French Riviera with year-round Mediterranean sunlight (170 cm, XS / 34 FR, Calzedonia & L’Oréal Paris credits), Jade is a strong fit for MESHKI resortwear, occasion dresses and social content.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_sylkswim', name: 'Sylk Swim', email: 'info@sylkswim.com', city: 'Australie / Resort', cat: 'fashion', angle: 'shoot', lang: 'en', jadePick: true, url: 'https://sylkswim.com', spec: 'Swimwear & resort (orthographe officielle Sylk Swim) - shootings plage Riviera & contenu été', hook: 'Based 10 minutes from Mediterranean beaches in the South of France with prior swimwear experience (Calzedonia), Jade can shoot golden-hour beach visuals and clean e-commerce/social videos for Sylk Swim.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_monday', name: 'Monday Swimwear', email: 'Creators@mondayswimwear.com', city: 'US / Riviera', cat: 'fashion', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://mondayswimwear.com', spec: 'Swimwear premium US - email créateurs officiel vérifié (Creators@mondayswimwear.com)', hook: 'Based on the French Riviera near Mediterranean beaches (Calzedonia swimwear credit, 170 cm / XS), Jade is available for Riviera swimwear content, try-on reels and seasonal creator partnerships.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_ginatricot', name: 'Gina Tricot', email: 'collabs@ginatricot.com', city: 'Suède / Europe', cat: 'fashion', angle: 'shoot', lang: 'en', jadePick: true, url: 'https://www.ginatricot.com', spec: 'Mode nordique D2C (Gina Tricot) - email collabs officiel vérifié (collabs@ginatricot.com)', hook: 'Based in the South of France and available across Europe (170 cm, size 34 FR / XS, L’Oréal Paris & CLUSE credits), Jade fits Gina Tricot’s clean, effortless aesthetic for both e-commerce and creator content.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_ohpolly', name: 'Oh Polly', email: 'collab@ohpolly.com', city: 'UK / Global', cat: 'fashion', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://www.ohpolly.com', spec: 'Robes & swimwear UK/Global - email collabs vérifié (collab@ohpolly.com) + DM @ohpolly', hook: 'Based on the French Riviera (170 cm, size XS / UK 6, prior Calzedonia & CLUSE campaigns), Jade produces luminous Mediterranean resort/swim visuals and high-converting fashion reels.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_plt', name: 'PrettyLittleThing (PLT)', email: '', city: 'UK / France', cat: 'fashion', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://www.prettylittlething.fr', spec: 'PR géré en interne uniquement (DM @prettylittlething / LinkedIn PR UK-FR - se méfier des faux emails Gmail)', hook: 'French Riviera model and content creator (170 cm, XS / UK 6, L’Oréal Paris & Calzedonia credits) available for PLT France/UK styling reels, resort edits and paid social campaigns.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_yepoda', name: 'Yepoda', email: '', city: 'Berlin / France', cat: 'beauty', angle: 'ugc', jadePick: true, url: 'https://yepoda.fr', spec: 'K-Beauty très active en France - candidater via le programme Yepoda Creator Crew / formulaire sur yepoda.fr', hook: 'Déjà choisie par L’Oréal Paris pour sa peau lumineuse et son aisance caméra, Jade crée des routines skincare naturelles en lumière du jour et des vidéos UGC à forte conversion pour le marché français.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_gisou', name: 'Gisou', email: 'communications@gisou.com', city: 'Pays-Bas / Europe', cat: 'beauty', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://gisou.com', spec: 'Soins cheveux au miel & beauté - email PR officiel vérifié (communications@gisou.com / press@gisou.com)', hook: 'With natural glossy light-brown hair, prior L’Oréal Paris beauty experience and sunny South of France aesthetics, Jade is a natural match for Gisou haircare rituals, close-up beauty shots and UGC.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_merit', name: 'MERIT Beauty', email: 'brandpartnerships@meritbeauty.com', city: 'US / France (Sephora)', cat: 'beauty', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://www.meritbeauty.com', spec: 'Clean minimalist beauty (Sephora FR) - email officiel vérifié (brandpartnerships@meritbeauty.com)', hook: 'French model (L’Oréal Paris, CLUSE) with luminous natural skin and green eyes, Jade embodies MERIT’s effortless five-minute minimalist beauty ethos for France/Europe creator campaigns.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_summerfridays', name: 'Summer Fridays', email: 'influencers@summerfridays.com', city: 'US / France (Sephora)', cat: 'beauty', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://summerfridays.com', spec: 'Skincare glow & lip balms - email influence officiel vérifié (influencers@summerfridays.com)', hook: 'Based on the French Riviera with clear, sun-kissed skin (L’Oréal Paris beauty credit), Jade creates effortless natural-light skincare routines and close-up texture UGC tailored to Summer Fridays.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_rhode', name: 'Rhode', email: 'partnerships@rhode.com', city: 'US / Global', cat: 'beauty', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://www.rhodeskin.com', spec: 'Skincare glazed skin & lip tints - email officiel vérifié (partnerships@rhode.com)', hook: 'Commercial beauty model (L’Oréal Paris) and professional nail technician, Jade combines luminous close-up skin with camera-ready hands for Rhode texture swatches, lip-tint reels and minimalist skincare content.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_hourglass', name: 'Hourglass Cosmetics', email: 'PR@hourglasscosmetics.com', city: 'US / Europe (Sephora)', cat: 'beauty', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://www.hourglasscosmetics.com', spec: 'Maquillage luxe cruelty-free - email PR officiel vérifié (PR@hourglasscosmetics.com)', hook: 'With refined editorial features, green eyes and prior L’Oréal Paris & CLUSE campaigns, Jade delivers elevated luxury beauty close-ups and polished makeup application videos.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_rarebeauty', name: 'Rare Beauty', email: 'hello@rarebeauty.com', city: 'US / France (Sephora)', cat: 'beauty', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://www.rarebeauty.com', spec: 'Makeup clean & glow (Sephora FR) - email contact + portail Partnerships sur rarebeauty.com', hook: 'French beauty model (L’Oréal Paris) based in Provence, Jade creates authentic, radiant blush/lip-oil routines and natural-light beauty content for France and Europe.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_mario', name: 'Makeup by Mario', email: 'affiliate@makeupbymario.com', city: 'US / France (Sephora)', cat: 'beauty', angle: 'ugc', lang: 'en', jadePick: true, url: 'https://www.makeupbymario.com', spec: 'Maquillage pro sculpt & glow (Sephora FR) - email affiliés/créateurs vérifié (affiliate@makeupbymario.com)', hook: 'Experienced French beauty model (L’Oréal Paris) comfortable on camera in both French and English, Jade produces clean soft-glam tutorials and product close-ups.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_dior', name: 'Dior Beauté & Parfums', email: '', city: 'Paris (LVMH · Via Agence)', cat: 'beauty', angle: 'hands', viaAgency: true, jadePick: true, url: 'https://www.dior.com', spec: 'LUXE VIA AGENCE · Campagnes & Parfums castés via agences licenciées Paris + Simply Body Parts (mains/flacons)', hook: 'Les campagnes Dior Beauté et Parfums passent par les agences licenciées Paris (Karin, Metropolitan, Crystal) et Simply Body Parts pour les gros plans mains/flacons. En parallèle, cibler les agences RP beauté parisiennes pour le seeding.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_ysl', name: 'YSL Beauty', email: '', city: 'Paris (L’Oréal Luxe · Via Agence)', cat: 'beauty', angle: 'ugc', viaAgency: true, jadePick: true, url: 'https://www.yslbeauty.fr', spec: 'LUXE VIA AGENCE · Campagnes via agences licenciées Paris ; créateurs via équipe Advocacy L’Oréal Luxe France', hook: 'Déjà choisie par le groupe L’Oréal (L’Oréal Paris), Jade cible YSL Beauty via ses agences licenciées Paris pour les campagnes officielles et via LinkedIn Advocacy / RP L’Oréal Luxe France pour les activations beauté & parfums.', status: 'todo', sentDate: '', notes: '' },
+      { id: 'br_jade_kerastase', name: 'Kérastase', email: '', city: 'Paris (L’Oréal Luxe · Via Agence)', cat: 'beauty', angle: 'shoot', viaAgency: true, jadePick: true, url: 'https://www.kerastase.fr', spec: 'LUXE VIA AGENCE · Castings cheveux via agences licenciées Paris ; contenu via Influence L’Oréal France', hook: 'Déjà référencée L’Oréal Paris avec une longue chevelure châtain clair lumineuse, Jade vise les castings Kérastase via ses agences licenciées Paris et l’équipe Influence / RP L’Oréal Luxe France.', status: 'todo', sentDate: '', notes: '' },
+
+      // === 30 MARQUES PACA / FRANCE & STUDIOS PHOTO / PRODS DEJA INTEGRES ===
       { id: 'br_posidonie', name: 'Posidonie', email: 'hello@posidonie.io', city: 'Toulon (83 · 10 min)', cat: 'paca', angle: 'shoot', url: 'https://www.posidonie.io', spec: 'Maillots de bain écoresponsables basés à Toulon - 0 frais de déplacement, fit Calzedonia', hook: 'Jade réside à La Garde à 10 minutes de votre atelier toulonnais : zéro frais de déplacement pour vos shootings maillots & lookbooks bord de mer.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_amvintage', name: 'American Vintage', email: 'customerservice@am-vintage.com', city: 'Signes (83 · 25 min)', cat: 'paca', angle: 'shoot', url: 'https://www.americanvintage-store.com', spec: 'Siège mondial dans le Var (Signes) - e-shop, fitting 34 FR & campagnes solaires', hook: 'Basée dans le Var à 25 minutes de votre siège de Signes, Jade correspond parfaitement à votre univers naturel et à vos besoins e-shop / fitting taille 34 FR.', status: 'todo', sentDate: '', notes: '' },
       { id: 'br_gas', name: 'Gas Bijoux', email: 'service@gasbijoux.fr', city: 'Marseille (13)', cat: 'paca', angle: 'hands', url: 'https://gasbijoux.com', spec: 'Maison emblématique de haute fantaisie solaire marseillaise - visage + mains bijoux', hook: 'Basée dans le Var (véhiculée sur Marseille sans frais), Jade allie un visage méditerranéen solaire (réf. Cluse, L’Oréal Paris) et des mains impeccables pour vos gros plans bijoux.', status: 'todo', sentDate: '', notes: '' },
@@ -1557,6 +1585,9 @@
           if (!br.email && match.email) br.email = match.email;
           if (!br.url && match.url) br.url = match.url;
           if (!br.hook && match.hook) br.hook = match.hook;
+          if (match.jadePick) br.jadePick = true;
+          if (match.lang) br.lang = match.lang;
+          if (match.viaAgency) br.viaAgency = true;
         });
         DEFAULT_BRANDS.forEach((d) => {
           if (!existingBrIds.has(d.id) && !delBrSet.has(d.id)) s.brands.push({ ...d });
@@ -1791,7 +1822,34 @@
       const bookUrl = new URL('./index.html', window.location.href).href;
       const cardUrl = new URL('./compcard.html', window.location.href).href;
       const hook = br.hook || `Basée dans le Var et régulièrement à Paris, Jade correspond particulièrement bien à l’univers de ${br.name}.`;
+      if (angle === 'en') {
+        const isHands = br.angle === 'hands';
+        const isFashion = br.cat === 'fashion';
+        const isCluse = br.id === 'br_jade_cluse';
+        const subj = isCluse
+          ? `Follow-up collaboration & upcoming campaigns - Jade Frediani (prior CLUSE model)`
+          : isHands
+            ? `Model, Hands & Content Creator for ${br.name} - Jade Frediani (South of France / Paris)`
+            : isFashion
+              ? `Model (170 cm / XS) & Riviera Creator for ${br.name} - Jade Frediani`
+              : `Beauty Model & UGC Creator for ${br.name} - Jade Frediani (L’Oréal Paris / CLUSE)`;
+        const offerLine = isHands
+          ? '• Rare advantage: commercial beauty model AND professional nail technician (flawless natural nails, camera-ready hands for jewelry, watches and close-up product shots).'
+          : isFashion
+            ? '• Stats: 170 cm (5\'7") · 80-64-83 · Dress 34 FR / XS / UK 6 · Shoes 39 EU · Green eyes · Light brown hair.'
+            : '• Beauty profile: luminous natural skin, green eyes, light brown hair, fluent in French & English on camera (also a professional nail technician for flawless close-up product hands).';
+        return {
+          subject: subj,
+          body: `Hello ${br.name} Team,\n\nI am Jimmy Frediani, handling scheduling and booking coordination for Jade Frediani (27), a French commercial, beauty, jewelry and swimwear model based on the French Riviera (South of France) and regularly available in Paris & across Europe.\n\n${hook}\n\n• Selected credits: L’Oréal Paris, CLUSE, Calzedonia, Vanessa Sposi Paris.\n${offerLine}\n• Online Portfolio & Digitals: ${bookUrl}\n• Comp Card (A5): ${cardUrl}\n• Instagram: @jade.frediani\n\nJade is available for upcoming lookbooks, e-commerce shoots, seasonal creator/PR collaborations or paid UGC video packages filmed in natural Mediterranean light (direct booking and invoicing with Jade).\n\nWould you like me to share her upcoming availability or tailored content ideas for ${br.name}?\n\nWarm regards,\nJimmy Frediani - Booking Coordination for Jade Frediani\ncontact.jadefrediani@gmail.com · +33 6 26 04 91 12`
+        };
+      }
       if (angle === 'followup') {
+        if (br.lang === 'en') {
+          return {
+            subject: `Quick follow-up · Jade Frediani x ${br.name}`,
+            body: `Hello ${br.name} Team,\n\nJust following up briefly on my note from last week regarding Jade Frediani (French Riviera / Paris model & beauty creator - prior credits: L’Oréal Paris, CLUSE, Calzedonia).\n\nHer portfolio and Comp Card remain available in one click here: ${bookUrl}\nIf you are planning upcoming shoots, gifting/creator campaigns or UGC videos, I would be happy to share her upcoming availability.\n\nBest regards,\nJimmy Frediani - Booking Coordination for Jade Frediani\ncontact.jadefrediani@gmail.com · @jade.frediani`
+          };
+        }
         return {
           subject: `Relance · Proposition shooting / visuels Jade Frediani × ${br.name}`,
           body: `Bonjour l’équipe ${br.name},\n\nJe me permets une courte relance suite à mon message de la semaine dernière concernant Jade Frediani (mannequin commercial, beauté & bijoux - réf. L’Oréal Paris, Cluse, Calzedonia).\n\nSon book et sa Comp Card restent visibles en 1 clic ici : ${bookUrl}\nSi vous préparez vos prochains shootings e-shop, bijoux ou vidéos UGC, je reste disponible pour vous transmettre ses disponibilités ou une proposition adaptée.\n\nBelle journée,\nJimmy Frediani - Gestion planning & booking de Jade Frediani\ncontact.jadefrediani@gmail.com · @jade.frediani`
@@ -1848,10 +1906,12 @@
       const br = (state.brands || []).find((x) => x.id === brId); if (!br) return;
       editingContactKind = 'brand';
       editingAgencyId = brId;
-      const defaultTpl = forceTpl || (br.status === 'sent' ? 'followup' : (br.angle || 'shoot'));
+      const defaultTpl = forceTpl || (br.status === 'sent' ? 'followup' : (br.lang === 'en' ? 'en' : (br.angle || 'shoot')));
       const baseDraft = getBrandDraft(br, defaultTpl);
       document.getElementById('emAgencyTitle').textContent = `Démarchage · ${br.name}`;
-      document.getElementById('emSubtitle').textContent = 'Voix Jimmy (Booking Manager bénévole) - modifiable avant Gmail';
+      document.getElementById('emSubtitle').textContent = br.lang === 'en'
+        ? 'Version internationale EN · Voix Jimmy (modifiable avant Gmail)'
+        : 'Voix Jimmy (Booking Manager bénévole) - modifiable avant Gmail';
       document.getElementById('emTplAgencies').classList.add('hidden');
       document.getElementById('emTplBrands').classList.remove('hidden');
       document.getElementById('emAttachTip').innerHTML = '<strong>Rappel Booking Jimmy :</strong> les liens Portfolio &amp; Comp Card sont déjà dans le mail. Si la marque répond positif, Jade signe et encaisse en direct (CDD d’usage mannequin ou Micro-entreprise UGC).';
@@ -1859,8 +1919,13 @@
       document.getElementById('inEmSubject').value = (!forceTpl && br.draftSubject) ? br.draftSubject : baseDraft.subject;
       document.getElementById('inEmBody').value = (!forceTpl && br.draftBody) ? br.draftBody : baseDraft.body;
       const banner = document.getElementById('emWebFormBanner');
-      if (br.url) { banner.innerHTML = `<strong>Site marque :</strong> <a href="${esc(br.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">${esc(br.url)} ↗</a>${br.email ? ` · Contact vérifié : <strong>${esc(br.email)}</strong>` : ''}`; banner.classList.remove('hidden'); }
-      else banner.classList.add('hidden');
+      if (br.viaAgency) {
+        banner.innerHTML = `<strong>Maison Luxe / Groupe :</strong> les campagnes mannequin passent par ses <strong>agences licenciées Paris</strong> (onglet Agences) et <strong>Simply Body Parts</strong> (mains &amp; parfums). Pour du contenu créateur / RP, passe par LinkedIn RP France ou <a href="${esc(br.url || '#')}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">le site officiel ↗</a>.`;
+        banner.classList.remove('hidden');
+      } else if (br.url) {
+        banner.innerHTML = `<strong>Site marque :</strong> <a href="${esc(br.url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">${esc(br.url)} ↗</a>${br.email ? ` · Contact vérifié : <strong>${esc(br.email)}</strong>` : ' · Contacter via le formulaire / programme créateurs ou DM Instagram officiel'}`;
+        banner.classList.remove('hidden');
+      } else banner.classList.add('hidden');
       document.querySelectorAll('[data-br-tpl]').forEach((b) => b.classList.toggle('active', b.dataset.brTpl === defaultTpl));
       document.getElementById('emailModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -2305,12 +2370,19 @@
     }
 
     function renderBrands(m) {
+      const jadeCnt = m.brands.filter((b) => b.jadePick).length;
+      const descEl = document.getElementById('brandsCardDesc');
+      if (descEl) {
+        descEl.innerHTML = `<strong>${m.brands.length} contacts vérifiés</strong> : les <strong>${jadeCnt} marques de la liste de Jade</strong> (brouillons FR &amp; EN prêts), les marques PACA/France et les studios photo / prods pub + rappel auto J+7.`;
+      }
       const filters = [
         { id: 'all', label: `Tous (${m.brands.length})` },
+        { id: 'jade', label: `Liste de Jade (${jadeCnt})` },
+        { id: 'paca', label: `Var & PACA (${m.brands.filter((b) => b.cat === 'paca').length})` },
         { id: 'studio', label: `Studios & Prods (${m.brands.filter((b) => b.cat === 'studio').length})` },
-        { id: 'paca', label: 'Var & PACA (0 frais)' },
-        { id: 'jewelry', label: 'Bijoux & Mains' },
-        { id: 'beauty', label: 'Beauté & Ongles' },
+        { id: 'jewelry', label: 'Bijoux & Sacs' },
+        { id: 'fashion', label: 'Mode & Swim' },
+        { id: 'beauty', label: 'Beauté & Skincare' },
         { id: 'followup_due', label: `Relances J+7 (${m.dueBrandFollowups.length})` }
       ];
       document.getElementById('brandFilters').innerHTML = filters.map((f) => `<button type="button" class="pill-btn ${activeBrandFilter === f.id ? 'active' : ''}" data-br-f="${f.id}">${f.label}</button>`).join('');
@@ -2318,6 +2390,7 @@
 
       const list = m.brands.filter((b) => {
         if (activeBrandFilter === 'all') return true;
+        if (activeBrandFilter === 'jade') return !!b.jadePick;
         if (activeBrandFilter === 'followup_due') return b.status === 'sent' && b.sentDate && daysSince(b.sentDate) >= 7;
         return b.cat === activeBrandFilter;
       });
@@ -2331,6 +2404,9 @@
                 <div style="min-width:0; flex:1;">
                   <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
                     <strong style="font-size:14px;">${esc(b.name)}</strong>
+                    ${b.jadePick ? '<span class="tag tag-warn">Souhait Jade</span>' : ''}
+                    ${b.viaAgency ? '<span class="tag tag-dark">Via Agence</span>' : ''}
+                    ${b.lang === 'en' ? '<span class="tag tag-stone">EN</span>' : ''}
                     <span class="tag tag-stone">${esc(b.city)}</span>
                     <span class="tag ${st.cls}">${st.label}</span>
                     <span class="tag tag-stone">${BRAND_ANGLE_LBL[b.angle] || 'Shooting'}</span>
@@ -2341,7 +2417,7 @@
                 </div>
                 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
                   <select data-br-status="${b.id}" class="input" style="width:auto; padding:6px 10px; font-size:11px; font-weight:600;">${Object.entries(BRAND_STATUS_MAP).map(([k, v]) => `<option value="${k}" ${b.status === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
-                  <button type="button" data-br-compose="${b.id}" class="btn-dark" style="padding:7px 12px; font-size:11px;">Mail (voix Jimmy)</button>
+                  <button type="button" data-br-compose="${b.id}" class="btn-dark" style="padding:7px 12px; font-size:11px;">${b.lang === 'en' ? 'Mail EN (Jimmy)' : 'Mail (voix Jimmy)'}</button>
                   ${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 10px; font-size:11px;">Site ↗</a>` : ''}
                   <button type="button" data-br-del="${b.id}" class="btn-danger" style="padding:6px 9px; font-size:11px;">&times;</button>
                 </div>
@@ -2577,7 +2653,7 @@
       ],
       agencies: [
         { tab: 'agencies', outreach: 'agencies', sel: '#cardAgencies', title: '16 agences vérifiées (voix Jade)', body: 'Chaque agence a déjà son propre brouillon personnalisé, son lien officiel et son email vérifié. Clique « Préparer & envoyer » pour corriger, confirmer et ouvrir Gmail au nom de Jade.', tip: 'L’agence passe automatiquement en « Envoyée » et déclenche le rappel J+10.' },
-        { tab: 'agencies', outreach: 'brands', sel: '#cardBrands', title: '30 marques, studios photo & prods (Booking Jimmy)', body: 'Démarchage direct de 16 marques + 14 studios photo e-shop, boîtes de prod pub et directeurs de casting PACA/Paris à la voix de Jimmy (0 besoin des Polas !) + rappel auto J+7.', tip: 'Jimmy prospecte et négocie gratuitement ; Jade signe et encaisse toujours en direct.' }
+        { tab: 'agencies', outreach: 'brands', sel: '#cardBrands', title: '57 marques, liste de Jade & studios (Booking Jimmy)', body: 'Retrouve toutes les 27 marques souhaitées par Jade (filtre Liste de Jade, brouillons FR & EN prêts), plus 16 marques PACA/France et 14 studios photo & prods pub + rappel auto J+7.', tip: 'Commence par Doriane Bijoux (Ollioules, 15 min !), APM Monaco et CLUSE (déjà shooté !).' }
       ],
       compcard: [
         { tab: 'compcard', sel: '#cardCompStudio', title: 'Comp Card Plein Écran & Publication Live', body: 'Bascule en 1 tap entre Choisir les photos (bande 1 ligne Recto/V1-V4 + plein écran avec swipe) et Aperçu Comp Card, puis publie en bas sur ton site public.', tip: 'Tes visiteurs ne voient que la version finie sur compcard.html, jamais l’atelier.' }
@@ -2671,10 +2747,16 @@
           html: `<ul><li><strong>Agences :</strong> ${m.sentCnt} / ${m.ags.length} envoyées · <strong>${m.signedCnt} signée(s)</strong></li><li><strong>Marques &amp; UGC (Jimmy) :</strong> ${m.brandSentCnt} / ${m.brands.length} contactées · <strong>${m.brandBookedCnt} bookée(s)</strong></li><li><strong>Revenus du mois :</strong> <strong>${fmtEur(m.monthRev)}</strong> (objectif ${fmtEur(m.goal)}) · Impayés &gt; 30 j : ${m.unpaidOver30.length}</li></ul><p><strong>Priorité n° 1 :</strong> ${esc(nextAct)}.</p>`
         };
       }
+      if (has(['parfum', 'dior', 'ysl', 'kerastase', 'luxe', 'doriane', 'cluse', 'apm', 'liste', 'wishlist'])) {
+        return {
+          title: 'Plan d’attaque sur la Liste de Jade (27 marques)',
+          html: `<ul><li><strong>Priorité 1 (Var / France / Contacts chauds) :</strong> <strong>Doriane Bijoux</strong> (atelier à Ollioules à 15 min !), <strong>APM Monaco</strong> (1h30), <strong>CLUSE</strong> (déjà shooté : relance chaude en EN !), <strong>Impiraressa</strong>, <strong>Gena Jewelry</strong>, <strong>By Hela</strong> et <strong>Rouje</strong>.</li><li><strong>Priorité 2 (International D2C · mail EN prêt) :</strong> DeMellier London, NA-KD, MESHKI, Sylk Swim, Monday Swimwear, Gina Tricot, Oh Polly, Gisou, MERIT, Summer Fridays, Rhode, Hourglass, Rare Beauty, Makeup by Mario.</li><li><strong>Luxe &amp; Parfums (Dior, YSL, Kérastase, toutes marques Parfums) :</strong> les campagnes officielles passent par les <strong>agences licenciées Paris</strong> et <strong>Simply Body Parts</strong> (plans mains &amp; flacons). Utilise le filtre <em>Liste de Jade</em> dans <em>Agences &amp; Marques</em> !</li></ul>`
+        };
+      }
       if (has(['jimmy', 'manager', 'marque', 'demarch', 'booking', 'negoc'])) {
         return {
-          title: 'Mode Booking Manager Bénévole (Jimmy) · 16 Marques',
-          html: `<ul><li><strong>Agences licenciées (16) :</strong> toujours envoyées au nom de Jade (<code>contact.jadefrediani@gmail.com</code>).</li><li><strong>Marques directes &amp; UGC (16) :</strong> dans <em>Agences &amp; Marques → Marques &amp; UGC · Jimmy</em>, Jimmy démarre la discussion en tant que gestionnaire booking bénévole (0 commission) - commence par <strong>Posidonie (Toulon)</strong>, <strong>American Vintage (Signes)</strong>, <strong>Gas Bijoux</strong> et <strong>Manucurist</strong> !</li><li><strong>Signature &amp; droits :</strong> Jade signe et encaisse toujours en direct (CDD d’usage mannequin ou Micro UGC) avec durée + territoire + supports écrits noir sur blanc.</li></ul>`
+          title: `Mode Booking Manager Bénévole (Jimmy) · ${m.brands.length} contacts`,
+          html: `<ul><li><strong>Agences licenciées (16) :</strong> toujours envoyées au nom de Jade (<code>contact.jadefrediani@gmail.com</code>).</li><li><strong>Marques directes, Liste de Jade &amp; Studios (${m.brands.length}) :</strong> dans <em>Agences &amp; Marques → Marques &amp; Studios · Jimmy</em>, filtre sur <strong>Liste de Jade</strong> ou <strong>Var &amp; PACA</strong> et commence par <strong>Doriane Bijoux (Ollioules)</strong>, <strong>APM Monaco</strong>, <strong>CLUSE</strong>, <strong>Posidonie (Toulon)</strong> et <strong>Manucurist</strong> !</li><li><strong>Signature &amp; droits :</strong> Jade signe et encaisse toujours en direct (CDD d’usage mannequin ou Micro UGC) avec durée + territoire + supports écrits noir sur blanc.</li></ul>`
         };
       }
       if (has(['1m70', '170', 'taille', 'percer', 'strategie', 'marche', 'segment'])) {
@@ -2756,9 +2838,13 @@
         if (error) throw error;
 
         if (data && data.data && Object.keys(data.data).length > 0) {
+          const prevBrCount = Array.isArray(data.data.brands) ? data.data.brands.length : 0;
           state = ensureStateShape(data.data);
           if ((!state.customPhotos || state.customPhotos.length === 0) && pub && Array.isArray(pub.custom_photos) && pub.custom_photos.length > 0) {
             state.customPhotos = ensureStateShape({ customPhotos: pub.custom_photos }).customPhotos;
+          }
+          if (state.brands.length > prevBrCount) {
+            saveWorkspaceCloud();
           }
         } else {
           state = makeDefaultState();
