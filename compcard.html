@@ -325,17 +325,23 @@
       'polas-03','polas-02','polas-01'
     ]);
     const IMG_IDS = ['imgFront', 'imgB1', 'imgB2', 'imgB3', 'imgB4'];
+    const SAFE_STORAGE_PREFIX = (CFG.supabaseUrl ? `${CFG.supabaseUrl}/storage/v1/object/public/model-photos/` : 'https://evmbgwzszvjppuacgnrk.supabase.co/storage/v1/object/public/model-photos/');
 
     let lang = 'en';
     let agencyLabel = CFG.agencyLabel || '';
     let slotPhotos = ['wedding-03', 'portraits-05', 'eshop-04', 'eshop-01', 'polas-03'];
     let slotCrops = ['center 22%', 'center 22%', 'center 22%', 'center 22%', 'center 22%'];
+    let customPhotoMap = {};
+
+    function resolvePhotoSrc(pid) {
+      if (customPhotoMap[pid]) return customPhotoMap[pid];
+      return `./img/${VALID_PHOTOS.has(pid) ? pid : 'wedding-03'}.jpg`;
+    }
 
     function renderPhotos() {
       IMG_IDS.forEach((id, idx) => {
         const el = document.getElementById(id);
-        const pid = VALID_PHOTOS.has(slotPhotos[idx]) ? slotPhotos[idx] : 'wedding-03';
-        el.src = `./img/${pid}.jpg`;
+        el.src = resolvePhotoSrc(slotPhotos[idx]);
         el.style.objectPosition = slotCrops[idx] || 'center 22%';
       });
     }
@@ -364,7 +370,7 @@
     async function loadLivePublishedCard() {
       if (!CFG.supabaseUrl || !CFG.supabasePublishableKey) return;
       try {
-        const url = `${CFG.supabaseUrl}/rest/v1/model_public_card?profile_id=eq.${encodeURIComponent(CFG.profileId || 'jade-frediani')}&select=slot_photos,slot_crops,agency_label,default_lang`;
+        const url = `${CFG.supabaseUrl}/rest/v1/model_public_card?profile_id=eq.${encodeURIComponent(CFG.profileId || 'jade-frediani')}&select=slot_photos,slot_crops,agency_label,default_lang,custom_photos`;
         const res = await fetch(url, {
           headers: {
             apikey: CFG.supabasePublishableKey,
@@ -375,6 +381,14 @@
         const rows = await res.json();
         const row = Array.isArray(rows) ? rows[0] : null;
         if (!row) return;
+        customPhotoMap = {};
+        if (Array.isArray(row.custom_photos)) {
+          row.custom_photos.forEach((cp) => {
+            if (cp && cp.id && typeof cp.src === 'string' && cp.src.startsWith(SAFE_STORAGE_PREFIX)) {
+              customPhotoMap[String(cp.id)] = cp.src;
+            }
+          });
+        }
         if (Array.isArray(row.slot_photos) && row.slot_photos.length === 5) slotPhotos = row.slot_photos;
         if (Array.isArray(row.slot_crops) && row.slot_crops.length === 5) slotCrops = row.slot_crops;
         if (typeof row.agency_label === 'string') agencyLabel = row.agency_label;

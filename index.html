@@ -1071,8 +1071,9 @@
 
     async function syncPublicProfileFromSupabase() {
       if (!CFG.supabaseUrl || !CFG.supabasePublishableKey) return;
+      const safePrefix = `${CFG.supabaseUrl}/storage/v1/object/public/model-photos/`;
       try {
-        const url = `${CFG.supabaseUrl}/rest/v1/model_public_card?profile_id=eq.${encodeURIComponent(CFG.profileId || 'jade-frediani')}&select=self_tape_url,agency_label,languages_fr,languages_en`;
+        const url = `${CFG.supabaseUrl}/rest/v1/model_public_card?profile_id=eq.${encodeURIComponent(CFG.profileId || 'jade-frediani')}&select=self_tape_url,agency_label,languages_fr,languages_en,custom_photos`;
         const res = await fetch(url, {
           headers: {
             apikey: CFG.supabasePublishableKey,
@@ -1091,6 +1092,25 @@
         if (typeof row.agency_label === 'string' && row.agency_label.trim()) {
           CFG.agencyLabel = row.agency_label.trim();
           changed = true;
+        }
+        if (Array.isArray(row.custom_photos) && row.custom_photos.length > 0) {
+          const validCats = new Set(['beauty', 'eshop', 'bridal', 'jewelry']);
+          const pubList = row.custom_photos.filter((cp) => cp && cp.id && cp.showOnPublic !== false && typeof cp.src === 'string' && cp.src.startsWith(safePrefix));
+          for (let i = pubList.length - 1; i >= 0; i--) {
+            const cp = pubList[i];
+            const lbl = String(cp.tag || 'Nouveau visuel').slice(0, 48);
+            if (cp.cat === 'polas') {
+              if (!POLAS.some((x) => x.id === cp.id)) {
+                POLAS.unshift({ id: String(cp.id), src: cp.src, labelFr: lbl, labelEn: lbl });
+                changed = true;
+              }
+            } else if (validCats.has(cp.cat)) {
+              if (!PHOTOS.some((x) => x.id === cp.id)) {
+                PHOTOS.unshift({ id: String(cp.id), src: cp.src, cat: cp.cat, labelFr: lbl, labelEn: lbl });
+                changed = true;
+              }
+            }
+          }
         }
         if (changed) renderAll();
       } catch (e) {}
